@@ -18,7 +18,7 @@ Verified gaps (evidence):
 - `QueryOpResponsePayload` (v2x1, shared by 3.0) has no fields for CapabilityInformation, ProfileInformation,
   ValidationInformation, RngParameters, ProtectionStorageMasks, ClientRegistrationMethod; these structures exist but are unwired.
 - Tag `CLUSTER_INFO` (0x420134) exists in `KmipTag` but no `ClusterInfo` type class exists.
-- ~149 `// TODO: Adjust supported versions` markers in `model/v2x1/type/*` (supportedVersions not audited against spec).
+- ~21 `// TODO: Adjust supported versions` markers in `model/v2x1/type/*` (supportedVersions not audited against spec).
 - `CryptographicAlgorithm.java` has `// TODO: fix all enum descriptions`.
 - `docs/kmip-pending-implementation.md` section 6.3 ("stub payloads") and `docs/kmip-coverage` warning flags are stale (all payloads are implemented).
 

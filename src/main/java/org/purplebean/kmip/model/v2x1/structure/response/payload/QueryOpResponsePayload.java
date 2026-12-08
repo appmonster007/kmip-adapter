@@ -16,13 +16,19 @@ import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.response.ResponsePayloadStructure;
 import org.purplebean.kmip.model.core.enumeration.AttestationType;
+import org.purplebean.kmip.model.core.enumeration.ClientRegistrationMethod;
 import org.purplebean.kmip.model.core.enumeration.ObjectType;
 import org.purplebean.kmip.model.core.enumeration.Operation;
 import org.purplebean.kmip.model.core.structure.ExtensionInformation;
 import org.purplebean.kmip.model.core.structure.ServerInformation;
 import org.purplebean.kmip.model.core.type.ApplicationNamespace;
 import org.purplebean.kmip.model.core.type.VendorIdentification;
+import org.purplebean.kmip.model.v2x1.structure.CapabilityInformation;
 import org.purplebean.kmip.model.v2x1.structure.DefaultsInformation;
+import org.purplebean.kmip.model.v2x1.structure.ProfileInformation;
+import org.purplebean.kmip.model.v2x1.structure.ProtectionStorageMasks;
+import org.purplebean.kmip.model.v2x1.structure.RngParameters;
+import org.purplebean.kmip.model.v2x1.structure.ValidationInformation;
 
 /**
  * KMIP Query operation response payload (v2.1+, tag {@code 0x42007C}).
@@ -67,7 +73,23 @@ public class QueryOpResponsePayload implements ResponsePayloadStructure {
   @Singular
   private final List<AttestationType> attestationTypes;
 
+  @Singular
+  private final List<RngParameters> rngParameters;
+
+  @Singular
+  private final List<ProfileInformation> profileInformations;
+
+  @Singular
+  private final List<ValidationInformation> validationInformations;
+
+  private final CapabilityInformation capabilityInformation;
+
+  @Singular
+  private final List<ClientRegistrationMethod> clientRegistrationMethods;
+
   private final DefaultsInformation defaultsInformation;
+
+  private final ProtectionStorageMasks protectionStorageMasks;
 
   @Builder
   private QueryOpResponsePayload(
@@ -78,7 +100,13 @@ public class QueryOpResponsePayload implements ResponsePayloadStructure {
       List<ApplicationNamespace> applicationNamespaces,
       List<ExtensionInformation> extensionInformations,
       List<AttestationType> attestationTypes,
-      DefaultsInformation defaultsInformation
+      List<RngParameters> rngParameters,
+      List<ProfileInformation> profileInformations,
+      List<ValidationInformation> validationInformations,
+      CapabilityInformation capabilityInformation,
+      List<ClientRegistrationMethod> clientRegistrationMethods,
+      DefaultsInformation defaultsInformation,
+      ProtectionStorageMasks protectionStorageMasks
   ) {
     this.operations = operations;
     this.objectTypes = objectTypes;
@@ -87,7 +115,13 @@ public class QueryOpResponsePayload implements ResponsePayloadStructure {
     this.applicationNamespaces = applicationNamespaces;
     this.extensionInformations = extensionInformations;
     this.attestationTypes = attestationTypes;
+    this.rngParameters = rngParameters;
+    this.profileInformations = profileInformations;
+    this.validationInformations = validationInformations;
+    this.capabilityInformation = capabilityInformation;
+    this.clientRegistrationMethods = clientRegistrationMethods;
     this.defaultsInformation = defaultsInformation;
+    this.protectionStorageMasks = protectionStorageMasks;
     validate();
   }
 
@@ -134,9 +168,39 @@ public class QueryOpResponsePayload implements ResponsePayloadStructure {
           .get(AttestationType.kmipTag)
           .forEach(item -> builder.attestationType((AttestationType) item));
     }
+    if (map.containsKey(RngParameters.kmipTag)) {
+      map
+          .get(RngParameters.kmipTag)
+          .forEach(item -> builder.rngParameter((RngParameters) item));
+    }
+    if (map.containsKey(ProfileInformation.kmipTag)) {
+      map
+          .get(ProfileInformation.kmipTag)
+          .forEach(item -> builder.profileInformation((ProfileInformation) item));
+    }
+    if (map.containsKey(ValidationInformation.kmipTag)) {
+      map
+          .get(ValidationInformation.kmipTag)
+          .forEach(item -> builder.validationInformation((ValidationInformation) item));
+    }
+    if (map.containsKey(CapabilityInformation.kmipTag)) {
+      builder.capabilityInformation((CapabilityInformation) map
+          .get(CapabilityInformation.kmipTag)
+          .getFirst());
+    }
+    if (map.containsKey(ClientRegistrationMethod.kmipTag)) {
+      map
+          .get(ClientRegistrationMethod.kmipTag)
+          .forEach(item -> builder.clientRegistrationMethod((ClientRegistrationMethod) item));
+    }
     if (map.containsKey(DefaultsInformation.kmipTag)) {
       builder.defaultsInformation((DefaultsInformation) map
           .get(DefaultsInformation.kmipTag)
+          .getFirst());
+    }
+    if (map.containsKey(ProtectionStorageMasks.kmipTag)) {
+      builder.protectionStorageMasks((ProtectionStorageMasks) map
+          .get(ProtectionStorageMasks.kmipTag)
           .getFirst());
     }
     return builder.build();
@@ -178,7 +242,13 @@ public class QueryOpResponsePayload implements ResponsePayloadStructure {
             applicationNamespaces,
             extensionInformations,
             attestationTypes,
-            defaultsInformation)
+            rngParameters,
+            profileInformations,
+            validationInformations,
+            capabilityInformation,
+            clientRegistrationMethods,
+            defaultsInformation,
+            protectionStorageMasks)
         .filter(Objects::nonNull)
         .flatMap(val -> val instanceof List ? ((List<?>) val).stream() : Stream.of(val))
         .map(KmipDataType.class::cast)

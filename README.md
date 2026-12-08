@@ -9,10 +9,15 @@ attributes, structures, operation payloads) with TTLV, JSON and XML codecs. Cove
 3.0; the active version is selected per thread.
 
 > Status: `1.0-SNAPSHOT`, not published to Maven Central. Enumerations, structures and operation
-> payloads for KMIP 1.2, 2.1 and 3.0 are implemented; the message layer is generic
-> (`Simple*`) and the Query response lacks capability structures. Open work:
-> `_bmad-output/planning-artifacts/epics.md`; regenerate coverage via
-> [Tooling](docs/guides/tooling.md#spec-coverage-reports).
+> payloads for KMIP 1.2, 2.1 and 3.0 are implemented and round-trip the full OASIS test-case
+> corpora for those three versions; the message layer is generic (`Simple*`). `mvn test` runs
+> 8,062 tests (0 failures); the OASIS verification corpora break down as 770/770 messages for
+> 1.2, 1,410/1,410 for 2.1 and 1,244/1,244 for 3.0 (`KmipV12VerificationTest`,
+> `KmipV21VerificationTest`, `KmipV30VerificationTest`). KMIP 2.0 is a recognized `KmipSpec` value
+> but is **not** a tested target (no verification suite, and several 2.0-introduced operations and
+> credential types are missing) — treat it as unsupported until that work lands. Open work:
+> `_bmad-output/planning-artifacts/epics.md` and [Roadmap](docs/roadmap.md); regenerate coverage
+> via [Tooling](docs/guides/tooling.md#spec-coverage-reports).
 
 ## Install
 

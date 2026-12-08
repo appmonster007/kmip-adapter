@@ -8,13 +8,17 @@ tracks status). Verify against the code before starting; this page can lag.
 No functional gaps. Keep `KmipV12VerificationTest` green while shared types change.
 
 ## KMIP 2.1
-1. Add capability, profile, validation, RNG and protection-storage-mask information and client
-   registration methods to `QueryOpResponsePayload` (the only functional gap).
-2. Decide on `ClusterInfo` (tag exists, no class).
-3. Audit `supportedVersions` on `model/v2x1/type/*` (about 149 `TODO: Adjust supported versions`).
-4. Fix enum description strings (`CryptographicAlgorithm` first).
-5. Audit SPI registrations and add a test that fails on unregistered types.
-6. Regenerate the gap and coverage reports.
+1. ~~Add capability, profile, validation, RNG and protection-storage-mask information and client
+   registration methods to `QueryOpResponsePayload`.~~ Done — wired in, full suite green.
+2. ~~Decide on `ClusterInfo` (tag exists, no class).~~ Done — added as a Text String type
+   (`model/v2x1/type/ClusterInfo.java`), codecs and SPI registrations generated and tested.
+3. ~~Fix `CustomAttribute` and `CommonTemplateAttribute` wrongly supporting `V2_0`/`V2_1`/`V3_0`
+   despite both tags being Reserved from v2.0 onward.~~ Done — `supportedVersions` narrowed to
+   `{V1_2, V1_3, V1_4}` for both.
+4. Audit `supportedVersions` on `model/v2x1/type/*` (about 21 `TODO: Adjust supported versions`).
+5. Fix enum description strings (`CryptographicAlgorithm` first).
+6. Audit SPI registrations and add a test that fails on unregistered types.
+7. Regenerate the gap and coverage reports.
 
 ## KMIP 3.0 (after the 2.1 work, which it shares types with)
 1. Negative tests that reserved/removed tags are rejected under `V3_0`.
