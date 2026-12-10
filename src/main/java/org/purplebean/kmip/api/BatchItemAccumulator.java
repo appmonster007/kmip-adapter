@@ -31,6 +31,14 @@ import java.util.List;
  *     .build();
  * }</pre>
  *
+ * <p>This class is not thread-safe, the same way a generated Lombok builder is not: it is meant
+ * to be built up by a single thread for a single message, then handed off. Calling {@link #add}
+ * from more than one thread without external synchronization can corrupt its internal state or
+ * produce indices that no longer reflect real append order; the {@code validate()} checks on the
+ * message classes this feeds can catch some symptoms of that (for example two errors that ended
+ * up with the same index), but that is incidental, not a substitute for correct single-writer
+ * use.
+ *
  * @param <T> the batch item type being accumulated
  */
 public final class BatchItemAccumulator<T> {
