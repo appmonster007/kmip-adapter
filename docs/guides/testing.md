@@ -57,6 +57,58 @@ Profiles take JMH arguments through `-Dbench.args="-wi 3 -i 5 -f 1"`. The in-pro
 `bench.wi`, `bench.mi`, `bench.forks`, `bench.result` (default `target/jmh-results.json`) and
 `bench.report` (default `target/jmh-report.md`).
 
+### Incremental benchmarking ("skip unchanged")
+
+`JmhBenchmarkRunner` only (re-)benchmarks a subject when something that can affect its
+serialization/deserialization behavior or performance has actually changed since it was last
+measured. Everything else is reused from a persistent, git-committed cache instead of being
+re-run on every `perf`/`perf-fast` invocation.
+
+- **Cache file**: `.benchmark-cache/subjects.json`, pretty-printed and key-sorted so PR diffs stay
+  small. One entry per subject:
+
+  ```json
+  "AlternativeNameType" : {
+    "contentHash" : "652e4fac...",
+    "lastMeasuredAt" : "2026-12-10T21:04:36.951639Z",
+    "lastMeasuredCommit" : "e2624fa68fa25d4e0e431ec73ace49a1a0b2eeed",
+    "results" : {
+      "jsonSerialize" : { "score" : 10.11, "error" : "NaN", "unit" : "ops/us", "mode" : "thrpt" },
+      ...
+    }
+  }
+  ```
+
+  A sibling file, `.benchmark-cache/shared-infra.hash`, holds a single hash for the shared codec
+  machinery (see below).
+
+- **Per-subject hash** (`org.purplebean.kmip.benchmark.cache.SubjectContentHasher`): SHA-256 over
+  the source of the benchmark subject class itself, the KMIP model class, and whichever TTLV/
+  JSON/XML serializer and deserializer classes are *actually resolved* for that model class at
+  runtime (`CodecResolver`, mirroring the real `ServiceLoader` + `handledType()` wiring used by
+  `KmipTtlvModule`/`KmipJsonModule`/`KmipXmlModule` — not a naming-convention guess). Changing any
+  of those files changes the hash and triggers a rerun for that subject only.
+
+- **Shared-infrastructure hash** (`SharedInfraHasher`): a separate hash over the common codec
+  machinery every subject depends on (`TtlvMapper`, `KmipCodecManager`, the base
+  serializer/deserializer classes, `KmipContext`, etc. — see the file list in
+  `SharedInfraHasher.FILES`). When this hash changes, every subject is re-benchmarked regardless
+  of its own hash, since a shared-logic change can silently affect every type.
+
+- **Escape hatches** (`-Dbench.*`, same convention as the existing flags):
+  - `-Dbench.force=true` — ignore the cache, benchmark everything (`make perf FORCE=1`,
+    `task perf FORCE=1`, `FORCE=1 just perf`).
+  - `-Dbench.dryrun=true` — print which subjects would run and why (`new`/`hash-changed`/
+    `shared-infra-changed`/`unchanged`), without invoking JMH (`make perf-plan`, `task perf-plan`,
+    `just perf-plan`).
+  - `-Dbench.subject=Foo,Bar` (existing flag) — explicitly named subjects always run, bypassing
+    the cache for those subjects.
+  - A forced run also prunes cache entries for subjects no longer in the ServiceLoader registry.
+
+The Markdown report (`target/jmh-report.md`) is always regenerated from the full merged cache, so
+it keeps showing every subject's latest known numbers even when a given run only re-measured a
+handful of them.
+
 ## Conventions
 
 - Tests are subject to checkstyle (Javadoc on classes/public methods, import order).

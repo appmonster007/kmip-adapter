@@ -1,6 +1,16 @@
 package org.purplebean.kmip.benchmark;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import org.openjdk.jmh.results.format.ResultFormatType;
 import org.openjdk.jmh.runner.Runner;
@@ -9,6 +19,12 @@ import org.openjdk.jmh.runner.options.ChainedOptionsBuilder;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
 import org.openjdk.jmh.runner.options.TimeValue;
+import org.purplebean.kmip.benchmark.api.KmipBenchmarkSubject;
+import org.purplebean.kmip.benchmark.cache.BenchmarkCache;
+import org.purplebean.kmip.benchmark.cache.BenchmarkCacheEntry;
+import org.purplebean.kmip.benchmark.cache.ChangeDetector;
+import org.purplebean.kmip.benchmark.cache.GitInfo;
+import org.purplebean.kmip.benchmark.cache.ProjectPaths;
 import org.purplebean.kmip.benchmark.report.JmhReportGenerator;
 import org.purplebean.kmip.benchmark.util.BenchmarkSubjects;
 
@@ -21,6 +37,20 @@ import org.purplebean.kmip.benchmark.util.BenchmarkSubjects;
  * .JmhBenchmarkRunner"
  * - mvn -q -DskipTests verify -P perf
  * - mvn -q -DskipTests verify -P perf-fast
+ *
+ * <p><b>Incremental ("skip unchanged") benchmarking.</b> By default this runner only
+ * (re-)benchmarks a subject when its own code, the codec classes actually resolved for it, or the
+ * shared codec machinery changed since it was last measured (see the
+ * {@code org.purplebean.kmip.benchmark.cache} package). Results for unchanged subjects are reused
+ * from the committed cache file ({@value BenchmarkCache#DEFAULT_CACHE_PATH}). Escape hatches:
+ * <ul>
+ *   <li>{@code -Dbench.force=true} ignores the cache and benchmarks everything, as before this
+ *       cache existed.</li>
+ *   <li>{@code -Dbench.dryrun=true} prints which subjects would be (re)run and why, without
+ *       invoking JMH.</li>
+ *   <li>{@code -Dbench.subject=Foo,Bar} (existing flag) explicitly names subjects to run; an
+ *       explicit request always runs, bypassing the cache for those subjects.</li>
+ * </ul>
  */
 public final class JmhBenchmarkRunner {
 
@@ -31,11 +61,26 @@ public final class JmhBenchmarkRunner {
    * Runs the JMH benchmark suite in-process, configured via {@code bench.*} system properties.
    */
   public static void main(String[] args) throws RunnerException {
+    try {
+      run();
+    } catch (IOException e) {
+      throw new RunnerException("Incremental benchmark planning/caching failed", e);
+    }
+  }
+
+  private static void run() throws RunnerException, IOException {
     // Allow overrides via -Dbench.args="-wi 2 -i 3 -f 1"
     String include = System.getProperty("bench.include", ".*Benchmark");
     String resultPath = System.getProperty("bench.result", "target/jmh-results.json");
     String resultFormatProp = System.getProperty("bench.format", "json");
     String reportPath = System.getProperty("bench.report", "target/jmh-report.md");
+    String cachePathProp =
+        System.getProperty("bench.cache", BenchmarkCache.DEFAULT_CACHE_PATH);
+    String sharedHashPathProp = System.getProperty("bench.cache.shared-infra-hash",
+        BenchmarkCache.DEFAULT_SHARED_INFRA_HASH_PATH);
+    boolean force = Boolean.getBoolean("bench.force");
+    boolean dryRun = Boolean.getBoolean("bench.dryrun");
+
     ResultFormatType resultFormat = switch (resultFormatProp.toLowerCase()) {
       case "csv" -> ResultFormatType.CSV;
       case "text" -> ResultFormatType.TEXT;
@@ -47,14 +92,6 @@ public final class JmhBenchmarkRunner {
     int threads = Integer.getInteger("bench.threads", Math.max(1, Runtime
         .getRuntime()
         .availableProcessors()));
-    // By default, run in-process (forks = 0) when using this runner directly (e.g., via 'mvn
-    // exec:java').
-    // This avoids classpath issues with forked processes, which is a known problem with the
-    // exec-maven-plugin.
-    // For reliable, forked benchmarks, build the uber-jar with 'mvn package' and run 'java -jar
-    // target/benchmarks.jar'.
-    // You can still force forking with this runner by providing the system property, e.g.,
-    // -Dbench.forks=4
     int forks = Integer.getInteger("bench.forks", 0);
     int warmupIters = Integer.getInteger("bench.wi", 1);
     int measureIters = Integer.getInteger("bench.mi", 1);
@@ -63,6 +100,7 @@ public final class JmhBenchmarkRunner {
 
     // Auto-discover benchmark subjects via ServiceLoader and pass them as JMH @Param values
     List<String> subjects = BenchmarkSubjects.discoverNames();
+    Map<String, KmipBenchmarkSubject> registry = BenchmarkSubjects.discoverMap();
 
     if (subjects.isEmpty()) {
       throw new IllegalStateException(
@@ -72,12 +110,33 @@ public final class JmhBenchmarkRunner {
     }
     System.out.println("JMH Runner discovered subjects: " + subjects);
 
+    Path projectRoot = ProjectPaths.findProjectRoot();
+    Path cachePath = projectRoot.resolve(cachePathProp);
+    Path sharedHashPath = projectRoot.resolve(sharedHashPathProp);
+
+    BenchmarkCache cache = BenchmarkCache.load(cachePath);
+    String previousSharedHash = BenchmarkCache.loadSharedInfraHash(sharedHashPath);
+
+    ChangeDetector.Plan preliminary =
+        ChangeDetector.plan(subjects, registry, cache, projectRoot, false, false);
+    boolean sharedInfraChanged =
+        previousSharedHash == null || !previousSharedHash.equals(preliminary.sharedInfraHash());
+
+    ChangeDetector.Plan plan =
+        ChangeDetector.plan(subjects, registry, cache, projectRoot, force, sharedInfraChanged);
+
+    if (dryRun) {
+      printDryRunReport(plan);
+      return;
+    }
+
     // Allow selecting a subset or a single subject via -Dbench.subject=ArchiveDate[,ActivationDate]
     String subjectProp = System
         .getProperty("bench.subject", "")
         .trim();
     String[] chosenSubjects;
-    if (!subjectProp.isEmpty()) {
+    boolean explicitSubjectRequest = !subjectProp.isEmpty();
+    if (explicitSubjectRequest) {
       String[] requested = subjectProp.split(",");
       for (int i = 0; i < requested.length; i++) {
         requested[i] = requested[i].trim();
@@ -88,9 +147,25 @@ public final class JmhBenchmarkRunner {
       }
       chosenSubjects = requested;
       System.out.println(
-          "JMH Runner filtered subjects via bench.subject: " + String.join(", ", requested));
-    } else {
+          "JMH Runner filtered subjects via bench.subject: " + String.join(", ", requested)
+              + " (explicit request bypasses the incremental cache)");
+    } else if (force) {
       chosenSubjects = subjects.toArray(String[]::new);
+      System.out.println("JMH Runner: bench.force=true, benchmarking all " + subjects.size()
+          + " subjects.");
+    } else {
+      chosenSubjects = plan.toRun().toArray(String[]::new);
+      System.out.printf(
+          "JMH Runner: incremental run, %d/%d subjects changed (shared-infra-changed=%s).%n",
+          chosenSubjects.length, subjects.size(), sharedInfraChanged);
+    }
+
+    if (chosenSubjects.length == 0) {
+      System.out.println(
+          "JMH Runner: nothing changed, no subjects to benchmark. Regenerating report from "
+              + "cache only.");
+      mergeAndReport(cache, Map.of(), projectRoot, reportPath);
+      return;
     }
 
     System.out.printf(
@@ -103,8 +178,6 @@ public final class JmhBenchmarkRunner {
         .warmupTime(TimeValue.milliseconds(warmupMs))
         .measurementIterations(measureIters)
         .measurementTime(TimeValue.milliseconds(measureMs))
-        // Run in-process to avoid classpath issues when using exec:java (configurable via bench
-        // .forks)
         .forks(forks)
         .threads(threads)
         .timeUnit(TimeUnit.MICROSECONDS)
@@ -118,16 +191,136 @@ public final class JmhBenchmarkRunner {
     Options opt = builder.build();
     System.out.println("Starting JMH benchmarks with include: " + include);
     new Runner(opt).run();
-    try {
-      if (resultFormat == ResultFormatType.JSON) {
-        JmhReportGenerator.generateMarkdownSummary(resultPath, reportPath);
-        System.out.println("JMH report written to: " + reportPath);
-      } else {
-        System.out.println(
-            "JMH results written to: " + resultPath + " (format: " + resultFormat + ")");
+
+    if (resultFormat != ResultFormatType.JSON) {
+      System.out.println(
+          "JMH results written to: " + resultPath + " (format: " + resultFormat
+              + "); incremental cache merge/report requires JSON format and was skipped.");
+      return;
+    }
+
+    Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> freshResults =
+        readJmhResultsBySubject(resultPath);
+
+    // On a forced/full run, the ServiceLoader registry is authoritative: prune anything the
+    // cache still remembers that no longer exists.
+    if (force) {
+      List<String> pruned = cache.pruneMissing(subjects);
+      if (!pruned.isEmpty()) {
+        System.out.println("JMH Runner: pruned stale cache entries no longer registered: "
+            + pruned);
       }
+    }
+
+    mergeAndReport(cache, freshResults, projectRoot, reportPath);
+
+    // Persist updated per-subject hashes, even for ones whose results did not change shape.
+    for (ChangeDetector.SubjectDecision decision : plan.decisions()) {
+      if (!decision.shouldRun()) {
+        continue;
+      }
+      BenchmarkCacheEntry entry = cache.get(decision.name());
+      if (entry != null) {
+        entry.contentHash = decision.contentHash();
+      }
+    }
+    cache.save(cachePath);
+    BenchmarkCache.saveSharedInfraHash(sharedHashPath, plan.sharedInfraHash());
+    System.out.println("Incremental benchmark cache updated: " + cachePath);
+  }
+
+  private static void mergeAndReport(BenchmarkCache cache,
+      Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> freshResults,
+      Path projectRoot, String reportPath) throws IOException {
+    String commit = GitInfo.currentCommit(projectRoot);
+    String now = Instant
+        .now()
+        .toString();
+
+    for (Map.Entry<String, Map<String, BenchmarkCacheEntry.MetricResult>> e
+        : freshResults.entrySet()) {
+      String subject = e.getKey();
+      BenchmarkCacheEntry entry = cache.get(subject);
+      if (entry == null) {
+        entry = new BenchmarkCacheEntry();
+      }
+      entry.results = new LinkedHashMap<>(e.getValue());
+      entry.lastMeasuredAt = now;
+      entry.lastMeasuredCommit = commit;
+      cache.put(subject, entry);
+    }
+
+    try {
+      JmhReportGenerator.generateMarkdownSummaryFromCache(cache.asMap(), reportPath);
+      System.out.println("JMH report written to: " + reportPath);
     } catch (Exception e) {
       System.err.println("Failed to generate JMH report: " + e.getMessage());
+    }
+  }
+
+  private static Map<String, Map<String, BenchmarkCacheEntry.MetricResult>>
+      readJmhResultsBySubject(String resultPath) throws IOException {
+    Path in = Path.of(resultPath);
+    if (!Files.exists(in)) {
+      throw new IOException("JMH results not found: " + resultPath);
+    }
+    ObjectMapper mapper = new ObjectMapper();
+    List<JsonNode> results =
+        mapper.readValue(Files.readString(in), new TypeReference<List<JsonNode>>() {
+        });
+
+    Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> bySubject =
+        new LinkedHashMap<>();
+    for (JsonNode node : results) {
+      String benchmark = node
+          .path("benchmark")
+          .asText("");
+      String methodName = benchmark.contains(".")
+          ? benchmark.substring(benchmark.lastIndexOf('.') + 1)
+          : benchmark;
+      String subject = node
+          .path("params")
+          .path("subject")
+          .asText("-");
+      JsonNode primary = node.path("primaryMetric");
+      Double score = primary.has("score") ? primary
+          .path("score")
+          .asDouble() : null;
+      Double error = primary.has("scoreError") ? primary
+          .path("scoreError")
+          .asDouble() : null;
+      String unit = primary
+          .path("scoreUnit")
+          .asText(null);
+      String mode = node
+          .path("mode")
+          .asText(null);
+
+      bySubject
+          .computeIfAbsent(subject, k -> new LinkedHashMap<>())
+          .put(methodName, new BenchmarkCacheEntry.MetricResult(score, error, unit, mode));
+    }
+    return bySubject;
+  }
+
+  private static void printDryRunReport(ChangeDetector.Plan plan) {
+    System.out.println("=== Incremental benchmark dry run ===");
+    System.out.println("Shared infrastructure hash: " + plan.sharedInfraHash()
+        + (plan.sharedInfraChanged() ? " (CHANGED — invalidates every subject)" : ""));
+    List<ChangeDetector.SubjectDecision> toRun = new ArrayList<>();
+    List<ChangeDetector.SubjectDecision> skipped = new ArrayList<>();
+    for (ChangeDetector.SubjectDecision d : plan.decisions()) {
+      (d.shouldRun() ? toRun : skipped).add(d);
+    }
+    System.out.printf("Would run %d/%d subjects:%n", toRun.size(), plan
+        .decisions()
+        .size());
+    for (ChangeDetector.SubjectDecision d : toRun) {
+      System.out.printf("  RUN     %-40s reason=%s%n", d.name(), d.reason());
+    }
+    System.out.printf("Would skip %d subjects (cached results reused).%n", skipped.size());
+    for (ChangeDetector.SubjectDecision d : skipped) {
+      System.out.printf("  SKIP    %-40s reason=%s%n", d.name(), d.reason());
     }
   }
 }

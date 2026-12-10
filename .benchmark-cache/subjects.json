@@ -1,0 +1,88 @@
+{
+  "AlternativeNameType" : {
+    "contentHash" : "652e4facfb7f455123119eee5b50979c080bb8771163f7f91b22f73fa0ccbf95",
+    "lastMeasuredAt" : "2026-12-10T21:04:36.951639Z",
+    "lastMeasuredCommit" : "e2624fa68fa25d4e0e431ec73ace49a1a0b2eeed",
+    "results" : {
+      "jsonDeserialize" : {
+        "score" : 0.4293954996054952,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "jsonSerialize" : {
+        "score" : 10.110933067331885,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "ttlvDeserialize" : {
+        "score" : 16.327743951698665,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "ttlvSerialize" : {
+        "score" : 12.49130485813635,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "xmlDeserialize" : {
+        "score" : 0.3767075677057629,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "xmlSerialize" : {
+        "score" : 1.0697222627232654,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      }
+    }
+  },
+  "AttestationCredential" : {
+    "contentHash" : "c8a4c77d1ffdb82d5d432e7f80b7d3d07d4e07f13801648c4aa70ae15a0bac45",
+    "lastMeasuredAt" : "2026-12-10T21:04:36.951639Z",
+    "lastMeasuredCommit" : "e2624fa68fa25d4e0e431ec73ace49a1a0b2eeed",
+    "results" : {
+      "jsonDeserialize" : {
+        "score" : 0.014904273937811985,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "jsonSerialize" : {
+        "score" : 0.7164758545982146,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "ttlvDeserialize" : {
+        "score" : 0.30576118753759307,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "ttlvSerialize" : {
+        "score" : 2.031637144396863,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "xmlDeserialize" : {
+        "score" : 0.019282003391365366,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "xmlSerialize" : {
+        "score" : 0.7466096744245138,
+        "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      }
+    }
+  }
+}

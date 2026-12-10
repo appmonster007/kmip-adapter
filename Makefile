@@ -1,3 +1,11 @@
+## Set FORCE=1 to bypass the incremental benchmark cache (e.g. `make perf FORCE=1`)
+FORCE ?= 0
+ifeq ($(FORCE),1)
+BENCH_FORCE := true
+else
+BENCH_FORCE := false
+endif
+
 ## Directories for CI artifacts
 ARTIFACTS_DIR := target/ci-artifacts
 ART_UNIT_DIR := $(ARTIFACTS_DIR)/unit
@@ -5,7 +13,7 @@ ART_PERF_DIR := $(ARTIFACTS_DIR)/performance
 ART_COV_DIR := $(ARTIFACTS_DIR)/coverage
 ART_LOGS_DIR := $(ARTIFACTS_DIR)/logs
 JACOCO_SITE := target/site/jacoco
-.PHONY: help install test tests all-tests test-unit perf-runner perf perf-fast format clean build run coverage \
+.PHONY: help install test tests all-tests test-unit perf-runner perf perf-fast perf-plan format clean build run coverage \
 	ci-clean ci-build ci-test-unit ci-test-perf ci-test-perf-fast ci-coverage ci-artifacts ci-all ci-all-fast show-jmh-json show-jmh-report
 
 # Colors
@@ -73,25 +81,37 @@ perf-runner: ## Run JMH using JmhBenchmarkRunner (skip tests)
 	@echo "${GREEN}Running performance benchmarks via runner...${RESET}"
 	mvn -q -DskipTests test-compile exec:java -Dexec.mainClass="org.purplebean.kmip.benchmark.JmhBenchmarkRunner"
 
-## Run performance benchmarks (perf profile)
-perf: ## Run performance benchmarks (perf profile)
-	@echo "${GREEN}Running performance benchmarks...${RESET}"
+## Run performance benchmarks (perf profile). Only subjects whose code changed since they were
+## last measured are re-benchmarked (see docs/guides/testing.md#incremental-benchmarking).
+## Pass FORCE=1 to ignore the cache and benchmark everything, as before incremental caching existed.
+perf: ## Run performance benchmarks (perf profile; FORCE=1 to bypass the cache)
+	@echo "${GREEN}Running performance benchmarks (incremental, force=${BENCH_FORCE})...${RESET}"
 	mvn -q -DskipTests verify -P perf \
 		-Dbench.threads=$$(nproc) \
 		-Dbench.wi=3 \
 		-Dbench.mi=5 \
 		-Dbench.wt.ms=10 \
-		-Dbench.mt.ms=2
+		-Dbench.mt.ms=2 \
+		-Dbench.force=$(BENCH_FORCE)
 
-## Run fast performance benchmarks (perf-fast profile)
-perf-fast: ## Run fast performance benchmarks (perf-fast profile)
-	@echo "${GREEN}Running fast performance benchmarks...${RESET}"
+## Run fast performance benchmarks (perf-fast profile). Pass FORCE=1 to bypass the cache.
+perf-fast: ## Run fast performance benchmarks (perf-fast profile; FORCE=1 to bypass the cache)
+	@echo "${GREEN}Running fast performance benchmarks (incremental, force=${BENCH_FORCE})...${RESET}"
 	mvn -q -DskipTests verify -P perf-fast \
 		-Dbench.threads=$$(nproc) \
 		-Dbench.wi=1 \
 		-Dbench.mi=1 \
 		-Dbench.wt.ms=50 \
-		-Dbench.mt.ms=100
+		-Dbench.mt.ms=100 \
+		-Dbench.force=$(BENCH_FORCE)
+
+## Print which subjects would be (re)benchmarked and why, without running JMH
+perf-plan: ## Dry-run the incremental benchmark planner (no JMH invocation)
+	@echo "${GREEN}Planning incremental benchmark run (dry run)...${RESET}"
+	mvn -q -DskipTests test-compile exec:java \
+		-Dexec.mainClass="org.purplebean.kmip.benchmark.JmhBenchmarkRunner" \
+		-Dexec.classpathScope=test \
+		-Dbench.dryrun=true
 
 ## Format code (uses Spotless if configured, else skips)
 format: ## Format code (Spotless optional)
