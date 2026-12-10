@@ -106,6 +106,15 @@ Rules that bite:
   AttributeValue)` factory, registered with `KmipAttribute.register(...)`.
 - Fill the generated tests with real values. An empty `builder().build()` on a `@NonNull` model
   throws in `createDefault()`.
+- `validate()`'s "unsupported for this spec" check and `fromName`/`fromValue` lookup failures are
+  generated as `org.purplebean.kmip.api.exception.KmipUnsupportedVersionException` and
+  `KmipRegistryLookupException` (both extend `KmipException`, carry a `ResultReason.Value`, and
+  are what the generator templates under `scripts/generators/templates/` now emit). Prefer these
+  over a plain `IllegalArgumentException`/`NoSuchElementException` for any new condition that
+  corresponds to a KMIP spec error category, so the failure can be mapped straight onto the wire
+  (`ResultStatus=OperationFailed`, `ResultReason=<value>`) by whoever builds a response from it.
+  Most pre-existing generated classes still throw the plain JDK exceptions; migrating them is a
+  separate, larger follow-up, not required for new types.
 
 ## 4. Verify
 

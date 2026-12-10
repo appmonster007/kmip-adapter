@@ -5,6 +5,7 @@ import java.util.stream.Stream;
 import lombok.Builder;
 import lombok.Data;
 import org.purplebean.kmip.api.*;
+import org.purplebean.kmip.api.exception.*;
 import org.purplebean.kmip.model.core.enumeration.*;
 import org.purplebean.kmip.model.core.structure.*;
 import org.purplebean.kmip.model.core.type.*;
@@ -79,7 +80,7 @@ public class {{STRUCTURE_NAME}} implements KmipStructure {
   // TODO: Add a validate method
   private void validate() {
     if (!isSupported()) {
-      throw new IllegalArgumentException(
+      throw new KmipUnsupportedVersionException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
     // Add validation logic here

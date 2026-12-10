@@ -20,6 +20,7 @@ import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.api.KmipTag;
+import org.purplebean.kmip.api.exception.KmipUnsupportedVersionException;
 import org.purplebean.kmip.api.request.RequestBatchItemStructure;
 import org.purplebean.kmip.api.request.RequestHeaderStructure;
 import org.purplebean.kmip.api.request.RequestMessageStructure;
@@ -99,7 +100,7 @@ public class SimpleRequestMessage implements RequestMessageStructure {
 
   private void validate() {
     if (!isSupported()) {
-      throw new IllegalArgumentException(
+      throw new KmipUnsupportedVersionException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
   }

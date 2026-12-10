@@ -64,7 +64,7 @@ public class Main {
     // Decode errors are not serialized to the wire; they only describe batch items that failed
     // to decode, and need not have one entry per batch item.
     List<BatchItemDecodeError> errorList = List.of(
-        new BatchItemDecodeError(0, "Error A"), new BatchItemDecodeError(1, "Error B"));
+        BatchItemDecodeError.of(0, "Error A"), BatchItemDecodeError.of(1, "Error B"));
 
     SimpleRequestMessage requestMessage = SimpleRequestMessage
         .builder()

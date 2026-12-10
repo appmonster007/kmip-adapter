@@ -64,11 +64,15 @@ RequestMessage back = ttlv.readValue(wire, RequestMessage.class);
 - **Batch item decode errors.** `RequestMessage` keeps a `List<BatchItemDecodeError>` describing
   batch items that failed to decode. It is never serialized to the wire and does not need to match
   the batch item list's size (it defaults to empty, so there is no placeholder to supply when
-  building by hand). Each `BatchItemDecodeError` is a plain `(batchItemIndex, message)` record, not
-  a live exception, so two messages with the same decode outcome are `equals()`-equal even after a
-  round trip. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as
-  the batch item list (one placeholder per item) and broke `equals()` because `Exception` compares
-  by identity; that design is gone.
+  building by hand). Each `BatchItemDecodeError` is a plain `(batchItemIndex, message, resultReason)`
+  record, not a live exception, so two messages with the same decode outcome are `equals()`-equal
+  even after a round trip. `resultReason` is the `ResultReason.Value` a server would put on the
+  wire for that failure (`Invalid Message`, per the KMIP 1.2-1.4 General Errors table, unless the
+  underlying cause is a typed `org.purplebean.kmip.api.exception.KmipException` that carries a more
+  specific one) — use it to build an actual response batch item instead of re-deriving a reason
+  from the free-text message. The *previous* design kept a raw `List<Exception>` that had to be
+  exactly as long as the batch item list (one placeholder per item) and broke `equals()` because
+  `Exception` compares by identity; that design is gone.
 - **Do not read through the interface in TTLV.** `ttlv.readValue(bytes, RequestMessageStructure.class)`
   resolves the header with the generic `SimpleRequestHeaderTtlvDeserializer`, which does not know
   `BatchCount`, and fails with `No class registered for tag 4325389`. JSON and XML resolve

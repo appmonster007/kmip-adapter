@@ -17,6 +17,7 @@ import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.api.KmipTag;
+import org.purplebean.kmip.api.exception.KmipUnsupportedVersionException;
 import org.purplebean.kmip.api.response.ResponseBatchItemStructure;
 import org.purplebean.kmip.api.response.ResponseHeaderStructure;
 import org.purplebean.kmip.api.response.ResponseMessageStructure;
@@ -93,7 +94,7 @@ public class ResponseMessage implements ResponseMessageStructure {
 
   private void validate() {
     if (!isSupported()) {
-      throw new IllegalArgumentException(
+      throw new KmipUnsupportedVersionException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
   }

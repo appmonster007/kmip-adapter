@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import lombok.*;
 import org.purplebean.kmip.api.*;
+import org.purplebean.kmip.api.exception.*;
 import org.purplebean.kmip.model.core.enumeration.State;
 import org.purplebean.kmip.model.core.type.AttributeName;
 import org.purplebean.kmip.model.core.type.AttributeValue;
@@ -119,7 +120,7 @@ public class {{ATTRIBUTE_NAME}} implements KmipEnumeration, KmipAttribute {
         .filter(Value::isSupported)
         .orElseThrow(
             () ->
-                new NoSuchElementException(
+                new KmipRegistryLookupException(
                     String.format(
                         "No {{ATTRIBUTE_NAME}} value found for '%s' in KMIP spec %s",
                         nameLowerCase,
@@ -134,7 +135,7 @@ public class {{ATTRIBUTE_NAME}} implements KmipEnumeration, KmipAttribute {
         .filter(Value::isSupported)
         .orElseThrow(
             () ->
-                new NoSuchElementException(
+                new KmipRegistryLookupException(
                     String.format(
                         "No {{ATTRIBUTE_NAME}} value found for %d in KMIP spec %s",
                         value, spec)));
@@ -149,13 +150,13 @@ public class {{ATTRIBUTE_NAME}} implements KmipEnumeration, KmipAttribute {
     // KMIP spec compatibility validation
     KmipSpec spec = KmipContext.getSpec();
     if (!value.isSupported()) {
-      throw new IllegalArgumentException(
+      throw new KmipUnsupportedVersionException(
           String.format(
               "Value '%s' for {{ATTRIBUTE_NAME}} is not supported for KMIP spec %s",
               value.getDescription(), spec));
     }
     if (!isSupported()) {
-      throw new IllegalArgumentException(
+      throw new KmipUnsupportedVersionException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
   }
