@@ -2,6 +2,7 @@ package org.purplebean.kmip.codec.ttlv.deserializer.model.core.structure.request
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.request.RequestPayloadStructure;
 import org.purplebean.kmip.codec.ttlv.deserializer.api.AbstractKmipDataTypeTtlvDeserializer;
 import org.purplebean.kmip.codec.ttlv.mapper.TtlvMapper;
@@ -29,8 +30,18 @@ public class SimpleRequestBatchItemTtlvDeserializer extends
   @Override
   protected void setValue(SimpleRequestBatchItem.SimpleRequestBatchItemBuilder builder, byte[] tag,
                           byte type, ByteBuffer p, TtlvMapper mapper) throws IOException {
-    // This structure is a wrapper, the logic is in the parent deserializer
-    builder.requestPayloadStructure(mapper.readValue(p, RequestPayloadStructure.class));
+    KmipTag.Value nodeTag = KmipTag.fromBytes(tag);
+    switch (nodeTag) {
+      case KmipTag.Standard.REQUEST_PAYLOAD ->
+          builder.requestPayloadStructure(mapper.readValue(p, RequestPayloadStructure.class));
+      default -> {
+        // SimpleRequestBatchItem only extracts the RequestPayloadStructure; it is internal
+        // peek-only scaffolding, not expected to be KMIP-spec-compliant (see #129). Every other
+        // field (e.g. Operation) is deliberately skipped here (rather than generically decoded)
+        // since the field has already been fully split into its own buffer, so no further
+        // consumption is required to skip it.
+      }
+    }
   }
 
   @Override
