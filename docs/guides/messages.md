@@ -66,10 +66,6 @@ RequestMessage back = ttlv.readValue(wire, RequestMessage.class);
   serialized, and its constructor requires it to have the same size as the batch item list. Supply
   one placeholder per item when building by hand. Because exceptions compare by identity,
   `message.equals(readBack)` is `false`; compare the re-serialized output instead, as the test does.
-- **Do not read through the interface in TTLV.** `ttlv.readValue(bytes, RequestMessageStructure.class)`
-  resolves the header with the generic `SimpleRequestHeaderTtlvDeserializer`, which does not know
-  `BatchCount`, and fails with `No class registered for tag 4325389`. JSON and XML resolve
-  correctly; use the concrete class everywhere.
 - **`Simple*` classes** (`SimpleRequestMessage`, ...) are generic scaffolding registered for
   `UnknownVersion` only, with a header that carries just a `ProtocolVersion`. Use the versioned
   classes above for real messages.
