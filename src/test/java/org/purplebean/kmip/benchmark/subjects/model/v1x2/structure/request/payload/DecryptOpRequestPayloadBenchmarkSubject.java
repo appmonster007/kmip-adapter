@@ -30,6 +30,6 @@ public class DecryptOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "DecryptOpRequestPayload";
+    return "v1x2.structure.request.payload.DecryptOpRequestPayload";
   }
 }

@@ -19,7 +19,7 @@ public class AttributeBenchmarkSubject extends KmipBenchmarkSubject<Attribute> {
 
   @Override
   public String name() {
-    return "Attribute";
+    return "core.structure.Attribute";
   }
 
 }

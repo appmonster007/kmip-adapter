@@ -43,7 +43,7 @@ public class RecertifyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "RecertifyOpRequestPayload";
+    return "v1x2.structure.request.payload.RecertifyOpRequestPayload";
   }
 
   @Override

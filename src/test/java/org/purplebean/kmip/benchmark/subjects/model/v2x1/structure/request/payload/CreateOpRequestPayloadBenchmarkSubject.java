@@ -33,6 +33,6 @@ public class CreateOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "CreateOpRequestPayload";
+    return "v2x1.structure.request.payload.CreateOpRequestPayload";
   }
 }

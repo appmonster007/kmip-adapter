@@ -30,6 +30,6 @@ public class SignatureVerifyOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "SignatureVerifyOpResponsePayload";
+    return "v1x2.structure.response.payload.SignatureVerifyOpResponsePayload";
   }
 }

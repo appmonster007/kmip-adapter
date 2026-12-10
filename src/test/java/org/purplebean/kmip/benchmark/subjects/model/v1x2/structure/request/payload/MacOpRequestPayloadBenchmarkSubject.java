@@ -29,6 +29,6 @@ public class MacOpRequestPayloadBenchmarkSubject extends KmipBenchmarkSubject<Ma
 
   @Override
   public String name() {
-    return "MacOpRequestPayload";
+    return "v1x2.structure.request.payload.MacOpRequestPayload";
   }
 }

@@ -28,6 +28,6 @@ public class QueryOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "QueryOpResponsePayload";
+    return "v1x2.structure.response.payload.QueryOpResponsePayload";
   }
 }

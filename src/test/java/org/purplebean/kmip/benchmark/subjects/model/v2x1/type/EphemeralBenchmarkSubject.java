@@ -23,6 +23,6 @@ public class EphemeralBenchmarkSubject extends KmipBenchmarkSubject<Ephemeral> {
 
   @Override
   public String name() {
-    return "Ephemeral";
+    return "v2x1.type.Ephemeral";
   }
 }

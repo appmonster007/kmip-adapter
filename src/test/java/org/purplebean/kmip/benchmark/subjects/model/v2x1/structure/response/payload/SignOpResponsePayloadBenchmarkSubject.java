@@ -28,6 +28,6 @@ public class SignOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "SignOpResponsePayload";
+    return "v2x1.structure.response.payload.SignOpResponsePayload";
   }
 }

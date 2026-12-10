@@ -28,6 +28,6 @@ public class DeleteAttributeOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "DeleteAttributeOpResponsePayload";
+    return "v2x1.structure.response.payload.DeleteAttributeOpResponsePayload";
   }
 }

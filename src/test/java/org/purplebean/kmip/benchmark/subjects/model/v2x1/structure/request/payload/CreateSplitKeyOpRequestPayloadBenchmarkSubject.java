@@ -39,6 +39,6 @@ public class CreateSplitKeyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "CreateSplitKeyOpRequestPayload";
+    return "v2x1.structure.request.payload.CreateSplitKeyOpRequestPayload";
   }
 }

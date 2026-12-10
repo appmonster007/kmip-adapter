@@ -26,6 +26,6 @@ public class SignOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "SignOpRequestPayload";
+    return "v2x1.structure.request.payload.SignOpRequestPayload";
   }
 }
