@@ -17,7 +17,6 @@ import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.api.KmipTag;
-import org.purplebean.kmip.api.exception.KmipUnsupportedVersionException;
 import org.purplebean.kmip.api.request.RequestBatchItemStructure;
 import org.purplebean.kmip.api.request.RequestHeaderStructure;
 import org.purplebean.kmip.api.request.RequestMessageStructure;
@@ -91,8 +90,23 @@ public class RequestMessage implements RequestMessageStructure {
 
   private void validate() {
     if (!isSupported()) {
-      throw new KmipUnsupportedVersionException(
+      throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
+    }
+    for (BatchItemDecodeError error : requestBatchItemErrors) {
+      if (error.batchItemIndex() >= requestBatchItems.size()) {
+        throw new IllegalArgumentException(String.format(
+            "requestBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
+            error.batchItemIndex(), requestBatchItems.size()));
+      }
+    }
+    long distinctIndices = requestBatchItemErrors.stream()
+        .map(BatchItemDecodeError::batchItemIndex)
+        .distinct()
+        .count();
+    if (distinctIndices != requestBatchItemErrors.size()) {
+      throw new IllegalArgumentException(
+          "requestBatchItemErrors contains a duplicate batchItemIndex");
     }
   }
 
