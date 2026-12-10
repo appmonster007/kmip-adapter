@@ -3,6 +3,7 @@ package org.purplebean.kmip.codec.json.deserializer.model.core.structure.respons
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import java.io.IOException;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.response.ResponseBatchItemStructure;
 import org.purplebean.kmip.api.response.ResponseHeaderStructure;
@@ -23,8 +24,15 @@ public class SimpleResponseMessageJsonDeserializer extends
     super(SimpleResponseMessage.kmipTag, SimpleResponseMessage.encodingType);
   }
 
+  /**
+   * Zero-based index of the next batch item to be decoded; reset at the start of each
+   * {@code deserialize} call via {@link #createBuilder()}.
+   */
+  private int nextBatchItemIndex;
+
   @Override
   protected SimpleResponseMessage.SimpleResponseMessageBuilder createBuilder() {
+    nextBatchItemIndex = 0;
     return SimpleResponseMessage.builder();
   }
 
@@ -41,19 +49,21 @@ public class SimpleResponseMessageJsonDeserializer extends
           while (p.nextToken() != com.fasterxml.jackson.core.JsonToken.END_ARRAY) {
             try {
               builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
-              builder.responseBatchItemError(null);
             } catch (Exception e) {
               builder.responseBatchItem(null);
-              builder.responseBatchItemError(e);
+              builder.responseBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+            } finally {
+              nextBatchItemIndex++;
             }
           }
         } else {
           try {
             builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
-            builder.responseBatchItemError(null);
           } catch (Exception e) {
             builder.responseBatchItem(null);
-            builder.responseBatchItemError(e);
+            builder.responseBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+          } finally {
+            nextBatchItemIndex++;
           }
         }
       }

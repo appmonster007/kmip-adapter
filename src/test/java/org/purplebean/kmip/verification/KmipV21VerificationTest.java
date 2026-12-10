@@ -24,6 +24,7 @@ import javax.xml.transform.stream.StreamResult;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
@@ -183,35 +184,15 @@ public class KmipV21VerificationTest {
                 ? RequestMessageStructure.class
                 : ResponseMessageStructure.class;
             KmipDataType deserialized = xmlMapper.readValue(fragment, targetCls);
-            List<? extends Exception> batchErrors = List.of();
+            List<BatchItemDecodeError> batchErrors = List.of();
             if (deserialized instanceof RequestMessageStructure rm) {
               batchErrors = rm.getRequestBatchItemErrors();
             } else if (deserialized instanceof ResponseMessageStructure rm) {
               batchErrors = rm.getResponseBatchItemErrors();
             }
-            for (int j = 0; j < batchErrors.size(); j++) {
-              Exception be = batchErrors.get(j);
-              if (be != null) {
-                System.err.printf("  BATCH-ITEM-ERR %s %s[%d].batch[%d]: %s: %s%n",
-                    path.getFileName(), tag, i, j,
-                    be
-                        .getClass()
-                        .getSimpleName(), be.getMessage());
-                Throwable cur = be;
-                int depth = 0;
-                while (cur != null && depth < 4) {
-                  for (StackTraceElement fr : cur.getStackTrace()) {
-                    if (fr
-                        .getClassName()
-                        .startsWith("org.purplebean")) {
-                      System.err.printf("      at %s%n", fr);
-                      break;
-                    }
-                  }
-                  cur = cur.getCause();
-                  depth++;
-                }
-              }
+            for (BatchItemDecodeError be : batchErrors) {
+              System.err.printf("  BATCH-ITEM-ERR %s %s[%d].batch[%d]: %s%n",
+                  path.getFileName(), tag, i, be.batchItemIndex(), be.message());
             }
             verifyMessageFragment(fragment, tag, path
                 .getFileName()

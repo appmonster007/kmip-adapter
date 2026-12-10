@@ -14,6 +14,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.Singular;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.EncodingType;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
@@ -46,13 +47,13 @@ public class SimpleRequestMessage implements RequestMessageStructure {
   private final List<RequestBatchItemStructure> requestBatchItems;
   @NonNull
   @Singular
-  private final List<Exception> requestBatchItemErrors;
+  private final List<BatchItemDecodeError> requestBatchItemErrors;
 
   @Builder
   private SimpleRequestMessage(
       @NonNull RequestHeaderStructure requestHeader,
       List<RequestBatchItemStructure> requestBatchItems,
-      List<Exception> requestBatchItemErrors
+      List<BatchItemDecodeError> requestBatchItemErrors
   ) {
     this.requestHeader = requestHeader;
     this.requestBatchItems =
@@ -72,7 +73,8 @@ public class SimpleRequestMessage implements RequestMessageStructure {
   /**
    * Returns the {@link SimpleRequestMessage} instance wrapping the given value.
    */
-  public static SimpleRequestMessage of(List<KmipDataType> values, List<Exception> errors) {
+  public static SimpleRequestMessage of(List<KmipDataType> values,
+      List<BatchItemDecodeError> errors) {
     var builder = SimpleRequestMessage.builder();
     builder.requestBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -99,11 +101,6 @@ public class SimpleRequestMessage implements RequestMessageStructure {
     if (!isSupported()) {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
-    }
-    // Add validation logic here
-    if (requestBatchItems.size() != requestBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "requestBatchItems and requestBatchItemErrors must have the same size");
     }
   }
 

@@ -2,6 +2,7 @@ package org.purplebean.kmip.codec.ttlv.deserializer.model.v2x1.structure.request
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.request.RequestBatchItemStructure;
 import org.purplebean.kmip.api.request.RequestHeaderStructure;
@@ -22,8 +23,15 @@ public class RequestMessageTtlvDeserializer extends
     super(RequestMessage.kmipTag, RequestMessage.encodingType);
   }
 
+  /**
+   * Zero-based index of the next batch item to be decoded; reset at the start of each
+   * {@code deserialize} call via {@link #createBuilder()}.
+   */
+  private int nextBatchItemIndex;
+
   @Override
   protected RequestMessage.RequestMessageBuilder createBuilder() {
+    nextBatchItemIndex = 0;
     return RequestMessage.builder();
   }
 
@@ -37,10 +45,11 @@ public class RequestMessageTtlvDeserializer extends
       case KmipTag.Standard.BATCH_ITEM -> {
         try {
           builder.requestBatchItem(mapper.readValue(p, RequestBatchItemStructure.class));
-          builder.requestBatchItemError(null);
         } catch (Exception e) {
           builder.requestBatchItem(null);
-          builder.requestBatchItemError(e);
+          builder.requestBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+        } finally {
+          nextBatchItemIndex++;
         }
       }
       default -> throw new IllegalArgumentException("Unsupported tag: " + nodeTag);

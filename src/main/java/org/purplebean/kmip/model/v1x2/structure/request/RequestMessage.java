@@ -11,6 +11,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.Singular;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.EncodingType;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
@@ -47,13 +48,13 @@ public class RequestMessage implements RequestMessageStructure {
   private final List<RequestBatchItemStructure> requestBatchItems;
   @NonNull
   @Singular
-  private final List<Exception> requestBatchItemErrors;
+  private final List<BatchItemDecodeError> requestBatchItemErrors;
 
   @Builder
   private RequestMessage(
       @NonNull RequestHeaderStructure requestHeader,
       List<RequestBatchItemStructure> requestBatchItems,
-      List<Exception> requestBatchItemErrors
+      List<BatchItemDecodeError> requestBatchItemErrors
   ) {
     this.requestHeader = requestHeader;
     this.requestBatchItems =
@@ -66,7 +67,7 @@ public class RequestMessage implements RequestMessageStructure {
   /**
    * Returns the {@link RequestMessage} instance wrapping the given value.
    */
-  public static RequestMessage of(List<KmipDataType> values, List<Exception> errors) {
+  public static RequestMessage of(List<KmipDataType> values, List<BatchItemDecodeError> errors) {
     var builder = RequestMessage.builder();
     builder.requestBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -93,7 +94,7 @@ public class RequestMessage implements RequestMessageStructure {
   public static RequestMessage of(
       @NonNull RequestHeaderStructure requestHeader,
       @NonNull List<RequestBatchItemStructure> requestBatchItems,
-      @NonNull List<Exception> requestBatchItemErrors
+      @NonNull List<BatchItemDecodeError> requestBatchItemErrors
   ) {
     return RequestMessage
         .builder()
@@ -107,11 +108,6 @@ public class RequestMessage implements RequestMessageStructure {
     if (!isSupported()) {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
-    }
-    // Add validation logic here
-    if (requestBatchItems.size() != requestBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "requestBatchItems and requestBatchItemErrors must have the same size");
     }
   }
 

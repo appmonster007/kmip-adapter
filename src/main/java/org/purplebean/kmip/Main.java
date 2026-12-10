@@ -12,6 +12,7 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Set;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.api.request.RequestMessageStructure;
@@ -60,8 +61,10 @@ public class Main {
         .protocolVersion(protocolVersion)
         .build();
 
-    // Error list is not serialized/deserialized, so we keep it separate
-    List<Exception> errorList = List.of(new Exception("Error A"), new Exception("Error B"));
+    // Decode errors are not serialized to the wire; they only describe batch items that failed
+    // to decode, and need not have one entry per batch item.
+    List<BatchItemDecodeError> errorList = List.of(
+        new BatchItemDecodeError(0, "Error A"), new BatchItemDecodeError(1, "Error B"));
 
     SimpleRequestMessage requestMessage = SimpleRequestMessage
         .builder()

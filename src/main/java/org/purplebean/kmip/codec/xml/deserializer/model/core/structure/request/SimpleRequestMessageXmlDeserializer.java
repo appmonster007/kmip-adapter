@@ -3,6 +3,7 @@ package org.purplebean.kmip.codec.xml.deserializer.model.core.structure.request;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import java.io.IOException;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.request.RequestBatchItemStructure;
 import org.purplebean.kmip.api.request.RequestHeaderStructure;
@@ -23,8 +24,15 @@ public class SimpleRequestMessageXmlDeserializer extends
     super(SimpleRequestMessage.kmipTag, SimpleRequestMessage.encodingType);
   }
 
+  /**
+   * Zero-based index of the next batch item to be decoded; reset at the start of each
+   * {@code deserialize} call via {@link #createBuilder()}.
+   */
+  private int nextBatchItemIndex;
+
   @Override
   protected SimpleRequestMessage.SimpleRequestMessageBuilder createBuilder() {
+    nextBatchItemIndex = 0;
     return SimpleRequestMessage.builder();
   }
 
@@ -41,19 +49,21 @@ public class SimpleRequestMessageXmlDeserializer extends
           while (p.nextToken() != com.fasterxml.jackson.core.JsonToken.END_ARRAY) {
             try {
               builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
-              builder.requestBatchItemError(null);
             } catch (Exception e) {
               builder.requestBatchItem(null);
-              builder.requestBatchItemError(e);
+              builder.requestBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+            } finally {
+              nextBatchItemIndex++;
             }
           }
         } else {
           try {
             builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
-            builder.requestBatchItemError(null);
           } catch (Exception e) {
             builder.requestBatchItem(null);
-            builder.requestBatchItemError(e);
+            builder.requestBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+          } finally {
+            nextBatchItemIndex++;
           }
         }
       }

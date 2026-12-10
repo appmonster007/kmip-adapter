@@ -14,6 +14,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.Singular;
+import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.EncodingType;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
@@ -46,13 +47,13 @@ public class SimpleResponseMessage implements ResponseMessageStructure {
   private final List<ResponseBatchItemStructure> responseBatchItems;
   @NonNull
   @Singular
-  private final List<Exception> responseBatchItemErrors;
+  private final List<BatchItemDecodeError> responseBatchItemErrors;
 
   @Builder
   private SimpleResponseMessage(
       @NonNull ResponseHeaderStructure responseHeader,
       List<ResponseBatchItemStructure> responseBatchItems,
-      List<Exception> responseBatchItemErrors
+      List<BatchItemDecodeError> responseBatchItemErrors
   ) {
     this.responseHeader = responseHeader;
     this.responseBatchItems =
@@ -72,7 +73,8 @@ public class SimpleResponseMessage implements ResponseMessageStructure {
   /**
    * Returns the {@link SimpleResponseMessage} instance wrapping the given value.
    */
-  public static SimpleResponseMessage of(List<KmipDataType> values, List<Exception> errors) {
+  public static SimpleResponseMessage of(List<KmipDataType> values,
+      List<BatchItemDecodeError> errors) {
     var builder = SimpleResponseMessage.builder();
     builder.responseBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -99,10 +101,6 @@ public class SimpleResponseMessage implements ResponseMessageStructure {
     if (!isSupported()) {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
-    }
-    if (responseBatchItems.size() != responseBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "responseBatchItems and responseBatchItemErrors must have the same size");
     }
   }
 

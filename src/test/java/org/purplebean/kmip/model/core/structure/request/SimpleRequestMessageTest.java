@@ -28,7 +28,6 @@ class SimpleRequestMessageTest extends AbstractKmipStructureTestSuite<SimpleRequ
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         // leave requestBatchItemErrors empty via @Singular
         .build();
   }

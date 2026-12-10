@@ -50,7 +50,6 @@ class RequestMessageXmlTest extends AbstractXmlSerializationTestSuite<RequestMes
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 
@@ -73,7 +72,6 @@ class RequestMessageXmlTest extends AbstractXmlSerializationTestSuite<RequestMes
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 }

@@ -29,7 +29,6 @@ RequestHeader header = RequestHeader.builder()
 RequestMessage message = RequestMessage.builder()
     .requestHeader(header)
     .requestBatchItem(item)
-    .requestBatchItemError(new Exception("placeholder")) // see quirks
     .build();
 
 byte[] wire = KmipCodecManager.createTtlvMapper().writeValueAsBytes(message);
@@ -62,10 +61,14 @@ RequestMessage back = ttlv.readValue(wire, RequestMessage.class);
 
 ## Quirks to know
 
-- **Batch item errors.** `RequestMessage` keeps a parallel `List<Exception>` that is never
-  serialized, and its constructor requires it to have the same size as the batch item list. Supply
-  one placeholder per item when building by hand. Because exceptions compare by identity,
-  `message.equals(readBack)` is `false`; compare the re-serialized output instead, as the test does.
+- **Batch item decode errors.** `RequestMessage` keeps a `List<BatchItemDecodeError>` describing
+  batch items that failed to decode. It is never serialized to the wire and does not need to match
+  the batch item list's size (it defaults to empty, so there is no placeholder to supply when
+  building by hand). Each `BatchItemDecodeError` is a plain `(batchItemIndex, message)` record, not
+  a live exception, so two messages with the same decode outcome are `equals()`-equal even after a
+  round trip. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as
+  the batch item list (one placeholder per item) and broke `equals()` because `Exception` compares
+  by identity; that design is gone.
 - **Do not read through the interface in TTLV.** `ttlv.readValue(bytes, RequestMessageStructure.class)`
   resolves the header with the generic `SimpleRequestHeaderTtlvDeserializer`, which does not know
   `BatchCount`, and fails with `No class registered for tag 4325389`. JSON and XML resolve
