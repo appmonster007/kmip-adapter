@@ -2,7 +2,6 @@ package org.purplebean.kmip.codec.ttlv.deserializer.model.core.structure.request
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
-import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.codec.ttlv.deserializer.api.AbstractKmipDataTypeTtlvDeserializer;
 import org.purplebean.kmip.codec.ttlv.mapper.TtlvMapper;
@@ -36,7 +35,11 @@ public class SimpleRequestHeaderTtlvDeserializer extends
       case KmipTag.Standard.PROTOCOL_VERSION ->
           builder.protocolVersion(mapper.readValue(p, ProtocolVersion.class));
       default -> {
-        mapper.readValue(p, KmipDataType.class);
+        // SimpleRequestHeader only extracts the ProtocolVersion needed to resolve the spec.
+        // Every other field is deliberately skipped here (rather than generically decoded)
+        // since the tag->class registry is spec-gated and the spec is not yet known at this
+        // point; the field has already been fully split into its own buffer, so no further
+        // consumption is required to skip it.
       }
     }
   }
