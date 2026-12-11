@@ -26,6 +26,6 @@ public class HashOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "HashOpResponsePayload";
+    return "v2x1.structure.response.payload.HashOpResponsePayload";
   }
 }

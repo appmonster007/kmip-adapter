@@ -37,6 +37,6 @@ public class LocateOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "LocateOpRequestPayload";
+    return "v1x2.structure.request.payload.LocateOpRequestPayload";
   }
 }

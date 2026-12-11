@@ -32,6 +32,6 @@ public class RequestHeaderBenchmarkSubject extends KmipBenchmarkSubject<RequestH
 
   @Override
   public String name() {
-    return "RequestHeader";
+    return "v2x1.structure.request.RequestHeader";
   }
 }

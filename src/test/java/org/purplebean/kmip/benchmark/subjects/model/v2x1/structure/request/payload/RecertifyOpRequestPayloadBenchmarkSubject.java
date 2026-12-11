@@ -26,6 +26,6 @@ public class RecertifyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "RecertifyOpRequestPayload";
+    return "v2x1.structure.request.payload.RecertifyOpRequestPayload";
   }
 }

@@ -26,6 +26,6 @@ public class MacOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "MacOpResponsePayload";
+    return "v2x1.structure.response.payload.MacOpResponsePayload";
   }
 }

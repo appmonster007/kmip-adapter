@@ -32,6 +32,6 @@ public class ResponseBatchItemBenchmarkSubject extends KmipBenchmarkSubject<Resp
 
   @Override
   public String name() {
-    return "ResponseBatchItem";
+    return "v2x1.structure.response.ResponseBatchItem";
   }
 }

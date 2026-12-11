@@ -26,6 +26,6 @@ public class ReKeyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "ReKeyOpRequestPayload";
+    return "v2x1.structure.request.payload.ReKeyOpRequestPayload";
   }
 }

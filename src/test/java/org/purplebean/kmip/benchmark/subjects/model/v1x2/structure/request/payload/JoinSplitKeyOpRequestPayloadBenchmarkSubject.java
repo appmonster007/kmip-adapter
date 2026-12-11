@@ -31,6 +31,6 @@ public class JoinSplitKeyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "JoinSplitKeyOpRequestPayload";
+    return "v1x2.structure.request.payload.JoinSplitKeyOpRequestPayload";
   }
 }

@@ -28,6 +28,6 @@ public class ModifyAttributeOpResponsePayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "ModifyAttributeOpResponsePayload";
+    return "v2x1.structure.response.payload.ModifyAttributeOpResponsePayload";
   }
 }

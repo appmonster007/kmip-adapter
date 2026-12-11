@@ -36,7 +36,7 @@ public class CreateKeyPairOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "CreateKeyPairOpRequestPayload";
+    return "v1x2.structure.request.payload.CreateKeyPairOpRequestPayload";
   }
 
   @Override
