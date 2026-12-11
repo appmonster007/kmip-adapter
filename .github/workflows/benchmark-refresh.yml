@@ -1,0 +1,65 @@
+name: Benchmark Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force re-benchmark every subject, ignoring the incremental cache'
+        type: boolean
+        default: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run benchmarks (perf profile)
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            make perf FORCE=1
+          else
+            make perf
+          fi
+      - name: Summarize benchmark failures
+        if: always()
+        run: |
+          if [ -s target/benchmark-failures.txt ]; then
+            {
+              echo "### Benchmark failures"
+              echo
+              echo '```'
+              cat target/benchmark-failures.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### No benchmark failures" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload refreshed benchmark cache
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-cache
+          path: .benchmark-cache/
+      - name: Upload JMH results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmh-results
+          path: |
+            target/jmh-results.json
+            target/jmh-report.md
+            target/benchmarks/
+          if-no-files-found: ignore
+      - name: Upload benchmark failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-failures
+          path: target/benchmark-failures.txt
+          if-no-files-found: ignore

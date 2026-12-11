@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.TimeUnit;
 import org.openjdk.jmh.results.format.ResultFormatType;
 import org.openjdk.jmh.runner.Runner;
@@ -181,7 +183,10 @@ public final class JmhBenchmarkRunner {
         .forks(forks)
         .threads(threads)
         .timeUnit(TimeUnit.MICROSECONDS)
-        .shouldFailOnError(true)
+        // false: one subject throwing (e.g. a codec bug) must not abort the whole run and hide
+        // every other subject's results. Failures are instead collected explicitly below and
+        // reported, so a single run surfaces every broken subject instead of just the first one.
+        .shouldFailOnError(false)
         .shouldDoGC(true)
         .jvmArgs("-Xmx512m", "-Xms512m")
         .param("subject", chosenSubjects)
@@ -201,6 +206,8 @@ public final class JmhBenchmarkRunner {
 
     Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> freshResults =
         readJmhResultsBySubject(resultPath);
+
+    reportFailures(chosenSubjects, freshResults, projectRoot);
 
     // On a forced/full run, the ServiceLoader registry is authoritative: prune anything the
     // cache still remembers that no longer exists.
@@ -227,6 +234,50 @@ public final class JmhBenchmarkRunner {
     cache.save(cachePath);
     BenchmarkCache.saveSharedInfraHash(sharedHashPath, plan.sharedInfraHash());
     System.out.println("Incremental benchmark cache updated: " + cachePath);
+  }
+
+  /**
+   * The fixed set of {@code @Benchmark} methods on {@link KmipSerializationBenchmark}. With
+   * {@code shouldFailOnError(false)}, a subject whose codec round-trip throws simply has no
+   * entry for that method in the JMH results instead of aborting the run, so a per-subject,
+   * per-method diff against this expected set is the only way to tell "ran cleanly" apart from
+   * "crashed and was silently skipped".
+   */
+  private static final List<String> BENCHMARK_METHODS = List.of(
+      "jsonSerialize", "jsonDeserialize", "xmlSerialize", "xmlDeserialize",
+      "ttlvSerialize", "ttlvDeserialize");
+
+  /**
+   * Writes {@code target/benchmark-failures.txt} listing every (subject, benchmark method) pair
+   * that was requested but produced no JMH result, i.e. threw during the run. Empty (and the
+   * file still written, so CI can always find it) when nothing failed.
+   */
+  private static void reportFailures(String[] chosenSubjects,
+      Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> freshResults,
+      Path projectRoot) throws IOException {
+    Set<String> failures = new TreeSet<>();
+    for (String subject : chosenSubjects) {
+      Map<String, BenchmarkCacheEntry.MetricResult> bySubject = freshResults.get(subject);
+      for (String method : BENCHMARK_METHODS) {
+        if (bySubject == null || !bySubject.containsKey(method)) {
+          failures.add(subject + "." + method);
+        }
+      }
+    }
+
+    Path failuresPath = projectRoot.resolve("target/benchmark-failures.txt");
+    Files.createDirectories(failuresPath.getParent());
+    Files.writeString(failuresPath, String.join("\n", failures) + (failures.isEmpty() ? "" : "\n"));
+
+    if (failures.isEmpty()) {
+      System.out.println("JMH Runner: no benchmark failures.");
+      return;
+    }
+    System.out.println("JMH Runner: " + failures.size()
+        + " benchmark(s) failed (see " + failuresPath + "):");
+    for (String failure : failures) {
+      System.out.println("  FAILED  " + failure);
+    }
   }
 
   private static void mergeAndReport(BenchmarkCache cache,
