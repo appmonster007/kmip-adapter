@@ -95,6 +95,7 @@ public final class BatchItemAccumulator<T> {
    */
   public BatchItemAccumulator<T> set(int index, T item) {
     items.put(index, item);
+    errors.remove(index);
     bumpSize(index);
     return this;
   }
@@ -109,6 +110,7 @@ public final class BatchItemAccumulator<T> {
    */
   public BatchItemAccumulator<T> set(int index, Throwable cause) {
     errors.put(index, describe(cause));
+    items.remove(index);
     bumpSize(index);
     return this;
   }

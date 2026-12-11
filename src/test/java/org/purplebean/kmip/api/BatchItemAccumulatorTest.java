@@ -62,6 +62,35 @@ class BatchItemAccumulatorTest {
   }
 
   @Test
+  @DisplayName("set() at a repeated index overwrites the previous value, same as any Map")
+  void duplicateIndexOverwritesPreviousValue() {
+    var accumulator = new BatchItemAccumulator<String>();
+
+    accumulator.set(0, "first");
+    accumulator.set(0, "second");
+
+    assertThat(accumulator.items()).containsExactly("second");
+    assertThat(accumulator.errors()).isEmpty();
+  }
+
+  @Test
+  @DisplayName("set() at a repeated index also clears whatever the other kind left there")
+  void duplicateIndexAcrossKindsLeavesExactlyOne() {
+    var accumulator = new BatchItemAccumulator<String>();
+
+    accumulator.set(0, "first");
+    accumulator.set(0, new IllegalStateException("boom"));
+
+    assertThat(accumulator.items()).containsExactly((String) null);
+    assertThat(accumulator.errors()).containsExactly(Map.entry(0, "boom"));
+
+    accumulator.set(0, "second");
+
+    assertThat(accumulator.items()).containsExactly("second");
+    assertThat(accumulator.errors()).isEmpty();
+  }
+
+  @Test
   @DisplayName("concurrent set() calls at known indices land correctly regardless of finish order")
   void concurrentSetCallsAreSafe() throws InterruptedException {
     int taskCount = 50;
