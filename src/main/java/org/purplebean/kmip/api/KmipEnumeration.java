@@ -147,6 +147,68 @@ public interface KmipEnumeration extends KmipDataType {
   }
 
   /**
+   * A {@link Value} for an enumeration constant that cannot be resolved to any registered
+   * {@link KmipEnumeration} implementation class. This happens when the attribute carrying the
+   * value has a custom/vendor name that isn't itself a registered {@link KmipTag} — there's then
+   * no way to know which enumeration class's registry to consult, whether the wire form was a
+   * hex string (a genuinely out-of-registry/extension value, so only the integer is known) or a
+   * plain name string (a registered enum constant's name, serialized the normal way, but reached
+   * through an attribute name the reader can't map back to that enum class, so only the
+   * description is known). Preserves whichever of the two is known instead of throwing, at the
+   * cost of losing the specific enumeration type.
+   */
+  final class UnknownValue implements Value<UnknownValue> {
+    private final int value;
+    private final String description;
+
+    private UnknownValue(int value, String description) {
+      this.value = value;
+      this.description = description;
+    }
+
+    /**
+     * Creates an {@link UnknownValue} for a wire value read as a raw integer (e.g. an
+     * out-of-registry/extension value written as a hex string).
+     */
+    public static UnknownValue ofValue(int value) {
+      return new UnknownValue(value, String.format("0x%08X", value));
+    }
+
+    /**
+     * Creates an {@link UnknownValue} for a wire value read as a name string whose owning
+     * enumeration class could not be determined.
+     */
+    public static UnknownValue ofDescription(String description) {
+      return new UnknownValue(0, description);
+    }
+
+    @Override
+    public int getValue() {
+      return value;
+    }
+
+    @Override
+    public String getDescription() {
+      return description;
+    }
+
+    @Override
+    public boolean isSupported() {
+      return true;
+    }
+
+    @Override
+    public boolean isCustom() {
+      return true;
+    }
+
+    @Override
+    public UnknownValue inst() {
+      return this;
+    }
+  }
+
+  /**
    * A composite key for the enumeration registries.
    *
    * @param spec         The KMIP specification version.

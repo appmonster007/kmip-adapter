@@ -32,8 +32,11 @@ public class CustomAttributeXmlDeserializer extends
                           JsonParser p, DeserializationContext ctxt) throws IOException {
     KmipTag.Value nodeTag = KmipTag.fromName(tag);
     switch (nodeTag) {
-      case KmipTag.Standard.ATTRIBUTE_NAME ->
-          builder.attributeName(ctxt.readValue(p, AttributeName.class));
+      case KmipTag.Standard.ATTRIBUTE_NAME -> {
+        AttributeName attributeName = ctxt.readValue(p, AttributeName.class);
+        ctxt.setAttribute("attributeName", attributeName.getValue());
+        builder.attributeName(attributeName);
+      }
       case KmipTag.Standard.ATTRIBUTE_VALUE ->
           builder.attributeValue(ctxt.readValue(p, AttributeValue.class));
       default -> throw new IllegalArgumentException("Unsupported tag: " + nodeTag);

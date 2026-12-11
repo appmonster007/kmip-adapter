@@ -123,13 +123,15 @@ public class AttributeValueJsonDeserializer extends
       throws IOException {
     String attributeName = (String) ctxt.getAttribute("attributeName");
     Function<String, KmipEnumeration.Value<?>> factory = null;
-    try {
-      KmipTag.Value nodeTag =
-          KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
-      factory = KmipEnumeration.getFromName(nodeTag);
-    } catch (NoSuchElementException e) {
-      // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
-      // name to. Fall through to the raw numeric fallback below.
+    if (attributeName != null) {
+      try {
+        KmipTag.Value nodeTag =
+            KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
+        factory = KmipEnumeration.getFromName(nodeTag);
+      } catch (NoSuchElementException e) {
+        // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
+        // name to. Fall through to the raw numeric fallback below.
+      }
     }
 
     if (factory == null) {
@@ -143,15 +145,27 @@ public class AttributeValueJsonDeserializer extends
    * Reads an enumeration value for an attribute whose name has no registered {@link KmipTag},
    * so there's no {@link KmipEnumeration} to resolve a name against. Per the KMIP JSON/XML
    * profile, an unmapped/extension enumeration value is written as a hex string (e.g.
-   * {@code "0x80000001"}), not a bare number.
+   * {@code "0x80000001"}), not a bare number. But the attribute's name failing to resolve to a
+   * {@link KmipTag} doesn't mean the value itself is unmapped: a known {@link KmipEnumeration}
+   * value nested under a custom/vendor attribute name still serializes by its registered name
+   * (e.g. {@code "Active"}), not as a number. There is no way to recover which enumeration
+   * class that name belongs to without the attribute name, so an {@link
+   * KmipEnumeration.UnknownValue} preserving whichever of the two is known is returned, rather
+   * than throwing. {@link AttributeValue}'s ENUMERATION value is required to be a {@link
+   * KmipEnumeration.Value}, so a raw {@link Integer} or {@link String} cannot be stored directly.
    */
-  private Integer readRawEnumerationValue(JsonNode valueNode, DeserializationContext ctxt)
+  private KmipEnumeration.Value<?> readRawEnumerationValue(JsonNode valueNode,
+                                                           DeserializationContext ctxt)
       throws IOException {
     String raw = ctxt.readTreeAsValue(valueNode, String.class);
-    if (raw.matches("^0[xX].*")) {
-      return Integer.parseUnsignedInt(raw.replaceFirst("^0[xX]", ""), 16);
+    if (raw.matches("^0[xX][0-9a-fA-F]+$")) {
+      return KmipEnumeration.UnknownValue.ofValue(
+          Integer.parseUnsignedInt(raw.replaceFirst("^0[xX]", ""), 16));
     }
-    return Integer.parseInt(raw);
+    if (raw.matches("^-?[0-9]+$")) {
+      return KmipEnumeration.UnknownValue.ofValue(Integer.parseInt(raw));
+    }
+    return KmipEnumeration.UnknownValue.ofDescription(raw);
   }
 
   private List<KmipDataType> readStructureValue(DeserializationContext ctxt, JsonNode valueNode)

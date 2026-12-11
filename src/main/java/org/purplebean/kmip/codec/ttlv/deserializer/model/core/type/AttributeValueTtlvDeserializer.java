@@ -107,18 +107,22 @@ public class AttributeValueTtlvDeserializer extends
   private Object readEnumerationValue(ByteBuffer p, TtlvMapper mapper) throws IOException {
     String attributeName = (String) mapper.getAttribute("attributeName");
     Function<Integer, KmipEnumeration.Value<?>> factory = null;
-    try {
-      KmipTag.Value nodeTag =
-          KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
-      factory = KmipEnumeration.getFromValue(nodeTag);
-    } catch (NoSuchElementException e) {
-      // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
-      // value to. Fall through to the raw value below; TTLV is binary, so the on-the-wire
-      // 4-byte int is already unambiguous and needs no extra parsing.
+    if (attributeName != null) {
+      try {
+        KmipTag.Value nodeTag =
+            KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
+        factory = KmipEnumeration.getFromValue(nodeTag);
+      } catch (NoSuchElementException e) {
+        // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
+        // value to. Fall through to the raw value below; TTLV is binary, so the on-the-wire
+        // 4-byte int is already unambiguous and needs no extra parsing. AttributeValue's
+        // ENUMERATION value is required to be a KmipEnumeration.Value though, so the raw int is
+        // wrapped in an UnknownValue rather than returned directly.
+      }
     }
 
     Integer value = mapper.readValue(p, Integer.class);
-    return factory == null ? value : factory.apply(value);
+    return factory == null ? KmipEnumeration.UnknownValue.ofValue(value) : factory.apply(value);
   }
 
   private List<KmipDataType> readStructureValue(TtlvObject obj, TtlvMapper mapper)
