@@ -107,14 +107,18 @@ public class AttributeValueTtlvDeserializer extends
   private Object readEnumerationValue(ByteBuffer p, TtlvMapper mapper) throws IOException {
     String attributeName = (String) mapper.getAttribute("attributeName");
     Function<Integer, KmipEnumeration.Value<?>> factory = null;
-    try {
-      KmipTag.Value nodeTag =
-          KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
-      factory = KmipEnumeration.getFromValue(nodeTag);
-    } catch (NoSuchElementException e) {
-      // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
-      // value to. Fall through to the raw value below; TTLV is binary, so the on-the-wire
-      // 4-byte int is already unambiguous and needs no extra parsing.
+    if (attributeName != null) {
+      try {
+        KmipTag.Value nodeTag =
+            KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
+        factory = KmipEnumeration.getFromValue(nodeTag);
+      } catch (NoSuchElementException e) {
+        // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
+        // value to. Per the KMIP spec, a custom/vendor attribute's value is not interpreted by
+        // the receiver unless told out-of-band how to, so the raw value is kept as-is below;
+        // TTLV is binary, so the on-the-wire 4-byte int is already unambiguous and needs no
+        // extra parsing.
+      }
     }
 
     Integer value = mapper.readValue(p, Integer.class);
