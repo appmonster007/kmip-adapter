@@ -14,15 +14,19 @@ on:
           across multiple hour-capped runs without redoing subjects already measured fresh.
         type: string
         default: ''
+      timeout_minutes:
+        description: 'Job timeout in minutes. Default is 60; raise it for a one-off longer run.'
+        type: number
+        default: 60
 
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    # Always capped to roughly an hour, regardless of how many subjects are left: the runner
-    # now saves .benchmark-cache/ after every single subject (see JmhBenchmarkRunner), so a
-    # job hitting this timeout mid-run loses nothing already measured. Re-dispatch (force left
-    # off/false) to resume with whatever didn't fit in this hour.
-    timeout-minutes: 60
+    # Capped so a long forced run can't silently run forever: the runner now saves
+    # .benchmark-cache/ after every single subject (see JmhBenchmarkRunner), so a job hitting
+    # this timeout mid-run loses nothing already measured. Re-dispatch (subjects/force left off)
+    # to resume with whatever didn't fit.
+    timeout-minutes: ${{ inputs.timeout_minutes }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
