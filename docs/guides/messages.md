@@ -68,11 +68,14 @@ RequestMessage back = ttlv.readValue(wire, RequestMessage.class);
   index is structurally impossible — a second entry at the same index just overwrites the first,
   the same as any `Map`. The internal deserializers assign the index from a running loop counter,
   so it is always correct there; a caller hand-building a message has no such loop, so use
-  `org.purplebean.kmip.api.BatchItemAccumulator` instead of computing the index by hand — it derives
-  each entry's index from append order (`.add(item)` for a successful item, `.add(cause)` in place
-  of one that failed), so the index can't drift out of sync with what was actually appended. It is
-  not thread-safe (like the builders it feeds, one instance is meant to be built up by one thread).
-  `validate()` still rejects an out-of-range index regardless of how the map was built. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as
+  `org.purplebean.kmip.api.BatchItemAccumulator` instead of computing the index by hand. It supports
+  two calling patterns: `.add(item)`/`.add(cause)` derive the index from append order, for simple
+  sequential building; `.set(index, item)`/`.set(index, cause)` take a caller-supplied index, for
+  when each batch item is processed concurrently (e.g. dispatched to a thread pool) and results
+  come back in whatever order the workers finish — the caller already knows which index a task
+  belongs to from where it was dispatched, so it passes that index directly instead of letting
+  completion order decide it. Both styles, and any mix, are safe to call concurrently on the same
+  instance. `validate()` still rejects an out-of-range index regardless of how the map was built. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as
   the batch item list (one placeholder per item) and broke `equals()` because `Exception` compares
   by identity; that design is gone, as is the `BatchItemDecodeError` record that briefly replaced
   it — a plain `Map<Integer, String>` carries the same information with no extra type to learn.
