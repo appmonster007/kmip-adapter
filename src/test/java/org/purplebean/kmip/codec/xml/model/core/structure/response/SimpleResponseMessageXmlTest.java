@@ -42,7 +42,6 @@ class SimpleResponseMessageXmlTest
                 .builder()
                 .build())
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 
@@ -62,7 +61,6 @@ class SimpleResponseMessageXmlTest
                 .builder()
                 .build())
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 }

@@ -39,7 +39,6 @@ public class SimpleResponseMessageBenchmarkSubject
                 .builder()
                 .build())
             .build())
-        .responseBatchItemError(null)
         .build();
     initialize(subject, SimpleResponseMessage.class);
   }

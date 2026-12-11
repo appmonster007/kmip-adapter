@@ -31,7 +31,6 @@ class SimpleRequestMessageJsonTest
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 
@@ -49,7 +48,6 @@ class SimpleRequestMessageJsonTest
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 

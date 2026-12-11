@@ -44,7 +44,6 @@ class SimpleResponseMessageTest extends AbstractKmipStructureTestSuite<SimpleRes
                 .builder()
                 .build())
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 

@@ -46,19 +46,19 @@ public class SimpleRequestMessage implements RequestMessageStructure {
   private final List<RequestBatchItemStructure> requestBatchItems;
   @NonNull
   @Singular
-  private final List<Exception> requestBatchItemErrors;
+  private final Map<Integer, String> requestBatchItemErrors;
 
   @Builder
   private SimpleRequestMessage(
       @NonNull RequestHeaderStructure requestHeader,
       List<RequestBatchItemStructure> requestBatchItems,
-      List<Exception> requestBatchItemErrors
+      Map<Integer, String> requestBatchItemErrors
   ) {
     this.requestHeader = requestHeader;
     this.requestBatchItems =
         (requestBatchItems == null) ? Collections.emptyList() : requestBatchItems;
     this.requestBatchItemErrors =
-        (requestBatchItemErrors == null) ? Collections.emptyList() : requestBatchItemErrors;
+        (requestBatchItemErrors == null) ? Collections.emptyMap() : requestBatchItemErrors;
     validate();
   }
 
@@ -66,13 +66,14 @@ public class SimpleRequestMessage implements RequestMessageStructure {
    * Returns the {@link SimpleRequestMessage} instance wrapping the given value.
    */
   public static SimpleRequestMessage of(KmipDataType... values) {
-    return of(List.of(values), List.of());
+    return of(List.of(values), Map.of());
   }
 
   /**
    * Returns the {@link SimpleRequestMessage} instance wrapping the given value.
    */
-  public static SimpleRequestMessage of(List<KmipDataType> values, List<Exception> errors) {
+  public static SimpleRequestMessage of(List<KmipDataType> values,
+      Map<Integer, String> errors) {
     var builder = SimpleRequestMessage.builder();
     builder.requestBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -100,10 +101,12 @@ public class SimpleRequestMessage implements RequestMessageStructure {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
-    // Add validation logic here
-    if (requestBatchItems.size() != requestBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "requestBatchItems and requestBatchItemErrors must have the same size");
+    for (int batchItemIndex : requestBatchItemErrors.keySet()) {
+      if (batchItemIndex < 0 || batchItemIndex >= requestBatchItems.size()) {
+        throw new IllegalArgumentException(String.format(
+            "requestBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
+            batchItemIndex, requestBatchItems.size()));
+      }
     }
   }
 

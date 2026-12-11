@@ -3,6 +3,7 @@ package org.purplebean.kmip.codec.xml.deserializer.model.core.structure.response
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import java.io.IOException;
+import org.purplebean.kmip.api.BatchItemAccumulator;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.response.ResponseBatchItemStructure;
 import org.purplebean.kmip.api.response.ResponseHeaderStructure;
@@ -23,6 +24,9 @@ public class SimpleResponseMessageXmlDeserializer extends
     super(SimpleResponseMessage.kmipTag, SimpleResponseMessage.encodingType);
   }
 
+  private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
+      SimpleResponseMessageXmlDeserializer.class.getName() + ".nextBatchItemIndex";
+
   @Override
   protected SimpleResponseMessage.SimpleResponseMessageBuilder createBuilder() {
     return SimpleResponseMessage.builder();
@@ -40,21 +44,25 @@ public class SimpleResponseMessageXmlDeserializer extends
         if (p.isExpectedStartArrayToken()) { // Jackson XML may present repeated elements as an
           // array token sequence
           while (p.nextToken() != com.fasterxml.jackson.core.JsonToken.END_ARRAY) {
+            int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
             try {
               builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
-              builder.responseBatchItemError(null);
             } catch (Exception e) {
               builder.responseBatchItem(null);
-              builder.responseBatchItemError(e);
+              builder.responseBatchItemError(index, BatchItemAccumulator.describe(e));
+            } finally {
+              ctxt.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
             }
           }
         } else {
+          int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
           try {
             builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
-            builder.responseBatchItemError(null);
           } catch (Exception e) {
             builder.responseBatchItem(null);
-            builder.responseBatchItemError(e);
+            builder.responseBatchItemError(index, BatchItemAccumulator.describe(e));
+          } finally {
+            ctxt.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
           }
         }
       }

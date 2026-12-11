@@ -62,7 +62,7 @@ public interface ResponseMessageStructure extends KmipStructure {
    * A registry mapping a {@link RegistryKey} to a builder function that can construct a specific
    * {@link ResponseMessageStructure} instance from its constituent parts.
    */
-  Map<RegistryKey, BiFunction<List<KmipDataType>, List<Exception>, ?
+  Map<RegistryKey, BiFunction<List<KmipDataType>, Map<Integer, String>, ?
       extends ResponseMessageStructure>>
       BUILDER_REGISTRY = new ConcurrentHashMap<>();
 
@@ -78,7 +78,8 @@ public interface ResponseMessageStructure extends KmipStructure {
   static void register(
       KmipSpec spec,
       Class<? extends ResponseMessageStructure> clazz,
-      BiFunction<List<KmipDataType>, List<Exception>, ? extends ResponseMessageStructure> builder
+      BiFunction<List<KmipDataType>, Map<Integer, String>, ? extends ResponseMessageStructure>
+          builder
   ) {
     REGISTRY.put(new RegistryKey(spec), clazz);
     BUILDER_REGISTRY.put(new RegistryKey(spec), builder);
@@ -103,8 +104,8 @@ public interface ResponseMessageStructure extends KmipStructure {
    * @return The registered {@link BiFunction} builder for the active KMIP specification, or
    *     {@code null} if none is found.
    */
-  static BiFunction<List<KmipDataType>, List<Exception>, ? extends ResponseMessageStructure>
-      getBuilderFromRegistry() {
+  static BiFunction<List<KmipDataType>, Map<Integer, String>, ?
+      extends ResponseMessageStructure> getBuilderFromRegistry() {
     KmipSpec spec = KmipContext.getSpec();
     return BUILDER_REGISTRY.get(new RegistryKey(spec));
   }
@@ -115,11 +116,11 @@ public interface ResponseMessageStructure extends KmipStructure {
    * for the currently active {@link KmipContext}.
    *
    * @param values The list of {@link KmipDataType} values that constitute the message.
-   * @param errors A list of exceptions encountered during parsing, which may be relevant for
+   * @param errors A list of decode errors encountered during parsing, which may be relevant for
    *               constructing the object.
    * @return A new instance of a {@link ResponseMessageStructure} implementation.
    */
-  static ResponseMessageStructure of(List<KmipDataType> values, List<Exception> errors) {
+  static ResponseMessageStructure of(List<KmipDataType> values, Map<Integer, String> errors) {
     return getBuilderFromRegistry().apply(values, errors);
   }
 
@@ -143,9 +144,9 @@ public interface ResponseMessageStructure extends KmipStructure {
    * of individual {@link ResponseBatchItemStructure} objects within this response.
    * This list is typically populated during deserialization or validation.
    *
-   * @return A list of {@link Exception} instances related to batch item processing.
+   * @return A map of batch item index to a human-readable decode-failure message.
    */
-  List<? extends Exception> getResponseBatchItemErrors();
+  Map<Integer, String> getResponseBatchItemErrors();
 
   /**
    * A composite key for the registries, uniquely identifying an implementation by its KMIP

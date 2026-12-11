@@ -143,7 +143,6 @@ class DocumentationExamplesTest {
     RequestMessage message = RequestMessage.builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(new Exception("placeholder"))
         .build();
 
     var json = KmipCodecManager.createJsonMapper();

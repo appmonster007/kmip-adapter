@@ -33,7 +33,6 @@ class SimpleRequestMessageTtlvTest
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 
@@ -51,7 +50,6 @@ class SimpleRequestMessageTtlvTest
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 

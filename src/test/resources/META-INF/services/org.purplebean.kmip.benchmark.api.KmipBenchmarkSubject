@@ -547,7 +547,6 @@ org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.link.PublicKeyLinkBe
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.link.ReplacedObjectLinkBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.link.ReplacementObjectLinkBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.link.WrappingKeyLinkBenchmarkSubject
-org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.NameBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.OtpCredentialBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.PasswordCredentialBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.request.payload.CreateCredentialOpRequestPayloadBenchmarkSubject
