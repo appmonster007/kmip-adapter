@@ -26,12 +26,28 @@ jobs:
           else
             make perf
           fi
+      - name: Summarize benchmark failures
+        if: always()
+        run: |
+          if [ -s target/benchmark-failures.txt ]; then
+            {
+              echo "### Benchmark failures"
+              echo
+              echo '```'
+              cat target/benchmark-failures.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### No benchmark failures" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload refreshed benchmark cache
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-cache
           path: .benchmark-cache/
       - name: Upload JMH results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: jmh-results
@@ -39,4 +55,11 @@ jobs:
             target/jmh-results.json
             target/jmh-report.md
             target/benchmarks/
+          if-no-files-found: ignore
+      - name: Upload benchmark failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-failures
+          path: target/benchmark-failures.txt
           if-no-files-found: ignore
