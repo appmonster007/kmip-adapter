@@ -11,7 +11,11 @@ on:
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    # Always capped to roughly an hour, regardless of how many subjects are left: the runner
+    # now saves .benchmark-cache/ after every single subject (see JmhBenchmarkRunner), so a
+    # job hitting this timeout mid-run loses nothing already measured. Re-dispatch (force left
+    # off/false) to resume with whatever didn't fit in this hour.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5

@@ -174,40 +174,78 @@ public final class JmhBenchmarkRunner {
         "JMH config => threads=%d, forks=%d, wi=%d, wtMs=%d, mi=%d, mtMs=%d, timeUnit=%s%n",
         threads, forks, warmupIters, warmupMs, measureIters, measureMs, TimeUnit.MICROSECONDS);
 
-    ChainedOptionsBuilder builder = new OptionsBuilder()
-        .include(include)
-        .warmupIterations(warmupIters)
-        .warmupTime(TimeValue.milliseconds(warmupMs))
-        .measurementIterations(measureIters)
-        .measurementTime(TimeValue.milliseconds(measureMs))
-        .forks(forks)
-        .threads(threads)
-        .timeUnit(TimeUnit.MICROSECONDS)
-        // false: one subject throwing (e.g. a codec bug) must not abort the whole run and hide
-        // every other subject's results. Failures are instead collected explicitly below and
-        // reported, so a single run surfaces every broken subject instead of just the first one.
-        .shouldFailOnError(false)
-        .shouldDoGC(true)
-        .jvmArgs("-Xmx512m", "-Xms512m")
-        .param("subject", chosenSubjects)
-        .result(resultPath)
-        .resultFormat(resultFormat);
-
-    Options opt = builder.build();
-    System.out.println("Starting JMH benchmarks with include: " + include);
-    new Runner(opt).run();
-
-    if (resultFormat != ResultFormatType.JSON) {
-      System.out.println(
-          "JMH results written to: " + resultPath + " (format: " + resultFormat
-              + "); incremental cache merge/report requires JSON format and was skipped.");
-      return;
+    // contentHash per subject, needed to update the cache entry once that subject's own run
+    // completes (not all at the end): see the per-subject loop below.
+    Map<String, String> contentHashBySubject = new LinkedHashMap<>();
+    for (ChangeDetector.SubjectDecision decision : plan.decisions()) {
+      if (decision.shouldRun()) {
+        contentHashBySubject.put(decision.name(), decision.contentHash());
+      }
     }
 
-    Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> freshResults =
-        readJmhResultsBySubject(resultPath);
+    Path failuresPath = projectRoot.resolve("target/benchmark-failures.txt");
+    Set<String> allFailures = new TreeSet<>();
+    System.out.println("Starting JMH benchmarks with include: " + include);
 
-    reportFailures(chosenSubjects, freshResults, projectRoot);
+    // One subject per Runner.run() call, with the cache (and failures file) saved immediately
+    // after each one, rather than running every subject in a single JMH invocation and saving
+    // once at the end. A long forced run over every subject can be killed by an external time
+    // limit (e.g. a CI job timeout) partway through; saving only at the end would throw away
+    // every subject already measured. Saving per subject means a killed run still leaves a
+    // cache a later incremental run can pick up from, instead of starting over from scratch.
+    for (int i = 0; i < chosenSubjects.length; i++) {
+      String subject = chosenSubjects[i];
+      System.out.printf("JMH Runner: [%d/%d] benchmarking %s...%n", i + 1, chosenSubjects.length,
+          subject);
+
+      ChainedOptionsBuilder builder = new OptionsBuilder()
+          .include(include)
+          .warmupIterations(warmupIters)
+          .warmupTime(TimeValue.milliseconds(warmupMs))
+          .measurementIterations(measureIters)
+          .measurementTime(TimeValue.milliseconds(measureMs))
+          .forks(forks)
+          .threads(threads)
+          .timeUnit(TimeUnit.MICROSECONDS)
+          // false: one subject throwing (e.g. a codec bug) must not abort this subject's run
+          // and hide results already written this iteration; failures are instead collected
+          // explicitly below so every broken subject is still surfaced, not just the first one.
+          .shouldFailOnError(false)
+          .shouldDoGC(true)
+          .jvmArgs("-Xmx512m", "-Xms512m")
+          .param("subject", subject)
+          .result(resultPath)
+          .resultFormat(resultFormat);
+
+      new Runner(builder.build()).run();
+
+      if (resultFormat != ResultFormatType.JSON) {
+        System.out.println(
+            "JMH results written to: " + resultPath + " (format: " + resultFormat
+                + "); incremental cache merge/report requires JSON format and was skipped for "
+                + subject + ".");
+        continue;
+      }
+
+      Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> subjectResult =
+          readJmhResultsBySubject(resultPath);
+
+      collectFailures(subject, subjectResult.get(subject), allFailures);
+      writeFailures(failuresPath, allFailures);
+
+      mergeAndReport(cache, subjectResult, projectRoot, reportPath);
+      String contentHash = contentHashBySubject.get(subject);
+      if (contentHash != null) {
+        BenchmarkCacheEntry entry = cache.get(subject);
+        if (entry != null) {
+          entry.contentHash = contentHash;
+        }
+      }
+      cache.save(cachePath);
+      BenchmarkCache.saveSharedInfraHash(sharedHashPath, plan.sharedInfraHash());
+      System.out.println("Incremental benchmark cache updated after " + subject + ": "
+          + cachePath);
+    }
 
     // On a forced/full run, the ServiceLoader registry is authoritative: prune anything the
     // cache still remembers that no longer exists.
@@ -216,24 +254,19 @@ public final class JmhBenchmarkRunner {
       if (!pruned.isEmpty()) {
         System.out.println("JMH Runner: pruned stale cache entries no longer registered: "
             + pruned);
+        cache.save(cachePath);
       }
     }
 
-    mergeAndReport(cache, freshResults, projectRoot, reportPath);
-
-    // Persist updated per-subject hashes, even for ones whose results did not change shape.
-    for (ChangeDetector.SubjectDecision decision : plan.decisions()) {
-      if (!decision.shouldRun()) {
-        continue;
-      }
-      BenchmarkCacheEntry entry = cache.get(decision.name());
-      if (entry != null) {
-        entry.contentHash = decision.contentHash();
+    if (allFailures.isEmpty()) {
+      System.out.println("JMH Runner: no benchmark failures.");
+    } else {
+      System.out.println("JMH Runner: " + allFailures.size()
+          + " benchmark(s) failed (see " + failuresPath + "):");
+      for (String failure : allFailures) {
+        System.out.println("  FAILED  " + failure);
       }
     }
-    cache.save(cachePath);
-    BenchmarkCache.saveSharedInfraHash(sharedHashPath, plan.sharedInfraHash());
-    System.out.println("Incremental benchmark cache updated: " + cachePath);
   }
 
   /**
@@ -248,36 +281,27 @@ public final class JmhBenchmarkRunner {
       "ttlvSerialize", "ttlvDeserialize");
 
   /**
-   * Writes {@code target/benchmark-failures.txt} listing every (subject, benchmark method) pair
-   * that was requested but produced no JMH result, i.e. threw during the run. Empty (and the
-   * file still written, so CI can always find it) when nothing failed.
+   * Adds every (subject, benchmark method) pair that was requested but produced no JMH result
+   * for the given subject, i.e. threw during the run, into {@code failures}.
    */
-  private static void reportFailures(String[] chosenSubjects,
-      Map<String, Map<String, BenchmarkCacheEntry.MetricResult>> freshResults,
-      Path projectRoot) throws IOException {
-    Set<String> failures = new TreeSet<>();
-    for (String subject : chosenSubjects) {
-      Map<String, BenchmarkCacheEntry.MetricResult> bySubject = freshResults.get(subject);
-      for (String method : BENCHMARK_METHODS) {
-        if (bySubject == null || !bySubject.containsKey(method)) {
-          failures.add(subject + "." + method);
-        }
+  private static void collectFailures(String subject,
+      Map<String, BenchmarkCacheEntry.MetricResult> subjectResult, Set<String> failures) {
+    for (String method : BENCHMARK_METHODS) {
+      if (subjectResult == null || !subjectResult.containsKey(method)) {
+        failures.add(subject + "." + method);
       }
     }
+  }
 
-    Path failuresPath = projectRoot.resolve("target/benchmark-failures.txt");
+  /**
+   * Writes the failures collected so far to {@code target/benchmark-failures.txt}, overwriting
+   * it each time so it always reflects every failure seen up to the current subject. Written
+   * even when empty, so CI can always find the file.
+   */
+  private static void writeFailures(Path failuresPath, Set<String> failures) throws IOException {
     Files.createDirectories(failuresPath.getParent());
-    Files.writeString(failuresPath, String.join("\n", failures) + (failures.isEmpty() ? "" : "\n"));
-
-    if (failures.isEmpty()) {
-      System.out.println("JMH Runner: no benchmark failures.");
-      return;
-    }
-    System.out.println("JMH Runner: " + failures.size()
-        + " benchmark(s) failed (see " + failuresPath + "):");
-    for (String failure : failures) {
-      System.out.println("  FAILED  " + failure);
-    }
+    Files.writeString(failuresPath,
+        String.join("\n", failures) + (failures.isEmpty() ? "" : "\n"));
   }
 
   private static void mergeAndReport(BenchmarkCache cache,
