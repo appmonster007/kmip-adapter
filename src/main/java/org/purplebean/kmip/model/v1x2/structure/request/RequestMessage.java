@@ -109,7 +109,7 @@ public class RequestMessage implements RequestMessageStructure {
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
     for (int batchItemIndex : requestBatchItemErrors.keySet()) {
-      if (batchItemIndex >= requestBatchItems.size()) {
+      if (batchItemIndex < 0 || batchItemIndex >= requestBatchItems.size()) {
         throw new IllegalArgumentException(String.format(
             "requestBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
             batchItemIndex, requestBatchItems.size()));

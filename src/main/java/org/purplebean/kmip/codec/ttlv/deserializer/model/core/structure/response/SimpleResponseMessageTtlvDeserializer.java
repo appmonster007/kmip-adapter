@@ -24,15 +24,16 @@ public class SimpleResponseMessageTtlvDeserializer extends
     super(SimpleResponseMessage.kmipTag, SimpleResponseMessage.encodingType);
   }
 
-  /**
-   * Zero-based index of the next batch item to be decoded; reset at the start of each
-   * {@code deserialize} call via {@link #createBuilder()}.
-   */
-  private int nextBatchItemIndex;
+  private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
+      SimpleResponseMessageTtlvDeserializer.class.getName() + ".nextBatchItemIndex";
+
+  private int nextBatchItemIndex(TtlvMapper mapper) {
+    Integer index = (Integer) mapper.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
+    return index == null ? 0 : index;
+  }
 
   @Override
   protected SimpleResponseMessage.SimpleResponseMessageBuilder createBuilder() {
-    nextBatchItemIndex = 0;
     return SimpleResponseMessage.builder();
   }
 
@@ -44,13 +45,14 @@ public class SimpleResponseMessageTtlvDeserializer extends
       case KmipTag.Standard.RESPONSE_HEADER ->
           builder.responseHeader(mapper.readValue(p, ResponseHeaderStructure.class));
       case KmipTag.Standard.BATCH_ITEM -> {
+        int index = nextBatchItemIndex(mapper);
         try {
           builder.responseBatchItem(mapper.readValue(p, ResponseBatchItemStructure.class));
         } catch (Exception e) {
           builder.responseBatchItem(null);
-          builder.responseBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
+          builder.responseBatchItemError(index, BatchItemAccumulator.describe(e));
         } finally {
-          nextBatchItemIndex++;
+          mapper.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
         }
       }
       default -> throw new IllegalArgumentException("Unsupported tag: " + nodeTag);

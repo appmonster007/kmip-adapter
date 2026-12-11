@@ -24,15 +24,16 @@ public class SimpleResponseMessageJsonDeserializer extends
     super(SimpleResponseMessage.kmipTag, SimpleResponseMessage.encodingType);
   }
 
-  /**
-   * Zero-based index of the next batch item to be decoded; reset at the start of each
-   * {@code deserialize} call via {@link #createBuilder()}.
-   */
-  private int nextBatchItemIndex;
+  private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
+      SimpleResponseMessageJsonDeserializer.class.getName() + ".nextBatchItemIndex";
+
+  private int nextBatchItemIndex(DeserializationContext ctxt) {
+    Integer index = (Integer) ctxt.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
+    return index == null ? 0 : index;
+  }
 
   @Override
   protected SimpleResponseMessage.SimpleResponseMessageBuilder createBuilder() {
-    nextBatchItemIndex = 0;
     return SimpleResponseMessage.builder();
   }
 
@@ -47,23 +48,25 @@ public class SimpleResponseMessageJsonDeserializer extends
       case KmipTag.Standard.BATCH_ITEM -> {
         if (p.isExpectedStartArrayToken()) {
           while (p.nextToken() != com.fasterxml.jackson.core.JsonToken.END_ARRAY) {
+            int index = nextBatchItemIndex(ctxt);
             try {
               builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
             } catch (Exception e) {
               builder.responseBatchItem(null);
-              builder.responseBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
+              builder.responseBatchItemError(index, BatchItemAccumulator.describe(e));
             } finally {
-              nextBatchItemIndex++;
+              ctxt.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
             }
           }
         } else {
+          int index = nextBatchItemIndex(ctxt);
           try {
             builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
           } catch (Exception e) {
             builder.responseBatchItem(null);
-            builder.responseBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
+            builder.responseBatchItemError(index, BatchItemAccumulator.describe(e));
           } finally {
-            nextBatchItemIndex++;
+            ctxt.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
           }
         }
       }

@@ -97,7 +97,7 @@ public class ResponseMessage implements ResponseMessageStructure {
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
     for (int batchItemIndex : responseBatchItemErrors.keySet()) {
-      if (batchItemIndex >= responseBatchItems.size()) {
+      if (batchItemIndex < 0 || batchItemIndex >= responseBatchItems.size()) {
         throw new IllegalArgumentException(String.format(
             "responseBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
             batchItemIndex, responseBatchItems.size()));

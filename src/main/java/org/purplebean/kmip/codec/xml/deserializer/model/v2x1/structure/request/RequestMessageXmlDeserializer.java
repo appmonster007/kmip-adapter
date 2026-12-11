@@ -24,15 +24,16 @@ public class RequestMessageXmlDeserializer extends
     super(RequestMessage.kmipTag, RequestMessage.encodingType);
   }
 
-  /**
-   * Zero-based index of the next batch item to be decoded; reset at the start of each
-   * {@code deserialize} call via {@link #createBuilder()}.
-   */
-  private int nextBatchItemIndex;
+  private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
+      RequestMessageXmlDeserializer.class.getName() + ".nextBatchItemIndex";
+
+  private int nextBatchItemIndex(DeserializationContext ctxt) {
+    Integer index = (Integer) ctxt.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
+    return index == null ? 0 : index;
+  }
 
   @Override
   protected RequestMessage.RequestMessageBuilder createBuilder() {
-    nextBatchItemIndex = 0;
     return RequestMessage.builder();
   }
 
@@ -46,23 +47,25 @@ public class RequestMessageXmlDeserializer extends
       case KmipTag.Standard.BATCH_ITEM -> {
         if (p.isExpectedStartArrayToken()) {
           while (p.nextToken() != JsonToken.END_ARRAY) {
+            int index = nextBatchItemIndex(ctxt);
             try {
               builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
             } catch (Exception e) {
               builder.requestBatchItem(null);
-              builder.requestBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
+              builder.requestBatchItemError(index, BatchItemAccumulator.describe(e));
             } finally {
-              nextBatchItemIndex++;
+              ctxt.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
             }
           }
         } else {
+          int index = nextBatchItemIndex(ctxt);
           try {
             builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
           } catch (Exception e) {
             builder.requestBatchItem(null);
-            builder.requestBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
+            builder.requestBatchItemError(index, BatchItemAccumulator.describe(e));
           } finally {
-            nextBatchItemIndex++;
+            ctxt.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
           }
         }
       }

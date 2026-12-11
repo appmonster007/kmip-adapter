@@ -63,4 +63,24 @@ class SimpleRequestMessageTest extends AbstractKmipStructureTestSuite<SimpleRequ
         .requestBatchItemError(0, "out of range")
         .build());
   }
+
+  @Test
+  @DisplayName("rejects a requestBatchItemError with a negative batchItemIndex")
+  void rejectsNegativeBatchItemIndex() {
+    SimpleRequestHeader header = SimpleRequestHeader
+        .builder()
+        .protocolVersion(ProtocolVersion.of(1, 2))
+        .build();
+    SimpleRequestBatchItem item = SimpleRequestBatchItem
+        .builder()
+        .requestPayloadStructure(SimpleRequestPayload.of())
+        .build();
+
+    assertThatIllegalArgumentException().isThrownBy(() -> SimpleRequestMessage
+        .builder()
+        .requestHeader(header)
+        .requestBatchItem(item)
+        .requestBatchItemError(-1, "negative index")
+        .build());
+  }
 }
