@@ -2,7 +2,7 @@ package org.purplebean.kmip.codec.ttlv.deserializer.model.v1x2.structure.respons
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
-import org.purplebean.kmip.api.BatchItemDecodeError;
+import org.purplebean.kmip.api.BatchItemAccumulator;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.codec.ttlv.deserializer.api.AbstractKmipDataTypeTtlvDeserializer;
 import org.purplebean.kmip.codec.ttlv.mapper.TtlvMapper;
@@ -47,7 +47,7 @@ public class ResponseMessageTtlvDeserializer extends
           builder.responseBatchItem(mapper.readValue(p, ResponseBatchItem.class));
         } catch (Exception e) {
           builder.responseBatchItem(null);
-          builder.responseBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+          builder.responseBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
         } finally {
           nextBatchItemIndex++;
         }

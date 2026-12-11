@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -24,7 +25,6 @@ import javax.xml.transform.stream.StreamResult;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
@@ -184,15 +184,15 @@ public class KmipV21VerificationTest {
                 ? RequestMessageStructure.class
                 : ResponseMessageStructure.class;
             KmipDataType deserialized = xmlMapper.readValue(fragment, targetCls);
-            List<BatchItemDecodeError> batchErrors = List.of();
+            Map<Integer, String> batchErrors = Map.of();
             if (deserialized instanceof RequestMessageStructure rm) {
               batchErrors = rm.getRequestBatchItemErrors();
             } else if (deserialized instanceof ResponseMessageStructure rm) {
               batchErrors = rm.getResponseBatchItemErrors();
             }
-            for (BatchItemDecodeError be : batchErrors) {
+            for (Map.Entry<Integer, String> be : batchErrors.entrySet()) {
               System.err.printf("  BATCH-ITEM-ERR %s %s[%d].batch[%d]: %s%n",
-                  path.getFileName(), tag, i, be.batchItemIndex(), be.message());
+                  path.getFileName(), tag, i, be.getKey(), be.getValue());
             }
             verifyMessageFragment(fragment, tag, path
                 .getFileName()

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import java.io.IOException;
-import org.purplebean.kmip.api.BatchItemDecodeError;
+import org.purplebean.kmip.api.BatchItemAccumulator;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.response.ResponseBatchItemStructure;
 import org.purplebean.kmip.api.response.ResponseHeaderStructure;
@@ -50,7 +50,7 @@ public class ResponseMessageJsonDeserializer extends
               builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
             } catch (Exception e) {
               builder.responseBatchItem(null);
-              builder.responseBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+              builder.responseBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
             } finally {
               nextBatchItemIndex++;
             }
@@ -60,7 +60,7 @@ public class ResponseMessageJsonDeserializer extends
             builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItemStructure.class));
           } catch (Exception e) {
             builder.responseBatchItem(null);
-            builder.responseBatchItemError(BatchItemDecodeError.of(nextBatchItemIndex, e));
+            builder.responseBatchItemError(nextBatchItemIndex, BatchItemAccumulator.describe(e));
           } finally {
             nextBatchItemIndex++;
           }

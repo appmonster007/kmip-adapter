@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.model.core.structure.ProtocolVersion;
 import org.purplebean.kmip.test.suite.AbstractKmipStructureTestSuite;
@@ -61,28 +60,7 @@ class SimpleRequestMessageTest extends AbstractKmipStructureTestSuite<SimpleRequ
     assertThatIllegalArgumentException().isThrownBy(() -> SimpleRequestMessage
         .builder()
         .requestHeader(header)
-        .requestBatchItemError(BatchItemDecodeError.of(0, "out of range"))
-        .build());
-  }
-
-  @Test
-  @DisplayName("rejects two requestBatchItemErrors with the same batchItemIndex")
-  void rejectsDuplicateBatchItemIndex() {
-    SimpleRequestHeader header = SimpleRequestHeader
-        .builder()
-        .protocolVersion(ProtocolVersion.of(1, 2))
-        .build();
-    SimpleRequestBatchItem item = SimpleRequestBatchItem
-        .builder()
-        .requestPayloadStructure(SimpleRequestPayload.of())
-        .build();
-
-    assertThatIllegalArgumentException().isThrownBy(() -> SimpleRequestMessage
-        .builder()
-        .requestHeader(header)
-        .requestBatchItem(item)
-        .requestBatchItemError(BatchItemDecodeError.of(0, "first"))
-        .requestBatchItemError(BatchItemDecodeError.of(0, "second"))
+        .requestBatchItemError(0, "out of range")
         .build());
   }
 }

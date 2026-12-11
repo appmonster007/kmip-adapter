@@ -11,7 +11,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.Singular;
-import org.purplebean.kmip.api.BatchItemDecodeError;
 import org.purplebean.kmip.api.EncodingType;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
@@ -49,26 +48,26 @@ public class ResponseMessage implements ResponseMessageStructure {
 
   @NonNull
   @Singular
-  private final List<BatchItemDecodeError> responseBatchItemErrors;
+  private final Map<Integer, String> responseBatchItemErrors;
 
   @Builder
   private ResponseMessage(
       @NonNull ResponseHeaderStructure responseHeader,
       List<ResponseBatchItemStructure> responseBatchItems,
-      List<BatchItemDecodeError> responseBatchItemErrors
+      Map<Integer, String> responseBatchItemErrors
   ) {
     this.responseHeader = responseHeader;
     this.responseBatchItems =
         (responseBatchItems == null) ? Collections.emptyList() : responseBatchItems;
     this.responseBatchItemErrors =
-        (responseBatchItemErrors == null) ? Collections.emptyList() : responseBatchItemErrors;
+        (responseBatchItemErrors == null) ? Collections.emptyMap() : responseBatchItemErrors;
     validate();
   }
 
   /**
    * Returns the {@link ResponseMessage} instance wrapping the given value.
    */
-  public static ResponseMessage of(List<KmipDataType> values, List<BatchItemDecodeError> errors) {
+  public static ResponseMessage of(List<KmipDataType> values, Map<Integer, String> errors) {
     var builder = ResponseMessage.builder();
     builder.responseBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -96,20 +95,12 @@ public class ResponseMessage implements ResponseMessageStructure {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
-    for (BatchItemDecodeError error : responseBatchItemErrors) {
-      if (error.batchItemIndex() >= responseBatchItems.size()) {
+    for (int batchItemIndex : responseBatchItemErrors.keySet()) {
+      if (batchItemIndex >= responseBatchItems.size()) {
         throw new IllegalArgumentException(String.format(
             "responseBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
-            error.batchItemIndex(), responseBatchItems.size()));
+            batchItemIndex, responseBatchItems.size()));
       }
-    }
-    long distinctIndices = responseBatchItemErrors.stream()
-        .map(BatchItemDecodeError::batchItemIndex)
-        .distinct()
-        .count();
-    if (distinctIndices != responseBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "responseBatchItemErrors contains a duplicate batchItemIndex");
     }
   }
 

@@ -61,19 +61,21 @@ RequestMessage back = ttlv.readValue(wire, RequestMessage.class);
 
 ## Quirks to know
 
-- **Batch item decode errors.** `RequestMessage` keeps a `List<BatchItemDecodeError>` describing
-  batch items that failed to decode. It is never serialized to the wire and does not need to match
-  the batch item list's size (it defaults to empty, so there is no placeholder to supply when
-  building by hand). Each `BatchItemDecodeError` is a plain `(batchItemIndex, message)` record, not
-  a live exception, so two messages with the same decode outcome are `equals()`-equal even after a
-  round trip. The internal deserializers assign `batchItemIndex` from a running loop counter, so it
-  is always correct there; a caller hand-building a message has no such loop, so use
+- **Batch item decode errors.** `RequestMessage` keeps a `Map<Integer, String>` (batch item index
+  to a human-readable failure message) describing batch items that failed to decode. It is never
+  serialized to the wire and does not need to match the batch item list's size (it defaults to
+  empty, so there is no placeholder to supply when building by hand). Being a `Map`, a duplicate
+  index is structurally impossible — a second entry at the same index just overwrites the first,
+  the same as any `Map`. The internal deserializers assign the index from a running loop counter,
+  so it is always correct there; a caller hand-building a message has no such loop, so use
   `org.purplebean.kmip.api.BatchItemAccumulator` instead of computing the index by hand — it derives
-  each error's index from append order (`.add(item)` for a successful item, `.add(cause)` in place
-  of one that failed), and `validate()` now rejects an out-of-range or duplicate `batchItemIndex`
-  regardless of how the list was built. The *previous* design kept a raw `List<Exception>` that had
-  to be exactly as long as the batch item list (one placeholder per item) and broke `equals()`
-  because `Exception` compares by identity; that design is gone.
+  each entry's index from append order (`.add(item)` for a successful item, `.add(cause)` in place
+  of one that failed), so the index can't drift out of sync with what was actually appended. It is
+  not thread-safe (like the builders it feeds, one instance is meant to be built up by one thread).
+  `validate()` still rejects an out-of-range index regardless of how the map was built. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as
+  the batch item list (one placeholder per item) and broke `equals()` because `Exception` compares
+  by identity; that design is gone, as is the `BatchItemDecodeError` record that briefly replaced
+  it — a plain `Map<Integer, String>` carries the same information with no extra type to learn.
 - **Do not read through the interface in TTLV.** `ttlv.readValue(bytes, RequestMessageStructure.class)`
   resolves the header with the generic `SimpleRequestHeaderTtlvDeserializer`, which does not know
   `BatchCount`, and fails with `No class registered for tag 4325389`. JSON and XML resolve

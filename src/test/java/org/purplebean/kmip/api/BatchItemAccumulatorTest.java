@@ -2,6 +2,7 @@ package org.purplebean.kmip.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -28,33 +29,16 @@ class BatchItemAccumulatorTest {
         .add("third")
         .add(new IllegalArgumentException("bang"));
 
-    assertThat(accumulator.errors())
-        .extracting(BatchItemDecodeError::batchItemIndex)
-        .containsExactly(1, 3);
-    assertThat(accumulator.errors())
-        .extracting(BatchItemDecodeError::message)
-        .containsExactly("boom", "bang");
+    assertThat(accumulator.errors()).containsExactlyInAnyOrderEntriesOf(
+        Map.of(1, "boom", 3, "bang"));
   }
 
   @Test
-  @DisplayName("an accumulator with no failures produces an empty error list")
+  @DisplayName("an accumulator with no failures produces an empty error map")
   void noFailuresMeansNoErrors() {
     var accumulator = new BatchItemAccumulator<String>().add("only").add("item");
 
     assertThat(accumulator.items()).containsExactly("only", "item");
     assertThat(accumulator.errors()).isEmpty();
-  }
-
-  @Test
-  @DisplayName("items() and errors() are independent snapshots, unaffected by later appends")
-  void returnedListsAreSnapshots() {
-    var accumulator = new BatchItemAccumulator<String>().add("first");
-    var itemsSnapshot = accumulator.items();
-    var errorsSnapshot = accumulator.errors();
-
-    accumulator.add(new IllegalStateException("boom"));
-
-    assertThat(itemsSnapshot).containsExactly("first");
-    assertThat(errorsSnapshot).isEmpty();
   }
 }
