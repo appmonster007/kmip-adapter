@@ -259,42 +259,42 @@
   },
   "AlternativeName" : {
     "contentHash" : "b1a2d0788dce0702bc0945c5a60066743538f9e88e6f9c4fe84d586fb27887d1",
-    "lastMeasuredAt" : "2026-12-10T21:33:47.810378Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:12:49.889782061Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.048774573545473,
-        "error" : "NaN",
+        "score" : 0.034723174064557945,
+        "error" : 0.04613354490782011,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.7500932659479775,
-        "error" : "NaN",
+        "score" : 1.3022584859804094,
+        "error" : 0.06805833805346514,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 1.4339181868552515,
-        "error" : "NaN",
+        "score" : 1.1396385789988694,
+        "error" : 0.7736764462656184,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 5.268962453807937,
-        "error" : "NaN",
+        "score" : 1.6132191793994668,
+        "error" : 0.29162206047233785,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.09825655832979452,
-        "error" : "NaN",
+        "score" : 0.028739535100722136,
+        "error" : 0.03144021880415838,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.5357568284446051,
-        "error" : "NaN",
+        "score" : 0.7167784606326063,
+        "error" : 0.06764682461808051,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -302,42 +302,42 @@
   },
   "AlternativeNameType" : {
     "contentHash" : "652e4facfb7f455123119eee5b50979c080bb8771163f7f91b22f73fa0ccbf95",
-    "lastMeasuredAt" : "2026-12-10T23:27:39.791182Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:30:12.255320213Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.249167808800622,
-        "error" : "NaN",
+        "score" : 0.3436065106179563,
+        "error" : 0.5582602618430903,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 7.118934082003098,
-        "error" : "NaN",
+        "score" : 4.272155528092069,
+        "error" : 4.1154495311211425,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 17.882416136735458,
-        "error" : "NaN",
+        "score" : 7.252265390834623,
+        "error" : 8.355582602392335,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 14.64957848199085,
-        "error" : "NaN",
+        "score" : 9.457721148429126,
+        "error" : 6.7202915207523155,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4506566069846834,
-        "error" : "NaN",
+        "score" : 0.21291615578343492,
+        "error" : 0.5252626642586172,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.9786672740037592,
-        "error" : "NaN",
+        "score" : 1.9366465542109055,
+        "error" : 1.285751643707115,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -517,42 +517,42 @@
   },
   "ApplicationSpecificInformation" : {
     "contentHash" : "92b1082ab940a9b7df97842b1f32d6b21f6b42dc742cc4d9d3cd6fe6c562c595",
-    "lastMeasuredAt" : "2026-12-10T21:34:00.086565Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:13:39.637356130Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.04547496666025242,
-        "error" : "NaN",
+        "score" : 0.10993645799586074,
+        "error" : 0.21254270015515125,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 1.0191149139742492,
-        "error" : "NaN",
+        "score" : 1.3143930374930706,
+        "error" : 0.11554921592030516,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 1.9274541582484577,
-        "error" : "NaN",
+        "score" : 1.2952619958677558,
+        "error" : 0.05139543316649443,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 3.444187053490813,
-        "error" : "NaN",
+        "score" : 1.59478914382563,
+        "error" : 0.16629040278675433,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.09509191779808689,
-        "error" : "NaN",
+        "score" : 0.13032675649309475,
+        "error" : 0.11841046952350168,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.355130017240126,
-        "error" : "NaN",
+        "score" : 0.7344685876559559,
+        "error" : 0.16111692105497727,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -990,42 +990,42 @@
   },
   "AttestationCredential" : {
     "contentHash" : "c8a4c77d1ffdb82d5d432e7f80b7d3d07d4e07f13801648c4aa70ae15a0bac45",
-    "lastMeasuredAt" : "2026-12-10T23:27:58.515461Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:14:29.827950394Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.02026307092774129,
-        "error" : "NaN",
+        "score" : 0.0448234774841352,
+        "error" : 0.010108236779938938,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.5283072433258095,
-        "error" : "NaN",
+        "score" : 0.6248125340195984,
+        "error" : 0.044770827372176816,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.24652492075840726,
-        "error" : "NaN",
+        "score" : 0.48237643870403446,
+        "error" : 0.339402315222636,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 1.7006592598117112,
-        "error" : "NaN",
+        "score" : 0.7460119919542914,
+        "error" : 0.09825859840205718,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.0681937439317685,
-        "error" : "NaN",
+        "score" : 0.044946315951110184,
+        "error" : 0.03259696775827776,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.7416141765363284,
-        "error" : "NaN",
+        "score" : 0.38626705118986504,
+        "error" : 0.11442487089637471,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1076,42 +1076,42 @@
   },
   "AttestationType" : {
     "contentHash" : "aafbed025646dddd9abff7599e523614213d715d714fbfc0a278a86bb19033dd",
-    "lastMeasuredAt" : "2026-12-10T21:24:17.128569Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:31:13.147337036Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.0046714456451509,
-        "error" : "NaN",
+        "score" : 2.086529615991923,
+        "error" : 1.1285385551628353,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.7258554447266,
-        "error" : "NaN",
+        "score" : 5.865532340571386,
+        "error" : 1.2485914864523682,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 16.13106386301837,
-        "error" : "NaN",
+        "score" : 10.822760682507953,
+        "error" : 3.387870449346447,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 16.552918744515242,
-        "error" : "NaN",
+        "score" : 9.518344075392744,
+        "error" : 3.618379859508426,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4511842712776842,
-        "error" : "NaN",
+        "score" : 0.8576187257578397,
+        "error" : 1.1596916080074031,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.578730692955385,
-        "error" : "NaN",
+        "score" : 2.1074976194495276,
+        "error" : 1.702611594303656,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1420,42 +1420,42 @@
   },
   "Authentication" : {
     "contentHash" : "24d8b392d86f4dbef2027ddfd6422b60677c34df408f20bd6f157e4b5179a90a",
-    "lastMeasuredAt" : "2026-12-10T23:28:56.764750Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:16:09.449912592Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.008505788640224946,
-        "error" : "NaN",
+        "score" : 0.02142653178577308,
+        "error" : 0.005812079662447713,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.2915427433528899,
-        "error" : "NaN",
+        "score" : 0.21459991502523712,
+        "error" : 0.07301836089452039,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.16457374589660245,
-        "error" : "NaN",
+        "score" : 0.11715614463484421,
+        "error" : 0.14650811378120937,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 0.7877027900625545,
-        "error" : "NaN",
+        "score" : 0.2542251964536641,
+        "error" : 0.015658820579988394,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.013099821113263941,
-        "error" : "NaN",
+        "score" : 0.02137635549296612,
+        "error" : 0.025730541536375745,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.35419451938863145,
-        "error" : "NaN",
+        "score" : 0.15959437406027424,
+        "error" : 0.010474290015661157,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1549,42 +1549,42 @@
   },
   "BatchErrorContinuationOption" : {
     "contentHash" : "a4912434177e466a9dd30011b35b9c641f6110a2b78c34fe5bcbcf6428606df5",
-    "lastMeasuredAt" : "2026-12-10T21:24:27.770863Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:32:09.309711497Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.6365288731197154,
-        "error" : "NaN",
+        "score" : 1.893901647199494,
+        "error" : 0.9040916062847049,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 9.38787639315099,
-        "error" : "NaN",
+        "score" : 5.262094190158516,
+        "error" : 0.3974098096020225,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 18.412027258383684,
-        "error" : "NaN",
+        "score" : 8.78123084777601,
+        "error" : 1.3692454487715822,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 18.794006679365488,
-        "error" : "NaN",
+        "score" : 9.644158163595518,
+        "error" : 2.9635239330303946,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.39162136224482974,
-        "error" : "NaN",
+        "score" : 1.0559454205461614,
+        "error" : 0.26044574221104316,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2499903412937634,
-        "error" : "NaN",
+        "score" : 2.244375714904124,
+        "error" : 1.1438687296529393,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1678,42 +1678,42 @@
   },
   "BlockCipherMode" : {
     "contentHash" : "a9c4c0b9ff11b99bbebfae7a8943f457de18faf3116c60c92e6b83be65d91d72",
-    "lastMeasuredAt" : "2026-12-10T21:24:38.428025Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:33:03.819356335Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.43595144161485594,
-        "error" : "NaN",
+        "score" : 2.2797112442843175,
+        "error" : 0.3998950558887765,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 16.904504524316764,
-        "error" : "NaN",
+        "score" : 5.5483080231270385,
+        "error" : 0.3270347810578755,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 16.92234317720701,
-        "error" : "NaN",
+        "score" : 8.064453266677988,
+        "error" : 0.41514851567458133,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 13.902229799079585,
-        "error" : "NaN",
+        "score" : 9.395000546717863,
+        "error" : 2.085253049964219,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.524652682403247,
-        "error" : "NaN",
+        "score" : 1.1220560624664422,
+        "error" : 0.460150939654535,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.4472570372759215,
-        "error" : "NaN",
+        "score" : 2.349752002579245,
+        "error" : 0.32519218500492103,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1850,42 +1850,42 @@
   },
   "CancellationResult" : {
     "contentHash" : "217c570833ca508f8eb64bc8cf26e13fb656ff5ece3fbf3b5ce97181f0c47cee",
-    "lastMeasuredAt" : "2026-12-10T21:24:49.169235Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:33:57.701253931Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.1005699594798,
-        "error" : "NaN",
+        "score" : 2.3417948693533486,
+        "error" : 0.9732248106462567,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 8.573553146486285,
-        "error" : "NaN",
+        "score" : 5.346416418073359,
+        "error" : 0.3913788556849057,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.858641283650716,
-        "error" : "NaN",
+        "score" : 7.943125597389054,
+        "error" : 0.6387952874355394,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.696496239639327,
-        "error" : "NaN",
+        "score" : 9.167651077376533,
+        "error" : 2.694338457210398,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4006614583410887,
-        "error" : "NaN",
+        "score" : 1.1935339724676954,
+        "error" : 0.16121971860297937,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.959638569173131,
-        "error" : "NaN",
+        "score" : 2.2263474441466613,
+        "error" : 0.08895671573856023,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1936,42 +1936,42 @@
   },
   "Certificate" : {
     "contentHash" : "971769f9697ea2cbd65010861cd5f8793dd36bbacbbfa72961c58df3068ab599",
-    "lastMeasuredAt" : "2026-12-10T21:34:15.888032Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:16:57.867174026Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.03544633180492051,
-        "error" : "NaN",
+        "score" : 0.08016299770140968,
+        "error" : 0.12365858446250978,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.5658749776749965,
-        "error" : "NaN",
+        "score" : 1.3199612858882386,
+        "error" : 0.1306435443649579,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 2.2502200562483767,
-        "error" : "NaN",
+        "score" : 1.2928316666829587,
+        "error" : 0.45268644117995027,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 3.4462757107997697,
-        "error" : "NaN",
+        "score" : 1.601680752079575,
+        "error" : 0.14908055327063846,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.06944043752466243,
-        "error" : "NaN",
+        "score" : 0.09213104836018049,
+        "error" : 0.00944137385582177,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.9713176039336797,
-        "error" : "NaN",
+        "score" : 0.7604051587848571,
+        "error" : 0.06973690881936964,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -1979,42 +1979,42 @@
   },
   "CertificateIdentifier" : {
     "contentHash" : "267fd310878eb1713985fcd5d8f1a1d0451f5b201e54948399ade228e67ef0d0",
-    "lastMeasuredAt" : "2026-12-10T21:34:27.835450Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:17:48.346144397Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.05234457702981091,
-        "error" : "NaN",
+        "score" : 0.16540439812914925,
+        "error" : 0.011659995054898621,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 1.1186405742200691,
-        "error" : "NaN",
+        "score" : 1.2796899398683537,
+        "error" : 0.4492398402170138,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 2.343023162976256,
-        "error" : "NaN",
+        "score" : 1.3200546664809794,
+        "error" : 0.18295520170956753,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.684040320169222,
-        "error" : "NaN",
+        "score" : 1.6501336353913143,
+        "error" : 0.2575751517954723,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.08445448276362816,
-        "error" : "NaN",
+        "score" : 0.1341878477685295,
+        "error" : 0.17182937950317104,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.1444005344850408,
-        "error" : "NaN",
+        "score" : 0.7211972766894746,
+        "error" : 0.06179816483102855,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -2022,42 +2022,42 @@
   },
   "CertificateIssuer" : {
     "contentHash" : "f7aa109cf177f5fe0bdbd7bcf668ada7d821aef8260a47c43cca40f1ade63731",
-    "lastMeasuredAt" : "2026-12-10T21:34:39.873373Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:18:38.600724650Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.050303998019288775,
-        "error" : "NaN",
+        "score" : 0.15322794518409846,
+        "error" : 0.09132475929993518,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.8772043164061167,
-        "error" : "NaN",
+        "score" : 1.3085880051641587,
+        "error" : 0.07683698612766184,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 1.4631111292467918,
-        "error" : "NaN",
+        "score" : 1.2833338758969952,
+        "error" : 0.10072897180076619,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.721409000893534,
-        "error" : "NaN",
+        "score" : 1.6714508347240868,
+        "error" : 0.12669037153769952,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.09286494262462205,
-        "error" : "NaN",
+        "score" : 0.15123987784213289,
+        "error" : 0.11937211645239554,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.9981824966679409,
-        "error" : "NaN",
+        "score" : 0.7363810432216006,
+        "error" : 0.0462072137786078,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -2581,42 +2581,42 @@
   },
   "CertificateRequestType" : {
     "contentHash" : "ffd046441cd3c235cb35afcdc60e22d6b8d2cc15b372daa56ad6b110b237ff1d",
-    "lastMeasuredAt" : "2026-12-10T21:25:00.429730Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:34:50.105721978Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.7078118503460645,
-        "error" : "NaN",
+        "score" : 2.3487168608061078,
+        "error" : 0.22218278598990204,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.141198131642726,
-        "error" : "NaN",
+        "score" : 5.702404187117432,
+        "error" : 1.4001635822188,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.389501529896883,
-        "error" : "NaN",
+        "score" : 8.071201310567094,
+        "error" : 2.760362712181966,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.297168457584462,
-        "error" : "NaN",
+        "score" : 9.414447702714828,
+        "error" : 0.9141917378566129,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4227812842610528,
-        "error" : "NaN",
+        "score" : 1.206721642593965,
+        "error" : 0.07204052338162212,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2568181637066616,
-        "error" : "NaN",
+        "score" : 2.3536199986916504,
+        "error" : 0.2126042644767566,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -2667,42 +2667,42 @@
   },
   "CertificateSubject" : {
     "contentHash" : "23686aa7d16f089db64496cea93435852aa3e5311b801396f73bfde006d59afb",
-    "lastMeasuredAt" : "2026-12-10T21:34:52.113317Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:19:27.939719330Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.049295200388654675,
-        "error" : "NaN",
+        "score" : 0.15407896221401562,
+        "error" : 0.09941128068493273,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.8132774679270387,
-        "error" : "NaN",
+        "score" : 1.256390006729625,
+        "error" : 0.2233010373777782,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 1.2504599559578096,
-        "error" : "NaN",
+        "score" : 1.3498675294218507,
+        "error" : 0.39951565190419364,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.952188849906531,
-        "error" : "NaN",
+        "score" : 1.6479111438798224,
+        "error" : 0.19306736320022747,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.07377965773860104,
-        "error" : "NaN",
+        "score" : 0.14728615388594365,
+        "error" : 0.05457119035195909,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.5544264323492781,
-        "error" : "NaN",
+        "score" : 0.7246279472396091,
+        "error" : 0.04056921972070658,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -3097,42 +3097,42 @@
   },
   "CertificateType" : {
     "contentHash" : "ec50cd24b563afc9ff6445c074a6b70e305d2aae7df0e9c0c8f5aaa895df6f49",
-    "lastMeasuredAt" : "2026-12-10T21:25:11.422658Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:35:42.688682233Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.6676430725397089,
-        "error" : "NaN",
+        "score" : 2.341334487461641,
+        "error" : 0.19790494267651657,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.23808890552385,
-        "error" : "NaN",
+        "score" : 5.537922716509522,
+        "error" : 0.36908921372009545,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.53994889917807,
-        "error" : "NaN",
+        "score" : 8.121012884558882,
+        "error" : 1.2172838078590522,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.673719270653375,
-        "error" : "NaN",
+        "score" : 9.24220316654718,
+        "error" : 1.177271750096411,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3368439542429616,
-        "error" : "NaN",
+        "score" : 1.2228185987723976,
+        "error" : 0.08138882946642169,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.0801935840162185,
-        "error" : "NaN",
+        "score" : 2.3379634594307506,
+        "error" : 0.11770706252161373,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -3398,42 +3398,42 @@
   },
   "ClientRegistrationMethod" : {
     "contentHash" : "125db8e38c59790291bbec1c4a81a3162893433baa6d61d53673da689c837df2",
-    "lastMeasuredAt" : "2026-12-10T21:25:22.542777Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:36:35.764911474Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.1463450829703195,
-        "error" : "NaN",
+        "score" : 2.323974772437727,
+        "error" : 0.5425317920428903,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 13.2739018654589,
-        "error" : "NaN",
+        "score" : 5.212785781468865,
+        "error" : 0.5248961656381834,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.712416102238905,
-        "error" : "NaN",
+        "score" : 8.230961897336325,
+        "error" : 0.4966705881955452,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.7159243499916,
-        "error" : "NaN",
+        "score" : 9.276289953043726,
+        "error" : 0.8138201615532881,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.5180912630569617,
-        "error" : "NaN",
+        "score" : 1.1966710305619905,
+        "error" : 0.11197553059008336,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.5242540550050228,
-        "error" : "NaN",
+        "score" : 2.262996443720463,
+        "error" : 1.1036158173174702,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -3570,42 +3570,42 @@
   },
   "CommonTemplateAttribute" : {
     "contentHash" : "bbec8f0e1e6594897919cd899be2ef644c9d1fed3ea713c3c12dca4045ef976c",
-    "lastMeasuredAt" : "2026-12-10T21:35:04.331514Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:20:17.700670482Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.025992633316434286,
-        "error" : "NaN",
+        "score" : 0.06576162987053186,
+        "error" : 0.08131046672151797,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.38812612875971286,
-        "error" : "NaN",
+        "score" : 0.6924508700767594,
+        "error" : 0.07805440386041963,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.41080712262905283,
-        "error" : "NaN",
+        "score" : 0.565317567483771,
+        "error" : 0.07123114459320072,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 2.6962833296954694,
-        "error" : "NaN",
+        "score" : 0.823378445854912,
+        "error" : 0.05464176348980196,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.04475016284704078,
-        "error" : "NaN",
+        "score" : 0.059430831896937285,
+        "error" : 0.08261428187347455,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.8594176063439883,
-        "error" : "NaN",
+        "score" : 0.4562597048773115,
+        "error" : 0.017823251769644128,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4215,42 +4215,42 @@
   },
   "Credential" : {
     "contentHash" : "cb0217cba0ccea40b7abed89a4fd780b6350d68812376ef88b761fc6649dd5c2",
-    "lastMeasuredAt" : "2026-12-10T23:29:14.870071Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:21:08.108898820Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.020410113359457433,
-        "error" : "NaN",
+        "score" : 0.05469621997969726,
+        "error" : 0.044962519695045756,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.4060934133284221,
-        "error" : "NaN",
+        "score" : 0.6411116895676784,
+        "error" : 0.04259148351141904,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.41279056175502793,
-        "error" : "NaN",
+        "score" : 0.49457468030837565,
+        "error" : 0.033660475740737016,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 2.1809607419332986,
-        "error" : "NaN",
+        "score" : 0.733579404194289,
+        "error" : 0.06746900717043641,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.038263494016234016,
-        "error" : "NaN",
+        "score" : 0.045687779526738706,
+        "error" : 0.03290330584874063,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.3712905488600845,
-        "error" : "NaN",
+        "score" : 0.38443212888593337,
+        "error" : 0.0775387932934795,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4301,42 +4301,42 @@
   },
   "CredentialType" : {
     "contentHash" : "a97e76de222d60a8dab966760c69b44fcc7d9ab71b3900768a6f50a77b7069cc",
-    "lastMeasuredAt" : "2026-12-10T21:25:33.467235Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:37:28.558897499Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.1855323931173634,
-        "error" : "NaN",
+        "score" : 2.3127338690827624,
+        "error" : 0.33325711440963174,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 16.767655019047034,
-        "error" : "NaN",
+        "score" : 5.3845815603202185,
+        "error" : 0.2629967277472157,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 16.59040820458559,
-        "error" : "NaN",
+        "score" : 8.432209744467126,
+        "error" : 0.7125953893828716,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.260232144783576,
-        "error" : "NaN",
+        "score" : 9.358928040659663,
+        "error" : 0.6066840577327977,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4693837354460494,
-        "error" : "NaN",
+        "score" : 1.179633346255041,
+        "error" : 0.238314039361752,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.072940508926596,
-        "error" : "NaN",
+        "score" : 2.185664358120916,
+        "error" : 0.28240873655582943,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4344,42 +4344,42 @@
   },
   "CredentialValueGenericStructure" : {
     "contentHash" : "a3b2e8cc42c8d7cb58ad100426c0051402b3bdccaab3c3d257611c9d653bce89",
-    "lastMeasuredAt" : "2026-12-10T23:29:34.216337Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:21:58.356664843Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.06335227637433823,
-        "error" : "NaN",
+        "score" : 0.17365746075786373,
+        "error" : 0.14311980334132005,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 1.256260462259113,
-        "error" : "NaN",
+        "score" : 1.7367279979787014,
+        "error" : 0.0443834815428347,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 1.07551860363869,
-        "error" : "NaN",
+        "score" : 1.604954634228242,
+        "error" : 0.0752865705855452,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.744568365832584,
-        "error" : "NaN",
+        "score" : 2.145910204399041,
+        "error" : 0.08314020966184532,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.07798952123276927,
-        "error" : "NaN",
+        "score" : 0.1754901915067075,
+        "error" : 0.2967990420328479,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.5356239900014517,
-        "error" : "NaN",
+        "score" : 1.0226766560639469,
+        "error" : 0.0658051505701713,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4430,42 +4430,42 @@
   },
   "CryptographicAlgorithm" : {
     "contentHash" : "7f01ffc489041c81291f3dcae37cba1cae880195ac646f3b296d5dc67d50b26f",
-    "lastMeasuredAt" : "2026-12-10T21:25:44.517267Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:38:20.949184470Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.3975115940718504,
-        "error" : "NaN",
+        "score" : 2.3253021325001035,
+        "error" : 0.04697915006747309,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 13.385516224754726,
-        "error" : "NaN",
+        "score" : 5.405682150724054,
+        "error" : 0.4038221675503982,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 12.80570836494876,
-        "error" : "NaN",
+        "score" : 8.231116453662562,
+        "error" : 0.5731995869657831,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 18.155618116500783,
-        "error" : "NaN",
+        "score" : 9.32934808229419,
+        "error" : 1.102935709760864,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.8652355334083979,
-        "error" : "NaN",
+        "score" : 1.182089372514735,
+        "error" : 0.24488106805128373,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.699549318685368,
-        "error" : "NaN",
+        "score" : 2.383890505013526,
+        "error" : 0.08326910148766761,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4473,42 +4473,42 @@
   },
   "CryptographicDomainParameters" : {
     "contentHash" : "b90057df6e9e4f888833f01af8066c485a0814a69e26392f23dd222ff2dd6998",
-    "lastMeasuredAt" : "2026-12-10T21:35:20.668385Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:22:48.280045168Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.04020824659893088,
-        "error" : "NaN",
+        "score" : 0.11507568325018327,
+        "error" : 0.07647897210132922,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.7543345861258471,
-        "error" : "NaN",
+        "score" : 1.3067746364088542,
+        "error" : 0.07371887240346169,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 2.7939381185716368,
-        "error" : "NaN",
+        "score" : 1.2825682975117643,
+        "error" : 0.11672637678193797,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 5.79654824559546,
-        "error" : "NaN",
+        "score" : 1.5925777759791409,
+        "error" : 0.14594863701453129,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.10628800379474974,
-        "error" : "NaN",
+        "score" : 0.11472431555010942,
+        "error" : 0.09661706335714192,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.0646452880131458,
-        "error" : "NaN",
+        "score" : 0.7283538740704592,
+        "error" : 0.12390370987289576,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4559,42 +4559,42 @@
   },
   "CryptographicParameters" : {
     "contentHash" : "28a52440fe9ace50386f6ebafeffed1002b1dab93d27141d7796baa8dba10f87",
-    "lastMeasuredAt" : "2026-12-10T21:35:32.339890Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:23:39.086913385Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.006665013034791887,
-        "error" : "NaN",
+        "score" : 0.014975713676660507,
+        "error" : 0.019306936730843,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.2133316109774159,
-        "error" : "NaN",
+        "score" : 0.3548978852672315,
+        "error" : 0.023679781205605373,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.10127807424585131,
-        "error" : "NaN",
+        "score" : 0.22884342931411875,
+        "error" : 0.14722072436850384,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 1.0221112408147048,
-        "error" : "NaN",
+        "score" : 0.4002839812052983,
+        "error" : 0.02985600713004291,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.011809309577541838,
-        "error" : "NaN",
+        "score" : 0.017246126097738755,
+        "error" : 0.019346415133463274,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.38244752443963265,
-        "error" : "NaN",
+        "score" : 0.18863828679174155,
+        "error" : 0.014827366113864487,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -4681,6 +4681,49 @@
       "xmlSerialize" : {
         "score" : 0.7750107247666029,
         "error" : "NaN",
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      }
+    }
+  },
+  "CustomAttribute" : {
+    "contentHash" : "b7385a2c932bc162d7651ee2419bc59a9a6e9c01295a9c091bcd857b7c4f7453",
+    "lastMeasuredAt" : "2026-12-11T13:24:29.509219805Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
+    "results" : {
+      "jsonDeserialize" : {
+        "score" : 0.07415455625052644,
+        "error" : 0.10654422961547047,
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "jsonSerialize" : {
+        "score" : 1.3351056028874304,
+        "error" : 0.17308656643201528,
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "ttlvDeserialize" : {
+        "score" : 0.3406877485750258,
+        "error" : 0.13394498049291723,
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "ttlvSerialize" : {
+        "score" : 1.625559237606446,
+        "error" : 0.12589824703005267,
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "xmlDeserialize" : {
+        "score" : 0.07725442020613899,
+        "error" : 0.053484611640176066,
+        "unit" : "ops/us",
+        "mode" : "thrpt"
+      },
+      "xmlSerialize" : {
+        "score" : 0.738101144221033,
+        "error" : 0.052970730163791724,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -5290,42 +5333,42 @@
   },
   "DerivationMethod" : {
     "contentHash" : "8789073a1d8a4c00749260cddaf4013199d57b83c32606e15b5cebc343d46724",
-    "lastMeasuredAt" : "2026-12-10T21:25:56.104423Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:39:13.115940500Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.9049501764550718,
-        "error" : "NaN",
+        "score" : 2.3242642037060905,
+        "error" : 0.1154480426145958,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.409266902226369,
-        "error" : "NaN",
+        "score" : 5.630222262164348,
+        "error" : 0.9828689834435692,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.926532629714918,
-        "error" : "NaN",
+        "score" : 8.152139159839278,
+        "error" : 0.45879777999552346,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 16.755955439164488,
-        "error" : "NaN",
+        "score" : 9.387975234259113,
+        "error" : 1.1679080928756536,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3911559025290179,
-        "error" : "NaN",
+        "score" : 1.2139719932269935,
+        "error" : 0.05501755541676371,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.1541672240619694,
-        "error" : "NaN",
+        "score" : 2.3898724591352503,
+        "error" : 0.16415728796871132,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -5376,42 +5419,42 @@
   },
   "DerivationParameters" : {
     "contentHash" : "178babf524976390d180234e31efaa6b8d2ea98243b6a5fb64e2eb72e595bee8",
-    "lastMeasuredAt" : "2026-12-10T21:35:46.232318Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:25:20.023975323Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.011098730916825002,
-        "error" : "NaN",
+        "score" : 0.029613736021948216,
+        "error" : 0.023959761266166113,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.29647810189898344,
-        "error" : "NaN",
+        "score" : 0.40440413443042733,
+        "error" : 0.04432443851648711,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.14157808245535844,
-        "error" : "NaN",
+        "score" : 0.3077933721559966,
+        "error" : 0.11432367751112954,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 0.8633077135172214,
-        "error" : "NaN",
+        "score" : 0.4712853431645988,
+        "error" : 0.017776879444266015,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.02165246126556785,
-        "error" : "NaN",
+        "score" : 0.025572392873136403,
+        "error" : 0.018048556718571498,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.5372365672331073,
-        "error" : "NaN",
+        "score" : 0.26825201436708046,
+        "error" : 0.08054014789902533,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -5548,42 +5591,42 @@
   },
   "DestroyAction" : {
     "contentHash" : "1d54b6b9688538c8f942630e1aa7b11cc0050df6f901ba08170994f9bbdb9684",
-    "lastMeasuredAt" : "2026-12-10T21:26:08.140297Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:40:05.015369822Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.104362440923788,
-        "error" : "NaN",
+        "score" : 2.288490176480451,
+        "error" : 0.11108072595916131,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 8.549025002441619,
-        "error" : "NaN",
+        "score" : 5.364455230717286,
+        "error" : 0.38762191432500365,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.481046760974847,
-        "error" : "NaN",
+        "score" : 8.232472317049993,
+        "error" : 0.3955266577350099,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 18.428636989089714,
-        "error" : "NaN",
+        "score" : 9.087477111151232,
+        "error" : 1.7460541046354467,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.44479078840015934,
-        "error" : "NaN",
+        "score" : 1.2075536102029896,
+        "error" : 0.1629727261367665,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.944429595621707,
-        "error" : "NaN",
+        "score" : 2.2751228944608877,
+        "error" : 0.14675231308687112,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -5720,42 +5763,42 @@
   },
   "DeviceCredential" : {
     "contentHash" : "2ed2012cd259660cb10a72417bb7564e2cc34df3a986ce8b7172359908cea19a",
-    "lastMeasuredAt" : "2026-12-10T21:35:59.679498Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:26:11.242255182Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.056661666919700066,
-        "error" : "NaN",
+        "score" : 0.27157087556389425,
+        "error" : 0.17211890579347303,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 1.1556309461448562,
-        "error" : "NaN",
+        "score" : 1.5862473541614954,
+        "error" : 0.1690832057665209,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 1.5487275007365053,
-        "error" : "NaN",
+        "score" : 1.6574372476247308,
+        "error" : 0.24273655503807348,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.287775648687354,
-        "error" : "NaN",
+        "score" : 1.9486329979362087,
+        "error" : 0.17147234100390343,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.08699915688238276,
-        "error" : "NaN",
+        "score" : 0.25938202491831686,
+        "error" : 0.17835812578800098,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.4003200402026297,
-        "error" : "NaN",
+        "score" : 0.9353606247978682,
+        "error" : 0.024209901856887036,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -5849,42 +5892,42 @@
   },
   "Digest" : {
     "contentHash" : "1b7fde91e2bccf34a6a27d5bb3acaffc7b5639468a47141886fc42bc46a519d1",
-    "lastMeasuredAt" : "2026-12-10T21:36:12.809709Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:27:01.680668336Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.0207639575873897,
-        "error" : "NaN",
+        "score" : 0.0737502720402668,
+        "error" : 0.021779274184231198,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.55028108693045,
-        "error" : "NaN",
+        "score" : 1.0391825635720706,
+        "error" : 0.07286979458141561,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.7387606380358364,
-        "error" : "NaN",
+        "score" : 0.9964703157633515,
+        "error" : 0.055301982845417146,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.088724181449496,
-        "error" : "NaN",
+        "score" : 1.3166565409856152,
+        "error" : 0.05695596408216594,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.04755217248290139,
-        "error" : "NaN",
+        "score" : 0.06886707063910853,
+        "error" : 0.03539699275273706,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2632944119476202,
-        "error" : "NaN",
+        "score" : 0.5911824776969183,
+        "error" : 0.024673516858869315,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -5978,42 +6021,42 @@
   },
   "DigitalSignatureAlgorithm" : {
     "contentHash" : "bea7ba0809068b66aea1f36de5948d3b1949400cdbe4480ea1506e89212432cd",
-    "lastMeasuredAt" : "2026-12-10T21:26:19.731233Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:40:56.764121838Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.809560013756456,
-        "error" : "NaN",
+        "score" : 2.138351018026895,
+        "error" : 0.8232156236311136,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 7.942833043513578,
-        "error" : "NaN",
+        "score" : 5.210236228663851,
+        "error" : 0.1848250989010243,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 18.263502230803553,
-        "error" : "NaN",
+        "score" : 8.103164978606515,
+        "error" : 0.6913691656568488,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 18.364337830358227,
-        "error" : "NaN",
+        "score" : 8.963421084567132,
+        "error" : 1.97077332634884,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3759982671510119,
-        "error" : "NaN",
+        "score" : 1.128316387005515,
+        "error" : 0.2998092049349096,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.5675941062468866,
-        "error" : "NaN",
+        "score" : 2.1894180941581314,
+        "error" : 0.07703884238555088,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -6107,42 +6150,42 @@
   },
   "DrbgAlgorithm" : {
     "contentHash" : "0aa37c1ae87cfe469c7cfaf271da66ad348340e89ffc2f2235f54115abe5c8cb",
-    "lastMeasuredAt" : "2026-12-10T21:26:31.239179Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:41:48.560629409Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.48871123202165684,
-        "error" : "NaN",
+        "score" : 2.2801283411154616,
+        "error" : 0.15042732958592803,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 8.065262177725472,
-        "error" : "NaN",
+        "score" : 5.275890571160526,
+        "error" : 0.7503933496886597,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.81178479821827,
-        "error" : "NaN",
+        "score" : 7.933211495918906,
+        "error" : 2.24130521512954,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.36492155698909,
-        "error" : "NaN",
+        "score" : 9.0505656757753,
+        "error" : 1.3412283917930743,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.42896891577495644,
-        "error" : "NaN",
+        "score" : 1.1535071203135148,
+        "error" : 0.39899627314127895,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.1596167753199578,
-        "error" : "NaN",
+        "score" : 2.3360230748855653,
+        "error" : 0.30829030339932034,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -6150,42 +6193,42 @@
   },
   "EncodingOption" : {
     "contentHash" : "8d7da19c44954dd1a3c5df85d16e652f884888cf9102e2b7834a6f117c2fc36e",
-    "lastMeasuredAt" : "2026-12-10T21:26:42.086509Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:42:39.624238263Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.39959824712027825,
-        "error" : "NaN",
+        "score" : 2.2468249020019746,
+        "error" : 0.2143610071125352,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.615793115600079,
-        "error" : "NaN",
+        "score" : 5.459137252979188,
+        "error" : 0.5002116558212187,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 20.94643280725812,
-        "error" : "NaN",
+        "score" : 8.39553056325958,
+        "error" : 1.9906199370163997,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.581386072356487,
-        "error" : "NaN",
+        "score" : 9.191031467429571,
+        "error" : 0.9612812098327858,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.47154655709613014,
-        "error" : "NaN",
+        "score" : 1.2505354836052323,
+        "error" : 0.5496513400541457,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.8021233554725442,
-        "error" : "NaN",
+        "score" : 2.3301281448525097,
+        "error" : 0.1851215508060881,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -6193,42 +6236,42 @@
   },
   "EncryptionKeyInformation" : {
     "contentHash" : "e2a5f9e2fa55b9893db2e02e6c1e036f8ca4ceffb465549655b211d18991763b",
-    "lastMeasuredAt" : "2026-12-10T21:36:25.105814Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:27:51.194781724Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.0253367022472791,
-        "error" : "NaN",
+        "score" : 0.0962081396537133,
+        "error" : 0.03925481012841181,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 1.0087284589758996,
-        "error" : "NaN",
+        "score" : 0.6222699156487077,
+        "error" : 0.06405353442644812,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.7692656407600993,
-        "error" : "NaN",
+        "score" : 0.5011181523064991,
+        "error" : 0.1844106483009045,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 2.580066584172979,
-        "error" : "NaN",
+        "score" : 0.7232926437301626,
+        "error" : 0.0662312649904765,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.052366723928292766,
-        "error" : "NaN",
+        "score" : 0.08039711255781258,
+        "error" : 0.02988532053537232,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.9180732716265726,
-        "error" : "NaN",
+        "score" : 0.42531707312406414,
+        "error" : 0.018348423398032852,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -6623,42 +6666,42 @@
   },
   "Fips186Variation" : {
     "contentHash" : "74bbdc128f6c88d0d44ba03681c1f51b4d2256fc84c0f8aeb6c4c73ed38486ac",
-    "lastMeasuredAt" : "2026-12-10T21:26:53.036742Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:43:31.176983062Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.5645946185859891,
-        "error" : "NaN",
+        "score" : 2.309661556578898,
+        "error" : 0.13487675858630485,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 15.948345962530079,
-        "error" : "NaN",
+        "score" : 5.413520757603598,
+        "error" : 0.47001951477516685,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 17.575958795825844,
-        "error" : "NaN",
+        "score" : 7.909300462952527,
+        "error" : 2.424090173637952,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.360638031226255,
-        "error" : "NaN",
+        "score" : 9.131399292399404,
+        "error" : 1.0084133298477556,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3732725797721007,
-        "error" : "NaN",
+        "score" : 1.2110465893685813,
+        "error" : 0.08772445243639737,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2412515057120213,
-        "error" : "NaN",
+        "score" : 2.3242158083594466,
+        "error" : 0.2945081008825868,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -7311,42 +7354,42 @@
   },
   "HashingAlgorithm" : {
     "contentHash" : "ab386ec6973c644f73e64f89a89d3878d163f70e20c6e8088f6039dbddfc63a6",
-    "lastMeasuredAt" : "2026-12-10T21:27:04.012724Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:44:22.473357773Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.7498448577737606,
-        "error" : "NaN",
+        "score" : 2.299241434476361,
+        "error" : 0.15144932241789277,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.009704112505684,
-        "error" : "NaN",
+        "score" : 5.511467804075527,
+        "error" : 0.36514739759361686,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.747953991262822,
-        "error" : "NaN",
+        "score" : 7.781711521360099,
+        "error" : 1.1445619533127538,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 18.66450498056352,
-        "error" : "NaN",
+        "score" : 9.280889230070658,
+        "error" : 1.0377672443378498,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.40717868459864454,
-        "error" : "NaN",
+        "score" : 1.1941054821948962,
+        "error" : 0.23027219562855133,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.067164687700516,
-        "error" : "NaN",
+        "score" : 2.371004512201141,
+        "error" : 0.30975309939705575,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -8300,42 +8343,42 @@
   },
   "KeyCompressionType" : {
     "contentHash" : "98e665d3b8420d2ef04380f03457ba0aa6921d0f0864bffd427e4fb94e059128",
-    "lastMeasuredAt" : "2026-12-10T21:27:15.955724Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:45:13.473654301Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.7740721208071881,
-        "error" : "NaN",
+        "score" : 2.1848248369145535,
+        "error" : 0.08074351873458374,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.489379982110602,
-        "error" : "NaN",
+        "score" : 5.2082691187744405,
+        "error" : 0.3393924063304792,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.027292602269553,
-        "error" : "NaN",
+        "score" : 8.231425786360413,
+        "error" : 0.27294327908110216,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 16.973884797163542,
-        "error" : "NaN",
+        "score" : 9.196726397938274,
+        "error" : 0.7042624622497615,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.36742597586265374,
-        "error" : "NaN",
+        "score" : 1.1597792724438205,
+        "error" : 0.08782900262616326,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.4670278124570615,
-        "error" : "NaN",
+        "score" : 2.1342631879283727,
+        "error" : 0.1264362305421263,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -8343,42 +8386,42 @@
   },
   "KeyFormatType" : {
     "contentHash" : "6a57b7afd5fe10bf424a21adf39dc50c2ab672f2403e3738f87a913c82bc5800",
-    "lastMeasuredAt" : "2026-12-10T21:27:27.266862Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:46:04.333865217Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.8606270313554746,
-        "error" : "NaN",
+        "score" : 2.3366014822718877,
+        "error" : 0.07973745895254948,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 8.60855305597401,
-        "error" : "NaN",
+        "score" : 5.481958214891699,
+        "error" : 0.6616582783022278,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 17.19793389156412,
-        "error" : "NaN",
+        "score" : 8.3890008568343,
+        "error" : 1.1712300911238498,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.563847211810476,
-        "error" : "NaN",
+        "score" : 9.547037721579063,
+        "error" : 2.35466236782522,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.31569248042667797,
-        "error" : "NaN",
+        "score" : 1.214306642437705,
+        "error" : 0.052543273235729285,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2470879690424064,
-        "error" : "NaN",
+        "score" : 2.352717245621463,
+        "error" : 0.16986822094173565,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -8515,42 +8558,42 @@
   },
   "KeyRoleType" : {
     "contentHash" : "c58437bb9884cebd7b4655fcd19b164e8a141e17f893805d971a091814461de2",
-    "lastMeasuredAt" : "2026-12-10T21:27:38.536540Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:46:55.353035207Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.9425898021410583,
-        "error" : "NaN",
+        "score" : 2.3154767672826844,
+        "error" : 0.27987195570919104,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.583392390258844,
-        "error" : "NaN",
+        "score" : 5.6815600397930375,
+        "error" : 0.23538664464266282,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 17.4900791656344,
-        "error" : "NaN",
+        "score" : 8.282475124626467,
+        "error" : 1.9248085510363577,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.35577951023402,
-        "error" : "NaN",
+        "score" : 9.407061686547689,
+        "error" : 0.6235718997084385,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4628614215678837,
-        "error" : "NaN",
+        "score" : 1.225985105953259,
+        "error" : 0.1410969074364395,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.2427048719186096,
-        "error" : "NaN",
+        "score" : 2.3473109081888905,
+        "error" : 0.10203178010994357,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -8644,42 +8687,42 @@
   },
   "KeyValueLocationType" : {
     "contentHash" : "5962c44bf694a92ecaf5cf0e66a687ee1d3baadf9a69a056b2917560afb84194",
-    "lastMeasuredAt" : "2026-12-10T21:27:50.433336Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:47:46.112478334Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4940333772606298,
-        "error" : "NaN",
+        "score" : 2.2226055579021713,
+        "error" : 0.13013396889766116,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.810549955229645,
-        "error" : "NaN",
+        "score" : 5.146644857103743,
+        "error" : 0.21473974610149718,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.864857785844844,
-        "error" : "NaN",
+        "score" : 8.202588598526756,
+        "error" : 0.6994441504590243,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 14.83820090802902,
-        "error" : "NaN",
+        "score" : 9.105775488952153,
+        "error" : 1.4092684566259535,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4631908421857043,
-        "error" : "NaN",
+        "score" : 1.1733148413233265,
+        "error" : 0.05822791727695153,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.4365555043997773,
-        "error" : "NaN",
+        "score" : 2.2182764927194443,
+        "error" : 0.06840300900927868,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -8816,42 +8859,42 @@
   },
   "KeyWrapType" : {
     "contentHash" : "ac5546f0de788329847bac5feef159cc2168ee534bd7eff12c2ab5df7301a130",
-    "lastMeasuredAt" : "2026-12-10T21:28:01.736567Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:48:37.011395372Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.623401447285933,
-        "error" : "NaN",
+        "score" : 2.293796515990701,
+        "error" : 0.18315753496083298,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.67590009622944,
-        "error" : "NaN",
+        "score" : 5.592355143419104,
+        "error" : 1.0052775035775385,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.118153223546951,
-        "error" : "NaN",
+        "score" : 8.263541723350306,
+        "error" : 1.1007370325516508,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 15.923691023534285,
-        "error" : "NaN",
+        "score" : 9.121373248609034,
+        "error" : 1.4123803432395952,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.2896317431218695,
-        "error" : "NaN",
+        "score" : 1.1972086920307439,
+        "error" : 0.06589538055447045,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2105760748534093,
-        "error" : "NaN",
+        "score" : 2.327756367733091,
+        "error" : 0.18685423232001183,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -9074,42 +9117,42 @@
   },
   "LinkType" : {
     "contentHash" : "5909308acddc6cd7f6fc94a9d84998c1c9f273e6ec0e871b4b2e46d05fe30b37",
-    "lastMeasuredAt" : "2026-12-10T21:28:12.919979Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:49:27.449053523Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4938334777446311,
-        "error" : "NaN",
+        "score" : 2.286770085023842,
+        "error" : 0.16024984290761643,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 14.835860819325294,
-        "error" : "NaN",
+        "score" : 5.500100699340347,
+        "error" : 0.1325001123645866,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.435547387406004,
-        "error" : "NaN",
+        "score" : 7.8363665726735565,
+        "error" : 1.6335665529348242,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 6.085685172577915,
-        "error" : "NaN",
+        "score" : 9.272001041388515,
+        "error" : 0.4005940498705727,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3648405558889558,
-        "error" : "NaN",
+        "score" : 1.22473331180594,
+        "error" : 0.044425885951036734,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.175033600666818,
-        "error" : "NaN",
+        "score" : 2.216547645629115,
+        "error" : 0.24747850400795354,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -9676,42 +9719,42 @@
   },
   "MaskGenerator" : {
     "contentHash" : "f04caf52d20c5cddbaf5bfb89b79a900c4a2af92836f9de9316a74f0bf2088ec",
-    "lastMeasuredAt" : "2026-12-10T21:28:24.972045Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:50:17.497356910Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.8083034674576872,
-        "error" : "NaN",
+        "score" : 2.3355335169117786,
+        "error" : 0.1928515391287155,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 5.808345936557854,
-        "error" : "NaN",
+        "score" : 5.597278190697592,
+        "error" : 1.6507039876072143,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.44477513364413,
-        "error" : "NaN",
+        "score" : 8.779458922162139,
+        "error" : 3.2949311188606365,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.0500354955187,
-        "error" : "NaN",
+        "score" : 9.295867390888125,
+        "error" : 0.9707344593662643,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3137856126311008,
-        "error" : "NaN",
+        "score" : 1.201540851131482,
+        "error" : 0.05650770273220403,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.9562072728320559,
-        "error" : "NaN",
+        "score" : 2.290740866532372,
+        "error" : 0.9359889594814553,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -9719,42 +9762,42 @@
   },
   "MaskGeneratorHashingAlgorithm" : {
     "contentHash" : "047b6d8e561e8d92e62b0c300468d4294a15609ed0b031c508dda852a28e880b",
-    "lastMeasuredAt" : "2026-12-10T21:28:36.835487Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:51:07.664661951Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4853103461552408,
-        "error" : "NaN",
+        "score" : 2.2730638938083327,
+        "error" : 0.30910940280233784,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.925359988074494,
-        "error" : "NaN",
+        "score" : 5.380700874061559,
+        "error" : 0.28360556425613165,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 16.28350600239798,
-        "error" : "NaN",
+        "score" : 7.827250286280491,
+        "error" : 0.6506036789425478,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 16.046851942795897,
-        "error" : "NaN",
+        "score" : 9.063377660065786,
+        "error" : 0.9669457997216377,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.6059155312745346,
-        "error" : "NaN",
+        "score" : 1.2012284675490446,
+        "error" : 0.04337403064961592,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.2499423135815535,
-        "error" : "NaN",
+        "score" : 2.362383227793581,
+        "error" : 0.27869129261227565,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -9977,42 +10020,42 @@
   },
   "NameType" : {
     "contentHash" : "8197fcefc7f8bc1631100a653d1f421fe19e4a4a98dd373a1c9349a9223cad8f",
-    "lastMeasuredAt" : "2026-12-10T21:28:48.522870Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:51:57.900080429Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.0298434157207081,
-        "error" : "NaN",
+        "score" : 2.21773102456439,
+        "error" : 0.1868986999724355,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 10.711294925670813,
-        "error" : "NaN",
+        "score" : 5.38136395382269,
+        "error" : 0.2377758474610624,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.350017202185562,
-        "error" : "NaN",
+        "score" : 8.255474679422836,
+        "error" : 1.0933501658508455,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.403500755708617,
-        "error" : "NaN",
+        "score" : 9.05844195055148,
+        "error" : 0.7423996020902748,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.44876491741456925,
-        "error" : "NaN",
+        "score" : 1.166325661048226,
+        "error" : 0.2544425944657026,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.136881960769513,
-        "error" : "NaN",
+        "score" : 2.1712070929754543,
+        "error" : 0.22588298214400238,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -10665,42 +10708,42 @@
   },
   "ObjectGroupMember" : {
     "contentHash" : "6b9011633ce70cd56af146212ed10b6605c73750d532dd61f19f86c7725de322",
-    "lastMeasuredAt" : "2026-12-10T21:29:00.351358Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:52:48.165523443Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.2853549504427693,
-        "error" : "NaN",
+        "score" : 2.2318646633814487,
+        "error" : 0.1646259982842023,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 14.102937179527007,
-        "error" : "NaN",
+        "score" : 5.384747071337987,
+        "error" : 0.5234636428593155,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.054237783054822,
-        "error" : "NaN",
+        "score" : 8.150716707104054,
+        "error" : 0.9765722192318201,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 13.04228398230401,
-        "error" : "NaN",
+        "score" : 9.579184385037095,
+        "error" : 4.049000015426721,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3661064089643762,
-        "error" : "NaN",
+        "score" : 1.2113421611445347,
+        "error" : 0.1589744886668286,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.9188938084831125,
-        "error" : "NaN",
+        "score" : 2.18797687191289,
+        "error" : 0.08611408782121066,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -10751,42 +10794,42 @@
   },
   "ObjectType" : {
     "contentHash" : "d511175566f448057775abf46512d5f1e727b97b679585366af2628d86dc0a0c",
-    "lastMeasuredAt" : "2026-12-10T21:29:12.033985Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:53:38.749683192Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.2932069188695885,
-        "error" : "NaN",
+        "score" : 2.2153351022544063,
+        "error" : 0.4735206974814018,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 8.873152477470576,
-        "error" : "NaN",
+        "score" : 5.426284592264539,
+        "error" : 0.22719738172116663,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.261855559893887,
-        "error" : "NaN",
+        "score" : 8.07645030504396,
+        "error" : 0.22068263856533674,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.639464701894113,
-        "error" : "NaN",
+        "score" : 8.975631150430129,
+        "error" : 0.5501501860496302,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4202487672133225,
-        "error" : "NaN",
+        "score" : 1.2037171574772318,
+        "error" : 0.2171540007349898,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.483204580184444,
-        "error" : "NaN",
+        "score" : 2.351602698277155,
+        "error" : 0.40994919240482586,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -11095,42 +11138,42 @@
   },
   "OpaqueDataType" : {
     "contentHash" : "d1fb04bf1e7f65d0fcd78512b6d8a40100898414e3842fe18dd2cc6dedbcd022",
-    "lastMeasuredAt" : "2026-12-10T21:29:23.378975Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:54:29.102237479Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.443053029800475,
-        "error" : "NaN",
+        "score" : 2.313502195188518,
+        "error" : 0.11594007524728632,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.820250332644033,
-        "error" : "NaN",
+        "score" : 5.600721878707445,
+        "error" : 0.3332098419096898,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.08756816970644,
-        "error" : "NaN",
+        "score" : 8.488791947955553,
+        "error" : 1.9737043723099723,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.19132919378288,
-        "error" : "NaN",
+        "score" : 9.967414470527514,
+        "error" : 5.106368905903957,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4544278228668667,
-        "error" : "NaN",
+        "score" : 1.1990355042416947,
+        "error" : 0.06630346853013987,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.5784259822136466,
-        "error" : "NaN",
+        "score" : 2.422656555739078,
+        "error" : 0.18923278816766173,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -11224,42 +11267,42 @@
   },
   "Operation" : {
     "contentHash" : "a5a543c015d7d34dcb294b44ae82bcfd7b4893c98f817ceea498939d43bc4c17",
-    "lastMeasuredAt" : "2026-12-10T21:29:35.194556Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:55:19.080235277Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.8529950008035327,
-        "error" : "NaN",
+        "score" : 2.305238294326967,
+        "error" : 0.33953720382339647,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.143288264109295,
-        "error" : "NaN",
+        "score" : 5.636384227877931,
+        "error" : 0.7454348875462412,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.903448604861133,
-        "error" : "NaN",
+        "score" : 7.968124620506245,
+        "error" : 0.5742387966947496,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.076359416624808,
-        "error" : "NaN",
+        "score" : 9.029272951798399,
+        "error" : 0.7500358757332231,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.42314533245209995,
-        "error" : "NaN",
+        "score" : 1.2615240230327118,
+        "error" : 0.01779355620077345,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 0.9947078804158431,
-        "error" : "NaN",
+        "score" : 2.360954024950768,
+        "error" : 0.10542197407969442,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -11826,42 +11869,42 @@
   },
   "PaddingMethod" : {
     "contentHash" : "7c5518cd3b88375f77dfd0e5a33f815c4e7f0444280d1dd67dc5c79dd9b9f029",
-    "lastMeasuredAt" : "2026-12-10T21:29:46.541926Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:56:09.313188481Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4494855934301245,
-        "error" : "NaN",
+        "score" : 2.290643453546802,
+        "error" : 0.18116676091460276,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 14.89902107795392,
-        "error" : "NaN",
+        "score" : 5.66434341984684,
+        "error" : 0.511372448765361,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.750460354755917,
-        "error" : "NaN",
+        "score" : 8.063275519092379,
+        "error" : 0.9658753519487894,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.904694618717045,
-        "error" : "NaN",
+        "score" : 9.418440634199087,
+        "error" : 0.45698552591744285,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.41221724311023655,
-        "error" : "NaN",
+        "score" : 1.2081039840184538,
+        "error" : 0.18449002462612907,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.0335506022050918,
-        "error" : "NaN",
+        "score" : 2.3120474130050086,
+        "error" : 0.5444126879593508,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -13417,42 +13460,42 @@
   },
   "ProfileName" : {
     "contentHash" : "7cf834e8fd8b5b3c3d6db262b9b5f794e72d2d8159356df71bc5c04d594ef36e",
-    "lastMeasuredAt" : "2026-12-10T21:29:58.008973Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:56:58.846936160Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.9377928850387456,
-        "error" : "NaN",
+        "score" : 2.223696669808535,
+        "error" : 0.160447377475662,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 14.112919314363737,
-        "error" : "NaN",
+        "score" : 5.330609347053364,
+        "error" : 0.24871186015723504,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.439453482413295,
-        "error" : "NaN",
+        "score" : 7.835689356406194,
+        "error" : 0.4121293382263934,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 19.389909931510697,
-        "error" : "NaN",
+        "score" : 8.962539418426585,
+        "error" : 0.6653591398383306,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.5787461015241299,
-        "error" : "NaN",
+        "score" : 1.1376357959951815,
+        "error" : 0.265915592052687,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.169632412243214,
-        "error" : "NaN",
+        "score" : 2.167717618821384,
+        "error" : 0.1603828992348089,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -14062,42 +14105,42 @@
   },
   "PutFunction" : {
     "contentHash" : "db015a9440745bb5dbb20332d9490e18e5d6a291a96159622413686710bb1f01",
-    "lastMeasuredAt" : "2026-12-10T21:30:09.361904Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:57:49.154143718Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.5867929603719944,
-        "error" : "NaN",
+        "score" : 2.2971333756448296,
+        "error" : 0.28251244243410994,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.869041431402161,
-        "error" : "NaN",
+        "score" : 5.783139041556326,
+        "error" : 0.3931355467093901,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.991082683341011,
-        "error" : "NaN",
+        "score" : 8.067739467760095,
+        "error" : 1.0983603108216362,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.82507800970881,
-        "error" : "NaN",
+        "score" : 9.173893553295745,
+        "error" : 0.7745990414280421,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3830128589302613,
-        "error" : "NaN",
+        "score" : 1.2492082248576708,
+        "error" : 0.04881461725906911,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.3723920580167095,
-        "error" : "NaN",
+        "score" : 2.2653551378353116,
+        "error" : 0.7066855266883845,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -14492,42 +14535,42 @@
   },
   "QueryFunction" : {
     "contentHash" : "a6584d6bf161f4555aa95f3cae35790fa1e796dfb0e7bede2fd95953f8a7417e",
-    "lastMeasuredAt" : "2026-12-10T21:30:20.787517Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:58:38.537965222Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.9504086237215188,
-        "error" : "NaN",
+        "score" : 2.1540801457744614,
+        "error" : 0.17921265629101063,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.255912729783912,
-        "error" : "NaN",
+        "score" : 5.280890058439928,
+        "error" : 0.25660531492449007,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 17.992400757155824,
-        "error" : "NaN",
+        "score" : 7.992438354215368,
+        "error" : 0.703169479177987,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.71835546616909,
-        "error" : "NaN",
+        "score" : 9.325564230297385,
+        "error" : 2.4295719642133156,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.44257606110425063,
-        "error" : "NaN",
+        "score" : 1.1897921696500966,
+        "error" : 0.07840769679681296,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.6617142257867403,
-        "error" : "NaN",
+        "score" : 2.192386706092396,
+        "error" : 0.17998597796971416,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -14879,42 +14922,42 @@
   },
   "RecommendedCurve" : {
     "contentHash" : "63a9caa0aa8fe6c0e497d1bce81a4ca45c21f74c6627193729c0a59896f52296",
-    "lastMeasuredAt" : "2026-12-10T21:30:32.156548Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T12:59:29.445008930Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.49234410701049613,
-        "error" : "NaN",
+        "score" : 2.2940965185027884,
+        "error" : 0.11509444921929726,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 16.502228531791232,
-        "error" : "NaN",
+        "score" : 5.507759892174598,
+        "error" : 0.42241167389200285,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.97297590126456,
-        "error" : "NaN",
+        "score" : 8.131002539477274,
+        "error" : 0.23366216056118766,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 12.054233192435058,
-        "error" : "NaN",
+        "score" : 9.123279247754846,
+        "error" : 1.0689093744143323,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.49415272085260353,
-        "error" : "NaN",
+        "score" : 1.2101893414344198,
+        "error" : 0.047321386241444385,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.4550860987304588,
-        "error" : "NaN",
+        "score" : 2.366834166646526,
+        "error" : 0.09118449744340348,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -15266,42 +15309,42 @@
   },
   "ResultReason" : {
     "contentHash" : "dea6aad5f315f7c563edc8771132972699f239e4ff5e0062191ab0c4692b153e",
-    "lastMeasuredAt" : "2026-12-10T21:30:44.310789Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:00:19.900690140Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4183437293960153,
-        "error" : "NaN",
+        "score" : 2.245260624245655,
+        "error" : 0.0674029655790928,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.826655341463711,
-        "error" : "NaN",
+        "score" : 5.497340488292808,
+        "error" : 0.3976579596931158,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.86881895026986,
-        "error" : "NaN",
+        "score" : 7.847726619132662,
+        "error" : 0.7047358629267554,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 18.74155766076064,
-        "error" : "NaN",
+        "score" : 9.464559774514465,
+        "error" : 4.9845641453138105,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.38248356397454025,
-        "error" : "NaN",
+        "score" : 1.1662998538128098,
+        "error" : 0.11703773156114962,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.9533867027448855,
-        "error" : "NaN",
+        "score" : 2.184144114676239,
+        "error" : 0.1092842656131843,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -15309,42 +15352,42 @@
   },
   "ResultStatus" : {
     "contentHash" : "000e638b0df729cab702e1dc668a7bf2c105bb60ba34ff2e792df5093c23c202",
-    "lastMeasuredAt" : "2026-12-10T21:30:56.252785Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:01:10.849762814Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.0043571823766393,
-        "error" : "NaN",
+        "score" : 2.2004703650559563,
+        "error" : 0.4151113478596459,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.35070877419157,
-        "error" : "NaN",
+        "score" : 5.349542459667417,
+        "error" : 0.29438865295139416,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 11.86274265455375,
-        "error" : "NaN",
+        "score" : 8.223580442882128,
+        "error" : 1.9646871150419976,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 15.886074899132476,
-        "error" : "NaN",
+        "score" : 9.275456693598002,
+        "error" : 0.6818219873666239,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3925422285779444,
-        "error" : "NaN",
+        "score" : 1.1895716592127137,
+        "error" : 0.09293569866498917,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.4030235546554835,
-        "error" : "NaN",
+        "score" : 2.2024860066265957,
+        "error" : 0.1851933590225146,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -15438,42 +15481,42 @@
   },
   "RevocationReasonCode" : {
     "contentHash" : "84d69b5d52202ce0cb3beed683337658f75f8933cc30bb704acb785ad2453350",
-    "lastMeasuredAt" : "2026-12-10T21:31:08.870387Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:02:01.295273062Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.9244409693722069,
-        "error" : "NaN",
+        "score" : 2.253424335883009,
+        "error" : 0.16090207748190266,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 13.965222231996645,
-        "error" : "NaN",
+        "score" : 5.294309404043565,
+        "error" : 0.8300816021249416,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 11.747892778025129,
-        "error" : "NaN",
+        "score" : 8.014624688743542,
+        "error" : 0.5013107615744986,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 10.841204614566042,
-        "error" : "NaN",
+        "score" : 9.077722086231283,
+        "error" : 0.8121228005492197,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3996683393871179,
-        "error" : "NaN",
+        "score" : 1.183012839015038,
+        "error" : 0.10422496553239735,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.8965756403691096,
-        "error" : "NaN",
+        "score" : 2.2075927017582915,
+        "error" : 0.22574884032445638,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -15653,42 +15696,42 @@
   },
   "RngAlgorithm" : {
     "contentHash" : "c298bdf4a0b6d7a51295769ae26913fa1911193581b69cac3ad56e996629f781",
-    "lastMeasuredAt" : "2026-12-10T21:31:21.677945Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:02:51.965963528Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.5247090134783245,
-        "error" : "NaN",
+        "score" : 2.2311486493751467,
+        "error" : 0.24425233653264267,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 15.454768472164194,
-        "error" : "NaN",
+        "score" : 5.486440366099898,
+        "error" : 0.6150830053495284,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 17.988419519504976,
-        "error" : "NaN",
+        "score" : 8.01410259136405,
+        "error" : 0.5097202114935657,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.33788041093995,
-        "error" : "NaN",
+        "score" : 9.09869294486192,
+        "error" : 0.5269823980132281,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.390024821899465,
-        "error" : "NaN",
+        "score" : 1.2201844851234647,
+        "error" : 0.07530809936150541,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.4163590576314447,
-        "error" : "NaN",
+        "score" : 2.2552591990762614,
+        "error" : 0.687067152681998,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -15696,42 +15739,42 @@
   },
   "RngMode" : {
     "contentHash" : "01107276d5dcb43566681f4d90e2eba89302587a2cbabea5b883978acbfa653a",
-    "lastMeasuredAt" : "2026-12-10T21:31:32.762984Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:03:42.917175691Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.5726505444681095,
-        "error" : "NaN",
+        "score" : 2.344468574874603,
+        "error" : 0.057781178356273666,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.417815495260717,
-        "error" : "NaN",
+        "score" : 5.485354504792625,
+        "error" : 1.1964694545736463,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.556186493346598,
-        "error" : "NaN",
+        "score" : 8.117588345055843,
+        "error" : 0.5624886064412643,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 11.508851841116652,
-        "error" : "NaN",
+        "score" : 8.991581853697918,
+        "error" : 0.8354742707034981,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4073801160110966,
-        "error" : "NaN",
+        "score" : 1.2122485290589051,
+        "error" : 0.0653002555996728,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.5464460392913346,
-        "error" : "NaN",
+        "score" : 2.2714202734838196,
+        "error" : 0.1720232148173388,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -16470,42 +16513,42 @@
   },
   "SecretDataType" : {
     "contentHash" : "0e79b491b9c957a2fa83437c4c765f620b428b18d461390f4db95a4381d4a493",
-    "lastMeasuredAt" : "2026-12-10T21:31:46.336539Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:04:33.355050820Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.5134378729549945,
-        "error" : "NaN",
+        "score" : 2.290769494380643,
+        "error" : 0.1672326199745253,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 3.0205435251905812,
-        "error" : "NaN",
+        "score" : 5.589612029876797,
+        "error" : 0.5401264824225455,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 10.585998679453555,
-        "error" : "NaN",
+        "score" : 8.351817172759539,
+        "error" : 0.4978027018519868,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 15.00812611866486,
-        "error" : "NaN",
+        "score" : 9.34971330338654,
+        "error" : 1.4706667358058436,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4681176130985423,
-        "error" : "NaN",
+        "score" : 1.197879685534143,
+        "error" : 0.09155460424942599,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.4542177421842606,
-        "error" : "NaN",
+        "score" : 2.321057136158169,
+        "error" : 0.16046840734574402,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -17201,42 +17244,42 @@
   },
   "ShreddingAlgorithm" : {
     "contentHash" : "9d756180b9d852862856da8c1c7b227031529180eb17281f0f0c28f8bd289277",
-    "lastMeasuredAt" : "2026-12-10T21:31:59.391320Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:05:23.617174460Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.70089358323265,
-        "error" : "NaN",
+        "score" : 2.2826478443802207,
+        "error" : 0.1878283580025216,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.120433666077968,
-        "error" : "NaN",
+        "score" : 5.3791115532705644,
+        "error" : 0.48798295248848633,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.397044262782133,
-        "error" : "NaN",
+        "score" : 8.190120424217529,
+        "error" : 0.789955660212753,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 14.604924844666963,
-        "error" : "NaN",
+        "score" : 9.326296171483117,
+        "error" : 0.7141744933439702,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.5692985654342815,
-        "error" : "NaN",
+        "score" : 1.1851172518500248,
+        "error" : 0.02246840085261821,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.2353344948621587,
-        "error" : "NaN",
+        "score" : 2.285608389551965,
+        "error" : 0.46488016833372464,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -17545,42 +17588,42 @@
   },
   "SplitKeyMethod" : {
     "contentHash" : "b6fd03aea70e8292bc8b17894f2ac9d14bd985be57ff3d6d4c8f06ec13b01436",
-    "lastMeasuredAt" : "2026-12-10T21:32:12.621167Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:06:13.456678873Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.6088522484090322,
-        "error" : "NaN",
+        "score" : 2.3053831859915297,
+        "error" : 0.08508084549994473,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.856980208852873,
-        "error" : "NaN",
+        "score" : 5.461225041244347,
+        "error" : 0.6295311573186667,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.132432526489792,
-        "error" : "NaN",
+        "score" : 8.092490038610496,
+        "error" : 0.8273906686714012,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.121846998898643,
-        "error" : "NaN",
+        "score" : 8.94525283970818,
+        "error" : 1.6143197736932708,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4242750792608357,
-        "error" : "NaN",
+        "score" : 1.2198568579920492,
+        "error" : 0.04746111139184469,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.4134227384749476,
-        "error" : "NaN",
+        "score" : 2.3458167935847087,
+        "error" : 0.2829641156324602,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -17717,42 +17760,42 @@
   },
   "State" : {
     "contentHash" : "ad2a227087cf85249501a956823db6ef22952db7d3c5d82ae88118e90437e0a5",
-    "lastMeasuredAt" : "2026-12-10T21:32:24.961415Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:07:03.337453005Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4670175471383165,
-        "error" : "NaN",
+        "score" : 2.303994628314018,
+        "error" : 0.20814103377413817,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 13.769665591694487,
-        "error" : "NaN",
+        "score" : 5.707786944710426,
+        "error" : 0.37157922327638143,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 14.411196391712645,
-        "error" : "NaN",
+        "score" : 8.153733432343152,
+        "error" : 0.677657999038512,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 15.746100509922256,
-        "error" : "NaN",
+        "score" : 9.100619965229232,
+        "error" : 0.5286551362231168,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.6082922155085702,
-        "error" : "NaN",
+        "score" : 1.2158190936901292,
+        "error" : 0.4115356152931083,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.1616243749256725,
-        "error" : "NaN",
+        "score" : 2.3272296861525392,
+        "error" : 0.22449063961652974,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -19007,42 +19050,42 @@
   },
   "UnwrapMode" : {
     "contentHash" : "d40a707e1794b759ea3bb2657e2e5ed877cc06d1d252e26f44e36a6770fa2320",
-    "lastMeasuredAt" : "2026-12-10T21:32:36.279430Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:07:53.370471787Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.0969767904834973,
-        "error" : "NaN",
+        "score" : 2.2852694688224515,
+        "error" : 0.3035762816651729,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 12.051271613304648,
-        "error" : "NaN",
+        "score" : 5.31051654203333,
+        "error" : 1.353769999118936,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 19.18634550532963,
-        "error" : "NaN",
+        "score" : 8.347776522525756,
+        "error" : 1.188031652435968,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.06040880504166,
-        "error" : "NaN",
+        "score" : 9.19997346965759,
+        "error" : 1.051202013196389,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.44015132868086676,
-        "error" : "NaN",
+        "score" : 1.2472451071454178,
+        "error" : 0.06740717382606348,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.1822328579651935,
-        "error" : "NaN",
+        "score" : 2.1854253599155777,
+        "error" : 1.0380340358360645,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -19179,42 +19222,42 @@
   },
   "UsageLimitsUnit" : {
     "contentHash" : "7959db4b26c472a8c415f1a073ed51d080e6478608a13be28ccb7c383d3a2cd4",
-    "lastMeasuredAt" : "2026-12-10T21:32:47.859128Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:08:43.272948199Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.4605406032067499,
-        "error" : "NaN",
+        "score" : 2.2625218270538308,
+        "error" : 0.24450063035811523,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 17.41041032358543,
-        "error" : "NaN",
+        "score" : 5.580604799435918,
+        "error" : 0.44527396105549566,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.544571816864428,
-        "error" : "NaN",
+        "score" : 8.22247318909432,
+        "error" : 0.5510630301255696,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.831186374310857,
-        "error" : "NaN",
+        "score" : 8.693519749700455,
+        "error" : 2.2671702301067134,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.66471762007626,
-        "error" : "NaN",
+        "score" : 1.2203850077240812,
+        "error" : 0.04608058905273836,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.6082881086971734,
-        "error" : "NaN",
+        "score" : 2.31748525190118,
+        "error" : 0.32332097600168114,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -19437,42 +19480,42 @@
   },
   "ValidationAuthorityType" : {
     "contentHash" : "c452586f49de5afd5dd565a5633e83f28d981d1b8360f71633d943d7bf27b958",
-    "lastMeasuredAt" : "2026-12-10T21:32:59.807044Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:09:32.541563628Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.5127915180747484,
-        "error" : "NaN",
+        "score" : 2.264808225559136,
+        "error" : 0.19283619206365546,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 15.417899228036372,
-        "error" : "NaN",
+        "score" : 5.374095409369707,
+        "error" : 0.20448947958281874,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 13.127721949075573,
-        "error" : "NaN",
+        "score" : 8.141264195936955,
+        "error" : 0.6657313749403934,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 17.393526355530767,
-        "error" : "NaN",
+        "score" : 9.469116785588636,
+        "error" : 0.9442755001704356,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.4871271408357468,
-        "error" : "NaN",
+        "score" : 1.1598017380386374,
+        "error" : 0.2783951507513394,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.3943627785432664,
-        "error" : "NaN",
+        "score" : 2.327658394829788,
+        "error" : 0.19991634454014226,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -19738,42 +19781,42 @@
   },
   "ValidationType" : {
     "contentHash" : "24a97ffacf4bf4bbb92ce05c0ed8103827e4c60a7890971c2a3921939e0ff229",
-    "lastMeasuredAt" : "2026-12-10T21:33:11.595297Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:10:21.990852910Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.6805378536766475,
-        "error" : "NaN",
+        "score" : 2.227790132339056,
+        "error" : 0.06871907890800258,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 5.274907228910314,
-        "error" : "NaN",
+        "score" : 5.399581365514474,
+        "error" : 1.0554217004798199,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 11.437288343045577,
-        "error" : "NaN",
+        "score" : 8.143945590405556,
+        "error" : 0.3637183487693956,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 16.21565829117071,
-        "error" : "NaN",
+        "score" : 9.331635519313416,
+        "error" : 1.9296833286006312,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.43978469146865257,
-        "error" : "NaN",
+        "score" : 1.1867379091838521,
+        "error" : 0.0698014420460605,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.338293267276667,
-        "error" : "NaN",
+        "score" : 2.2715885496531714,
+        "error" : 0.6946966613637499,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -19953,42 +19996,42 @@
   },
   "ValidityIndicator" : {
     "contentHash" : "f0e4a63f2d7f57e56840c6c0349749b56e61820bca024f8e90b33389f74d0efc",
-    "lastMeasuredAt" : "2026-12-10T21:33:23.497276Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:11:11.298924512Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 1.2943082212359227,
-        "error" : "NaN",
+        "score" : 2.2842996261966504,
+        "error" : 0.2541566943633845,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.906101218750628,
-        "error" : "NaN",
+        "score" : 5.432421697733717,
+        "error" : 1.4247492710219984,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.198396170519198,
-        "error" : "NaN",
+        "score" : 8.01028951055289,
+        "error" : 0.5505136935757886,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.054059522642042,
-        "error" : "NaN",
+        "score" : 9.426277902138057,
+        "error" : 0.4104334274900918,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.316840272751709,
-        "error" : "NaN",
+        "score" : 1.2145087288649898,
+        "error" : 0.04270627088174519,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 2.8744076600867805,
-        "error" : "NaN",
+        "score" : 2.3196131349472537,
+        "error" : 0.1736825001123519,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -20125,42 +20168,42 @@
   },
   "WrappingMethod" : {
     "contentHash" : "e85fec49a1bd828bd4590559aef2f758603ac137a1d6bd3c60f33e87d2606533",
-    "lastMeasuredAt" : "2026-12-10T21:33:35.475916Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:12:00.424235023Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.5219385198699482,
-        "error" : "NaN",
+        "score" : 2.1834645439165357,
+        "error" : 0.573471713143012,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 11.98243385753292,
-        "error" : "NaN",
+        "score" : 5.619333427258679,
+        "error" : 2.338406370899477,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 15.739689539214453,
-        "error" : "NaN",
+        "score" : 8.255269565850275,
+        "error" : 0.7506440426152339,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 20.98403665696486,
-        "error" : "NaN",
+        "score" : 9.423243099831758,
+        "error" : 0.6116313622614713,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.3902608598720692,
-        "error" : "NaN",
+        "score" : 1.2346900222226,
+        "error" : 0.039111097631391534,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 3.139121895637192,
-        "error" : "NaN",
+        "score" : 2.302635218077153,
+        "error" : 0.31832587274596774,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
@@ -20383,42 +20426,42 @@
   },
   "core.structure.Attribute" : {
     "contentHash" : "4bf20e9b6fe0ca5bdca9947c1835c4a3a690cb6921a5cadc80501beea7992102",
-    "lastMeasuredAt" : "2026-12-10T23:28:38.419170Z",
-    "lastMeasuredCommit" : "8764ccfd0e135eee1cbdf8707d17e3a3df23beb6",
+    "lastMeasuredAt" : "2026-12-11T13:15:19.778196288Z",
+    "lastMeasuredCommit" : "cedb920ce1c8ea21ce9b742792cd558cac3fd29a",
     "results" : {
       "jsonDeserialize" : {
-        "score" : 0.03554712946542444,
-        "error" : "NaN",
+        "score" : 0.12277617217957895,
+        "error" : 0.08312718366551139,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "jsonSerialize" : {
-        "score" : 0.6812378117676289,
-        "error" : "NaN",
+        "score" : 1.269243894485647,
+        "error" : 0.16580716514699093,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvDeserialize" : {
-        "score" : 0.22156821665064586,
-        "error" : "NaN",
+        "score" : 0.8599458766744963,
+        "error" : 0.22361879654612765,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "ttlvSerialize" : {
-        "score" : 4.189509285579692,
-        "error" : "NaN",
+        "score" : 1.5936653010464243,
+        "error" : 0.1232488701714853,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlDeserialize" : {
-        "score" : 0.07756110262411978,
-        "error" : "NaN",
+        "score" : 0.11810651811280344,
+        "error" : 0.1376475894772418,
         "unit" : "ops/us",
         "mode" : "thrpt"
       },
       "xmlSerialize" : {
-        "score" : 1.0375737039857176,
-        "error" : "NaN",
+        "score" : 0.7005298436314561,
+        "error" : 0.2818088990136544,
         "unit" : "ops/us",
         "mode" : "thrpt"
       }
