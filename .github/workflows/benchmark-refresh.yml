@@ -50,6 +50,9 @@ jobs:
         with:
           name: benchmark-cache
           path: .benchmark-cache/
+          # upload-artifact excludes dotfiles/dot-directories by default, and .benchmark-cache/
+          # is one, so without this nothing is ever actually uploaded (silently, as a warning).
+          include-hidden-files: true
       - name: Upload JMH results
         if: always()
         uses: actions/upload-artifact@v4
