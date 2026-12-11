@@ -165,13 +165,15 @@ public class AttributeValueXmlDeserializer extends
       throws IOException {
     String attributeName = (String) ctxt.getAttribute("attributeName");
     Function<String, KmipEnumeration.Value<?>> factory = null;
-    try {
-      KmipTag.Value nodeTag =
-          KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
-      factory = KmipEnumeration.getFromName(nodeTag);
-    } catch (NoSuchElementException e) {
-      // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
-      // name to. Fall through to the raw numeric fallback below.
+    if (attributeName != null) {
+      try {
+        KmipTag.Value nodeTag =
+            KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
+        factory = KmipEnumeration.getFromName(nodeTag);
+      } catch (NoSuchElementException e) {
+        // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
+        // name to. Fall through to the raw numeric fallback below.
+      }
     }
 
     if (factory == null) {
@@ -183,17 +185,24 @@ public class AttributeValueXmlDeserializer extends
 
   /**
    * Reads an enumeration value for an attribute whose name has no registered {@link KmipTag},
-   * so there's no {@link KmipEnumeration} to resolve a name against. Per the KMIP JSON/XML
-   * profile, an unmapped/extension enumeration value is written as a hex string (e.g.
-   * {@code "0x80000001"}), not a bare number.
+   * so there's no {@link KmipEnumeration} to resolve a name against. Per the KMIP spec, a
+   * custom/vendor attribute's value is not interpreted by the receiver unless told out-of-band
+   * how to; there's no requirement or mechanism to resolve which enumeration class it belongs
+   * to, so the raw wire value is kept as-is: an unmapped/extension value is written as a hex
+   * string (e.g. {@code "0x80000001"}), read back as the plain {@link Integer}; a known enum's
+   * name (e.g. {@code "Active"}, reached through an attribute name that doesn't resolve to that
+   * enum's class) is read back as the plain {@link String}.
    */
-  private Integer readRawEnumerationValue(JsonNode valueNode, DeserializationContext ctxt)
+  private Object readRawEnumerationValue(JsonNode valueNode, DeserializationContext ctxt)
       throws IOException {
     String raw = ctxt.readTreeAsValue(valueNode, String.class);
-    if (raw.matches("^0[xX].*")) {
+    if (raw.matches("^0[xX][0-9a-fA-F]+$")) {
       return Integer.parseUnsignedInt(raw.replaceFirst("^0[xX]", ""), 16);
     }
-    return Integer.parseInt(raw);
+    if (raw.matches("^-?[0-9]+$")) {
+      return Integer.parseInt(raw);
+    }
+    return raw;
   }
 
   private List<KmipDataType> readStructureValue(JsonNode node, DeserializationContext ctxt)

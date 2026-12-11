@@ -196,6 +196,17 @@ public class AttributeValue implements KmipDataType, KmipMaskType {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
+    if (encodingType == EncodingType.ENUMERATION
+        && (value instanceof Integer || value instanceof String)) {
+      // Per the KMIP spec, a custom/vendor attribute's value is not interpreted by the
+      // receiver unless it was told out-of-band how to (see "Custom Attribute"/"Vendor
+      // Attribute"). When such an attribute's value is an enumeration, there's no requirement
+      // or mechanism to resolve which KmipEnumeration class it belongs to, so the raw wire
+      // value (an unregistered/extension integer, or a known enum's name read through an
+      // unrecognized attribute name) is accepted as-is instead of requiring a resolved
+      // KmipEnumeration.Value.
+      return;
+    }
     if (!encodingType
         .getClazz()
         .isInstance(value)) {

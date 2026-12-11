@@ -32,8 +32,11 @@ public class CustomAttributeTtlvDeserializer extends
                           ByteBuffer p, TtlvMapper mapper) throws IOException {
     KmipTag.Value nodeTag = KmipTag.fromBytes(tag);
     switch (nodeTag) {
-      case KmipTag.Standard.ATTRIBUTE_NAME ->
-          builder.attributeName(mapper.readValue(p, AttributeName.class));
+      case KmipTag.Standard.ATTRIBUTE_NAME -> {
+        AttributeName attributeName = mapper.readValue(p, AttributeName.class);
+        mapper.setAttribute("attributeName", attributeName.getValue());
+        builder.attributeName(attributeName);
+      }
       case KmipTag.Standard.ATTRIBUTE_VALUE ->
           builder.attributeValue(mapper.readValue(p, AttributeValue.class));
       default -> throw new IllegalArgumentException("Unsupported tag: " + nodeTag);
