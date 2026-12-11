@@ -9,7 +9,8 @@ import java.nio.ByteBuffer;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
+import java.util.NoSuchElementException;
+import java.util.function.Function;
 import org.purplebean.kmip.api.EncodingType;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipEnumeration;
@@ -20,12 +21,18 @@ import org.purplebean.kmip.util.StringUtils;
 
 /**
  * JSON deserializer for {@link AttributeValue}.
+ *
+ * <p>{@link AttributeValue} can itself be a STRUCTURE containing nested {@link KmipDataType}
+ * values, so this class fully overrides {@link #deserialize(JsonParser,
+ * DeserializationContext)} instead of using the {@code setValue}/{@code build} template hooks:
+ * each recursive call needs its own encoding-type/value local state, which plain Java recursion
+ * already provides for free on a per-call stack frame. (An earlier version kept that state in
+ * instance fields, which is unsafe: deserializers are registered once and shared across all
+ * callers of the cached mapper, so concurrent decodes on different threads corrupted each
+ * other's state.)
  */
 public class AttributeValueJsonDeserializer extends
     AbstractKmipDataTypeJsonDeserializer<AttributeValue, AttributeValue.AttributeValueBuilder> {
-
-  private final Stack<EncodingType> encodingTypeStack = new Stack<>();
-  private final Stack<Object> valueStack = new Stack<>();
 
   /**
    * Constructs a new {@link AttributeValueJsonDeserializer}.
@@ -40,86 +47,138 @@ public class AttributeValueJsonDeserializer extends
   }
 
   @Override
-  protected void setValue(AttributeValue.AttributeValueBuilder builder, String tag, String type,
-                          JsonParser p, DeserializationContext ctxt) throws IOException {
-    JsonNode node = p
-        .getCodec()
-        .readTree(p);
-
-    EncodingType encodingType = encodingTypeStack.peek();
-    switch (encodingType) {
-      case INTEGER -> valueStack.push(ctxt.readTreeAsValue(node, Integer.class));
-      case LONG_INTEGER -> valueStack.push(ctxt.readTreeAsValue(node, Long.class));
-      case BIG_INTEGER -> valueStack.push(ctxt.readTreeAsValue(node, BigInteger.class));
-      case BOOLEAN -> valueStack.push(ctxt.readTreeAsValue(node, Boolean.class));
-      case TEXT_STRING -> valueStack.push(ctxt.readTreeAsValue(node, String.class));
-      case BYTE_STRING -> valueStack.push(ctxt.readTreeAsValue(node, ByteBuffer.class));
-      case DATE_TIME -> valueStack.push(ctxt.readTreeAsValue(node, OffsetDateTime.class));
-      case INTERVAL -> valueStack.push(ctxt.readTreeAsValue(node, Integer.class));
-      case ENUMERATION -> {
-        String attributeName = (String) ctxt.getAttribute("attributeName");
-        KmipTag.Value nodeTag =
-            KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
-        var factory = KmipEnumeration.getFromName(nodeTag);
-        String value = ctxt.readTreeAsValue(node, String.class);
-        if (factory == null) {
-          throw new IllegalArgumentException(
-              String.format("Invalid value [%s] for enumeration tag %s", value,
-                  nodeTag.getDescription()));
-        }
-        valueStack.push(factory.apply(value));
-      }
-      case STRUCTURE -> {
-        if (valueStack.peek() instanceof List<?>) {
-          List<KmipDataType> valueList = (List<KmipDataType>) valueStack.peek();
-
-          if (!node.has("tag")) {
-            return;
-          }
-          if (!node.has("type")) {
-            return;
-          }
-          valueList.add(ctxt.readTreeAsValue(node, KmipDataType.class));
-        }
-      }
-      default -> throw new IllegalArgumentException("Unsupported encoding type: " + encodingType);
+  public AttributeValue deserialize(JsonParser p, DeserializationContext ctxt)
+      throws IOException {
+    JsonNode node = ctxt.readTree(p);
+    if (node == null) {
+      ctxt.reportInputMismatch(handledType(), "JSON node cannot be null");
+      return null;
     }
-  }
 
-  @Override
-  protected AttributeValue build(AttributeValue.AttributeValueBuilder builder) {
-    EncodingType encodingType = encodingTypeStack.pop();
-    Object value = valueStack.pop();
+    AttributeValue.AttributeValueBuilder builder = createBuilder();
+
+    String tag = getTag(node, ctxt, builder);
+    if (tag == null) {
+      return null;
+    }
+
+    EncodingType encodingType = readEncodingType(node, ctxt, builder);
+    if (encodingType == null) {
+      return null;
+    }
+
+    JsonNode valueNode = node.get("value");
+    if (valueNode == null) {
+      ctxt.reportInputMismatch(handledType(), "Missing 'value' field");
+      return null;
+    }
+
+    Object value = readValue(encodingType, ctxt, valueNode);
     if (encodingType == EncodingType.STRUCTURE && value instanceof List<?> valueList) {
       builder.value(valueList.toArray(KmipDataType[]::new));
     } else {
       builder.value(value);
     }
-    return builder.build();
+
+    AttributeValue result = builder.build();
+    verifyVersionSupport(result);
+    return result;
   }
 
-  @Override
-  protected String getType(JsonNode node, DeserializationContext ctxt,
-                           AttributeValue.AttributeValueBuilder builder) throws IOException {
+  private EncodingType readEncodingType(JsonNode node, DeserializationContext ctxt,
+                                        AttributeValue.AttributeValueBuilder builder)
+      throws IOException {
     JsonNode typeNode = node.get("type");
     if (typeNode == null || !typeNode.isTextual()) {
       ctxt.reportInputMismatch(handledType(), "Missing or invalid 'type' field");
       return null;
     }
 
-    String type = typeNode.asText();
     EncodingType encodingType = EncodingType
-        .fromName(type)
+        .fromName(typeNode.asText())
         .orElseThrow(
-            () -> new IllegalArgumentException("Unknown encoding type: " + type)
+            () -> new IllegalArgumentException("Unknown encoding type: " + typeNode.asText())
         );
-
-    encodingTypeStack.push(encodingType);
-    if (encodingType == EncodingType.STRUCTURE) {
-      valueStack.push(new ArrayList<KmipDataType>());
-    }
     builder.encodingType(encodingType);
+    return encodingType;
+  }
 
-    return type;
+  private Object readValue(EncodingType encodingType, DeserializationContext ctxt,
+                           JsonNode valueNode) throws IOException {
+    return switch (encodingType) {
+      case INTEGER, INTERVAL -> ctxt.readTreeAsValue(valueNode, Integer.class);
+      case LONG_INTEGER -> ctxt.readTreeAsValue(valueNode, Long.class);
+      case BIG_INTEGER -> ctxt.readTreeAsValue(valueNode, BigInteger.class);
+      case BOOLEAN -> ctxt.readTreeAsValue(valueNode, Boolean.class);
+      case TEXT_STRING -> ctxt.readTreeAsValue(valueNode, String.class);
+      case BYTE_STRING -> ctxt.readTreeAsValue(valueNode, ByteBuffer.class);
+      case DATE_TIME -> ctxt.readTreeAsValue(valueNode, OffsetDateTime.class);
+      case ENUMERATION -> readEnumerationValue(ctxt, valueNode);
+      case STRUCTURE -> readStructureValue(ctxt, valueNode);
+      default -> throw new IllegalArgumentException("Unsupported encoding type: " + encodingType);
+    };
+  }
+
+  private Object readEnumerationValue(DeserializationContext ctxt, JsonNode valueNode)
+      throws IOException {
+    String attributeName = (String) ctxt.getAttribute("attributeName");
+    Function<String, KmipEnumeration.Value<?>> factory = null;
+    try {
+      KmipTag.Value nodeTag =
+          KmipTag.fromName(StringUtils.convertTitleToPascalCase(attributeName));
+      factory = KmipEnumeration.getFromName(nodeTag);
+    } catch (NoSuchElementException e) {
+      // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
+      // name to. Fall through to the raw numeric fallback below.
+    }
+
+    if (factory == null) {
+      return readRawEnumerationValue(valueNode, ctxt);
+    }
+    String value = ctxt.readTreeAsValue(valueNode, String.class);
+    return factory.apply(value);
+  }
+
+  /**
+   * Reads an enumeration value for an attribute whose name has no registered {@link KmipTag},
+   * so there's no {@link KmipEnumeration} to resolve a name against. Per the KMIP JSON/XML
+   * profile, an unmapped/extension enumeration value is written as a hex string (e.g.
+   * {@code "0x80000001"}), not a bare number.
+   */
+  private Integer readRawEnumerationValue(JsonNode valueNode, DeserializationContext ctxt)
+      throws IOException {
+    String raw = ctxt.readTreeAsValue(valueNode, String.class);
+    if (raw.matches("^0[xX].*")) {
+      return Integer.parseUnsignedInt(raw.replaceFirst("^0[xX]", ""), 16);
+    }
+    return Integer.parseInt(raw);
+  }
+
+  private List<KmipDataType> readStructureValue(DeserializationContext ctxt, JsonNode valueNode)
+      throws IOException {
+    List<KmipDataType> valueList = new ArrayList<>();
+    if (!valueNode.isArray()) {
+      return valueList;
+    }
+    for (JsonNode child : valueNode) {
+      if (!child.has("tag") || !child.has("type")) {
+        continue;
+      }
+      valueList.add(ctxt.readTreeAsValue(child, KmipDataType.class));
+    }
+    return valueList;
+  }
+
+  @Override
+  protected void setValue(AttributeValue.AttributeValueBuilder builder, String tag, String type,
+                          JsonParser p, DeserializationContext ctxt) {
+    throw new UnsupportedOperationException(
+        "deserialize() is fully overridden; setValue() is unused");
+  }
+
+  @Override
+  protected AttributeValue build(AttributeValue.AttributeValueBuilder builder) {
+    throw new UnsupportedOperationException(
+        "deserialize() is fully overridden; build() is unused");
   }
 }
