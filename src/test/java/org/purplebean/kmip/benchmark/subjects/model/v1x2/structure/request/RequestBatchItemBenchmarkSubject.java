@@ -16,7 +16,7 @@ import org.purplebean.kmip.model.v1x2.structure.request.payload.CreateOpRequestP
 public class RequestBatchItemBenchmarkSubject extends KmipBenchmarkSubject<RequestBatchItem> {
 
   @Getter
-  private final KmipSpec spec = KmipSpec.UnknownVersion;
+  private final KmipSpec spec = KmipSpec.V1_2;
 
   /**
    * Constructs a new {@link RequestBatchItemBenchmarkSubject}.

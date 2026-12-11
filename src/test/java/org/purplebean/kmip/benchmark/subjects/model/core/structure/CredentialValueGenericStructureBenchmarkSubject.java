@@ -13,7 +13,7 @@ public class CredentialValueGenericStructureBenchmarkSubject
     extends KmipBenchmarkSubject<CredentialValueGenericStructure> {
 
   @Getter
-  private final KmipSpec spec = KmipSpec.UnknownVersion;
+  private final KmipSpec spec = KmipSpec.V1_2;
 
   /**
    * Constructs a new {@link CredentialValueGenericStructureBenchmarkSubject}.

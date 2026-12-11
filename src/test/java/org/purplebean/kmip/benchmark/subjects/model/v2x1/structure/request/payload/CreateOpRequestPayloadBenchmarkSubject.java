@@ -14,7 +14,7 @@ public class CreateOpRequestPayloadBenchmarkSubject
     extends KmipBenchmarkSubject<CreateOpRequestPayload> {
 
   @Getter
-  private final KmipSpec spec = KmipSpec.UnknownVersion;
+  private final KmipSpec spec = KmipSpec.V2_1;
 
   /**
    * Constructs a new {@link CreateOpRequestPayloadBenchmarkSubject}.
