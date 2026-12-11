@@ -24,6 +24,6 @@ public class PublicKeyTemplateAttributeBenchmarkSubject
 
   @Override
   public String name() {
-    return "PublicKeyTemplateAttribute";
+    return "core.type.PublicKeyTemplateAttribute";
   }
 }

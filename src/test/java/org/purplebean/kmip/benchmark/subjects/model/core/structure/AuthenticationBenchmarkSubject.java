@@ -16,7 +16,7 @@ import org.purplebean.kmip.model.core.type.Username;
 public class AuthenticationBenchmarkSubject extends KmipBenchmarkSubject<Authentication> {
 
   @Getter
-  private final KmipSpec spec = KmipSpec.UnknownVersion;
+  private final KmipSpec spec = KmipSpec.V1_2;
 
   /**
    * Constructs a new {@link AuthenticationBenchmarkSubject}.

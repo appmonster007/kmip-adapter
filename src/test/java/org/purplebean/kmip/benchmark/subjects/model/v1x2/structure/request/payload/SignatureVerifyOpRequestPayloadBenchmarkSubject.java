@@ -32,6 +32,6 @@ public class SignatureVerifyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "SignatureVerifyOpRequestPayload";
+    return "v1x2.structure.request.payload.SignatureVerifyOpRequestPayload";
   }
 }

@@ -36,6 +36,6 @@ public class RequestMessageBenchmarkSubject extends KmipBenchmarkSubject<Request
 
   @Override
   public String name() {
-    return "RequestMessage";
+    return "v2x1.structure.request.RequestMessage";
   }
 }

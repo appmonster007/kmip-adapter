@@ -18,7 +18,7 @@ public class RegisterOpRequestPayloadBenchmarkSubject
     extends KmipBenchmarkSubject<RegisterOpRequestPayload> {
 
   @Getter
-  private final KmipSpec spec = KmipSpec.UnknownVersion;
+  private final KmipSpec spec = KmipSpec.V1_2;
 
   /**
    * Constructs a new {@link RegisterOpRequestPayloadBenchmarkSubject}.
@@ -41,7 +41,7 @@ public class RegisterOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "RegisterOpRequestPayload";
+    return "v1x2.structure.request.payload.RegisterOpRequestPayload";
   }
 
   @Override

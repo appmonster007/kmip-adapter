@@ -32,6 +32,6 @@ public class HashOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "HashOpRequestPayload";
+    return "v1x2.structure.request.payload.HashOpRequestPayload";
   }
 }

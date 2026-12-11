@@ -26,6 +26,6 @@ public class GetAttributesOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "GetAttributesOpRequestPayload";
+    return "v2x1.structure.request.payload.GetAttributesOpRequestPayload";
   }
 }

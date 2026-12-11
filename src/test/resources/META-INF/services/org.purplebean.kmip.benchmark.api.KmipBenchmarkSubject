@@ -353,7 +353,9 @@ org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.CapabilityInformatio
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.CommonAttributesBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.ConstraintBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.ConstraintsBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.CurrentAttributeBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.DefaultsInformationBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.NewAttributeBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.ObjectDefaultsBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.ObjectGroupsBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.ObjectsBenchmarkSubject
@@ -448,6 +450,7 @@ org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.RightBenchmarkSubjec
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.RightsBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.RngParametersBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.RotateNameBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.TicketBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.TransparentEcPrivateKeyBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.TransparentEcPublicKeyBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.structure.ValidationInformationBenchmarkSubject
@@ -482,7 +485,9 @@ org.purplebean.kmip.benchmark.subjects.model.v2x1.type.EphemeralBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.ExtractableBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.FinalIndicatorBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.InitIndicatorBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v2x1.type.InteropIdentifierBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.LocatedItemsBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v2x1.type.LogMessageBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.NeverExtractableBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.Pkcs11InputParametersBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.Pkcs11InterfaceBenchmarkSubject
@@ -509,6 +514,7 @@ org.purplebean.kmip.benchmark.subjects.model.v2x1.type.ServerUriBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.ShortUniqueIdentifierBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.StreamingCapabilityBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.SubmissionDateBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v2x1.type.TicketValueBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.ValidationAuthorityCountryBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.ValidationAuthorityUriBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v2x1.type.ValidationCertificateIdentifierBenchmarkSubject
@@ -558,6 +564,18 @@ org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.response.payload.Dea
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.response.payload.ObliterateOpResponsePayloadBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.response.ResponseBatchItemBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.structure.response.ResponseHeaderBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.DeactivationMessageBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.HashedPasswordUsernameBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.HashedUsernamePasswordBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.type.NameBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.type.NistSecurityCategoryBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.OtpCounterBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.OtpDigestBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.OtpDigitsBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.OtpIntervalBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.OtpSeedBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.OtpSerialBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.PasswordSaltAlgorithmBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.PasswordSaltBenchmarkSubject
+org.purplebean.kmip.benchmark.subjects.model.v3x0.type.SaltedPasswordBenchmarkSubject
 org.purplebean.kmip.benchmark.subjects.model.v3x0.type.ServerHashedPasswordBenchmarkSubject

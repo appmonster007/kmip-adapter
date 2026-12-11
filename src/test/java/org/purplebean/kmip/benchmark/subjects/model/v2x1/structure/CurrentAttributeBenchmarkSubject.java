@@ -11,7 +11,7 @@ import org.purplebean.kmip.model.v2x1.structure.CurrentAttribute;
 public class CurrentAttributeBenchmarkSubject extends KmipBenchmarkSubject<CurrentAttribute> {
 
   @Getter
-  private final KmipSpec spec = KmipSpec.UnknownVersion; // TODO: Adjust if needed
+  private final KmipSpec spec = KmipSpec.V2_1;
 
   /**
    * Constructs a new {@link CurrentAttributeBenchmarkSubject}.

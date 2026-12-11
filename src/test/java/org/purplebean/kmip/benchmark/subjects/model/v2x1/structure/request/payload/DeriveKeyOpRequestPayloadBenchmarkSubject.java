@@ -60,6 +60,6 @@ public class DeriveKeyOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "DeriveKeyOpRequestPayload";
+    return "v2x1.structure.request.payload.DeriveKeyOpRequestPayload";
   }
 }

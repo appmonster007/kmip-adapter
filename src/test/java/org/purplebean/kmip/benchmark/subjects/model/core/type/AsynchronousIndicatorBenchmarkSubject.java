@@ -27,7 +27,7 @@ public class AsynchronousIndicatorBenchmarkSubject
 
   @Override
   public String name() {
-    return "AsynchronousIndicator";
+    return "core.type.AsynchronousIndicator";
   }
 
 }

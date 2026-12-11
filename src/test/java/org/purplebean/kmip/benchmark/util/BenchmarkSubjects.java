@@ -23,7 +23,13 @@ public final class BenchmarkSubjects {
     Map<String, KmipBenchmarkSubject> registry = new LinkedHashMap<>();
     ServiceLoader<KmipBenchmarkSubject> loader = ServiceLoader.load(KmipBenchmarkSubject.class);
     for (KmipBenchmarkSubject subj : loader) {
-      registry.putIfAbsent(subj.name(), subj);
+      KmipBenchmarkSubject existing = registry.putIfAbsent(subj.name(), subj);
+      if (existing != null) {
+        throw new IllegalStateException(
+            "Duplicate benchmark subject name \"" + subj.name() + "\" returned by both "
+                + existing.getClass().getName() + " and " + subj.getClass().getName()
+                + " - name() must be unique across all KmipBenchmarkSubject implementations.");
+      }
     }
     return registry;
   }

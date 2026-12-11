@@ -12,6 +12,8 @@ vars:
   ART_COV_DIR: '{{.ARTIFACTS_DIR}}/coverage'
   ART_LOGS_DIR: '{{.ARTIFACTS_DIR}}/logs'
   JACOCO_SITE: 'target/site/jacoco'
+  # Set FORCE=1 (e.g. `task perf FORCE=1`) to bypass the incremental benchmark cache.
+  FORCE: '0'
 
 # Task configuration
 silent: true
@@ -78,27 +80,44 @@ tasks:
     deps: [install]
 
   perf:
-    desc: "Run performance benchmarks (perf profile)"
+    desc: "Run performance benchmarks (perf profile; only re-benchmarks changed subjects unless FORCE=1)"
+    vars:
+      BENCH_FORCE: '{{if eq .FORCE "1"}}true{{else}}false{{end}}'
     cmds:
-      - echo "{{.GREEN}}Running performance benchmarks...{{.RESET}}"
+      - echo "{{.GREEN}}Running performance benchmarks (incremental, force={{.BENCH_FORCE}})...{{.RESET}}"
       - mvn -q -DskipTests verify -P perf \
           -Dbench.threads=$(nproc) \
           -Dbench.wi=3 \
           -Dbench.mi=5 \
           -Dbench.wt.ms=100 \
-          -Dbench.mt.ms=200
+          -Dbench.mt.ms=200 \
+          -Dbench.force={{.BENCH_FORCE}}
     deps: [install]
 
   perf-fast:
-    desc: "Run fast performance benchmarks (perf-fast profile)"
+    desc: "Run fast performance benchmarks (perf-fast profile; FORCE=1 to bypass the cache)"
+    vars:
+      BENCH_FORCE: '{{if eq .FORCE "1"}}true{{else}}false{{end}}'
     cmds:
-      - echo "{{.GREEN}}Running fast performance benchmarks...{{.RESET}}"
+      - echo "{{.GREEN}}Running fast performance benchmarks (incremental, force={{.BENCH_FORCE}})...{{.RESET}}"
       - mvn -q -DskipTests verify -P perf-fast \
           -Dbench.threads=$(nproc) \
           -Dbench.wi=1 \
           -Dbench.mi=1 \
           -Dbench.wt.ms=50 \
-          -Dbench.mt.ms=100
+          -Dbench.mt.ms=100 \
+          -Dbench.force={{.BENCH_FORCE}}
+    deps: [install]
+
+  perf-plan:
+    desc: "Print which subjects would be (re)benchmarked and why, without invoking JMH"
+    cmds:
+      - echo "{{.GREEN}}Planning incremental benchmark run (dry run)...{{.RESET}}"
+      - >
+        mvn -q -DskipTests test-compile exec:java
+        -Dexec.mainClass="org.purplebean.kmip.benchmark.JmhBenchmarkRunner"
+        -Dexec.classpathScope=test
+        -Dbench.dryrun=true
     deps: [install]
 
   # Build and utility tasks

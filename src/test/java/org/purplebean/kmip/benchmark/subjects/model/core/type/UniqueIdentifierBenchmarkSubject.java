@@ -21,7 +21,7 @@ public class UniqueIdentifierBenchmarkSubject extends KmipBenchmarkSubject<Uniqu
 
   @Override
   public String name() {
-    return "UniqueIdentifier";
+    return "core.type.UniqueIdentifier";
   }
 
 }

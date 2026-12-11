@@ -24,6 +24,6 @@ public class AsynchronousIndicatorBenchmarkSubject
 
   @Override
   public String name() {
-    return "AsynchronousIndicator";
+    return "v2x1.enumeration.AsynchronousIndicator";
   }
 }

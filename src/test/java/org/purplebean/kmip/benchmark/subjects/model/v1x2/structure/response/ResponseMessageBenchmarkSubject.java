@@ -52,6 +52,6 @@ public class ResponseMessageBenchmarkSubject extends KmipBenchmarkSubject<Respon
 
   @Override
   public String name() {
-    return "ResponseMessage";
+    return "v1x2.structure.response.ResponseMessage";
   }
 }

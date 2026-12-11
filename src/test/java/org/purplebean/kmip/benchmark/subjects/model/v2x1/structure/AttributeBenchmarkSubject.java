@@ -27,6 +27,6 @@ public class AttributeBenchmarkSubject extends KmipBenchmarkSubject<Attribute> {
 
   @Override
   public String name() {
-    return "Attribute";
+    return "v2x1.structure.Attribute";
   }
 }

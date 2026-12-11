@@ -44,6 +44,6 @@ public class RegisterOpRequestPayloadBenchmarkSubject
 
   @Override
   public String name() {
-    return "RegisterOpRequestPayload";
+    return "v2x1.structure.request.payload.RegisterOpRequestPayload";
   }
 }

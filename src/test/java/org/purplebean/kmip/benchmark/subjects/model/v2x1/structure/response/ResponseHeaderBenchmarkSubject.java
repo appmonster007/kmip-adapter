@@ -36,6 +36,6 @@ public class ResponseHeaderBenchmarkSubject extends KmipBenchmarkSubject<Respons
 
   @Override
   public String name() {
-    return "ResponseHeader";
+    return "v2x1.structure.response.ResponseHeader";
   }
 }

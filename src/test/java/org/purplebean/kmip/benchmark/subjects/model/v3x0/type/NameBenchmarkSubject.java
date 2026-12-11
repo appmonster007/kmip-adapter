@@ -23,6 +23,6 @@ public class NameBenchmarkSubject extends KmipBenchmarkSubject<Name> {
 
   @Override
   public String name() {
-    return "Name";
+    return "v3x0.type.Name";
   }
 }

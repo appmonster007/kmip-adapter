@@ -30,6 +30,6 @@ public class RequestBatchItemBenchmarkSubject extends KmipBenchmarkSubject<Reque
 
   @Override
   public String name() {
-    return "RequestBatchItem";
+    return "v2x1.structure.request.RequestBatchItem";
   }
 }

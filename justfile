@@ -25,8 +25,9 @@ help:
     echo "  ${YELLOW}just test-unit${RESET}     - Run unit tests"
     echo "  ${YELLOW}just test-class TEST=...${RESET} - Run specific test class"
     echo "  ${YELLOW}just perf-runner${RESET}   - Run JMH using JmhBenchmarkRunner"
-    echo "  ${YELLOW}just perf${RESET}          - Run performance benchmarks (perf profile)"
-    echo "  ${YELLOW}just perf-fast${RESET}     - Run fast performance benchmarks (perf-fast profile)"
+    echo "  ${YELLOW}just perf${RESET}          - Run performance benchmarks (perf profile; FORCE=1 just perf to bypass cache)"
+    echo "  ${YELLOW}just perf-fast${RESET}     - Run fast performance benchmarks (perf-fast profile; FORCE=1 just perf-fast to bypass cache)"
+    echo "  ${YELLOW}just perf-plan${RESET}     - Dry-run the incremental benchmark planner (no JMH)"
     echo "  ${YELLOW}just format${RESET}        - Format code using spotless (if configured)"
     echo "  ${YELLOW}just clean${RESET}         - Clean build artifacts"
     echo "  ${YELLOW}just build${RESET}         - Build the project (no implicit clean)"
@@ -65,23 +66,42 @@ perf-runner:
     @echo "${GREEN}Running performance benchmarks via runner...${RESET}"
     mvn -q -DskipTests test-compile exec:java -Dexec.mainClass="org.purplebean.kmip.benchmark.JmhBenchmarkRunner"
 
+# FORCE defaults to "0"; run `FORCE=1 just perf` to bypass the incremental benchmark cache.
+FORCE := env_var_or_default("FORCE", "0")
+
 perf:
-    @echo "${GREEN}Running performance benchmarks...${RESET}"
+    #!/usr/bin/env bash
+    BENCH_FORCE=false
+    [ "{{FORCE}}" = "1" ] && BENCH_FORCE=true
+    echo "${GREEN}Running performance benchmarks (incremental, force=$BENCH_FORCE)...${RESET}"
     mvn -q -DskipTests verify -P perf \
-        -Dbench.threads=$$(nproc) \
+        -Dbench.threads=$(nproc) \
         -Dbench.wi=3 \
         -Dbench.mi=5 \
         -Dbench.wt.ms=100 \
-        -Dbench.mt.ms=200
+        -Dbench.mt.ms=200 \
+        -Dbench.force=$BENCH_FORCE
 
 perf-fast:
-    @echo "${GREEN}Running fast performance benchmarks...${RESET}"
+    #!/usr/bin/env bash
+    BENCH_FORCE=false
+    [ "{{FORCE}}" = "1" ] && BENCH_FORCE=true
+    echo "${GREEN}Running fast performance benchmarks (incremental, force=$BENCH_FORCE)...${RESET}"
     mvn -q -DskipTests verify -P perf-fast \
-        -Dbench.threads=$$(nproc) \
+        -Dbench.threads=$(nproc) \
         -Dbench.wi=1 \
         -Dbench.mi=1 \
         -Dbench.wt.ms=50 \
-        -Dbench.mt.ms=100
+        -Dbench.mt.ms=100 \
+        -Dbench.force=$BENCH_FORCE
+
+# Print which subjects would be (re)benchmarked and why, without invoking JMH
+perf-plan:
+    @echo "${GREEN}Planning incremental benchmark run (dry run)...${RESET}"
+    mvn -q -DskipTests test-compile exec:java \
+        -Dexec.mainClass="org.purplebean.kmip.benchmark.JmhBenchmarkRunner" \
+        -Dexec.classpathScope=test \
+        -Dbench.dryrun=true
 
 # Code formatting
 format:
