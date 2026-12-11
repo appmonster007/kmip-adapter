@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NonNull;
 import org.purplebean.kmip.api.EncodingType;
 import org.purplebean.kmip.api.KmipContext;
 import org.purplebean.kmip.api.KmipDataType;
@@ -39,7 +38,7 @@ public class SimpleResponseBatchItem implements ResponseBatchItemStructure {
 
   private final Operation operation;
 
-  @NonNull
+  //    @NonNull
   private final ResultStatus resultStatus;
 
   private final ResultReason resultReason;
@@ -51,7 +50,8 @@ public class SimpleResponseBatchItem implements ResponseBatchItemStructure {
   @Builder
   private SimpleResponseBatchItem(
       Operation operation,
-      @NonNull ResultStatus resultStatus,
+      //            @NonNull
+      ResultStatus resultStatus,
       ResultReason resultReason,
       ResultMessage resultMessage,
       ResponsePayloadStructure responsePayloadStructure
