@@ -109,6 +109,37 @@ The Markdown report (`target/jmh-report.md`) is always regenerated from the full
 it keeps showing every subject's latest known numbers even when a given run only re-measured a
 handful of them.
 
+### Failure collection
+
+`JmhBenchmarkRunner` runs with `shouldFailOnError(false)`, so one failing benchmark method
+doesn't abort the rest of the run. Each subject's missing benchmark methods (`jsonSerialize`,
+`jsonDeserialize`, `xmlSerialize`, `xmlDeserialize`, `ttlvSerialize`, `ttlvDeserialize`) are
+collected into `target/benchmark-failures.txt`, written incrementally after every subject so a
+killed job still leaves a partial list. An empty/absent file means no failures.
+
+### CI forced refresh (`benchmark-refresh.yml`)
+
+A shared-infra change invalidates every subject's cache entry at once, which can take hours to
+re-measure in CI. `.github/workflows/benchmark-refresh.yml` is a manual (`workflow_dispatch`)
+workflow for driving that refresh safely:
+
+- **`force`** (boolean, default `false`) — runs `make perf FORCE=1`, re-benchmarking every
+  subject regardless of its cached hash.
+- **`subjects`** (string, default empty) — comma-separated subject names passed straight to
+  `-Dbench.subject=...`, bypassing the cache/force logic entirely for exactly those subjects.
+  Used to resume a forced refresh against only the subjects a previous hour-capped run didn't
+  reach, since the shared-infra invalidation itself has no partial-resume concept.
+- **`timeout_minutes`** (number, default `60`) — the job's `timeout-minutes` (coerced with
+  `fromJSON`, since dispatch "number" inputs still arrive as strings). Because the runner saves
+  `.benchmark-cache/` after every single subject, a job hitting this timeout loses nothing
+  already measured — re-dispatch to pick up the rest.
+
+Each run uploads three artifacts regardless of outcome (`if: always()`): `benchmark-cache`
+(the refreshed `.benchmark-cache/`, which must be downloaded and committed back to persist
+progress — `include-hidden-files: true` is required since dotfiles are excluded by default),
+`jmh-results` (raw JMH output + Markdown report), and `benchmark-failures`
+(`target/benchmark-failures.txt`, also summarized in the job's step summary).
+
 ## Conventions
 
 - Tests are subject to checkstyle (Javadoc on classes/public methods, import order).

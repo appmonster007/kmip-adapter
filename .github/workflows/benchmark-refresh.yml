@@ -7,11 +7,26 @@ on:
         description: 'Force re-benchmark every subject, ignoring the incremental cache'
         type: boolean
         default: false
+      subjects:
+        description: >-
+          Comma-separated subject names to benchmark explicitly (bypasses the incremental
+          cache/force logic entirely for exactly these). Used to resume a forced full refresh
+          across multiple hour-capped runs without redoing subjects already measured fresh.
+        type: string
+        default: ''
+      timeout_minutes:
+        description: 'Job timeout in minutes. Default is 60; raise it for a one-off longer run.'
+        type: number
+        default: 60
 
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    # Capped so a long forced run can't silently run forever: the runner now saves
+    # .benchmark-cache/ after every single subject (see JmhBenchmarkRunner), so a job hitting
+    # this timeout mid-run loses nothing already measured. Re-dispatch (subjects/force left off)
+    # to resume with whatever didn't fit.
+    timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -21,7 +36,11 @@ jobs:
           cache: maven
       - name: Run benchmarks (perf profile)
         run: |
-          if [ "${{ inputs.force }}" = "true" ]; then
+          if [ -n "${{ inputs.subjects }}" ]; then
+            mvn -q -DskipTests verify -P perf \
+              -Dbench.threads="$(nproc)" -Dbench.wi=3 -Dbench.mi=5 -Dbench.wt.ms=10 \
+              -Dbench.mt.ms=2 -Dbench.subject="${{ inputs.subjects }}"
+          elif [ "${{ inputs.force }}" = "true" ]; then
             make perf FORCE=1
           else
             make perf
@@ -46,6 +65,9 @@ jobs:
         with:
           name: benchmark-cache
           path: .benchmark-cache/
+          # upload-artifact excludes dotfiles/dot-directories by default, and .benchmark-cache/
+          # is one, so without this nothing is ever actually uploaded (silently, as a warning).
+          include-hidden-files: true
       - name: Upload JMH results
         if: always()
         uses: actions/upload-artifact@v4
