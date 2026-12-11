@@ -44,7 +44,6 @@ class SimpleResponseMessageTtlvTest
                 .builder()
                 .build())
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 
@@ -64,7 +63,6 @@ class SimpleResponseMessageTtlvTest
                 .builder()
                 .build())
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 

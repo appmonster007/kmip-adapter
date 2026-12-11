@@ -144,4 +144,25 @@ public abstract class AbstractKmipDataTypeTtlvDeserializer<T extends KmipDataTyp
    * @return The constructed object.
    */
   protected abstract T build(B builder);
+
+  /**
+   * Returns the next sequential index for a repeated child element (e.g. a batch item) within
+   * the current top-level parse, advancing it for the next call. The index is stored as a
+   * {@link TtlvMapper} attribute under {@code attrKey} rather than an instance field:
+   * {@link TtlvMapper} scopes its attribute storage to one top-level operation and clears it
+   * when that operation completes, so this is naturally scoped to one parse and safe across
+   * concurrent callers of a shared, singleton-registered deserializer.
+   *
+   * @param mapper the TTLV mapper for the current parse
+   * @param attrKey the attribute key to store the counter under (typically the calling
+   *     deserializer's fully-qualified class name plus a suffix, to avoid colliding with any
+   *     other attribute on the same {@code mapper})
+   * @return the next index, starting at 0
+   */
+  protected static int nextChildIndex(TtlvMapper mapper, String attrKey) {
+    Integer index = (Integer) mapper.getAttribute(attrKey);
+    int value = index == null ? 0 : index;
+    mapper.setAttribute(attrKey, value + 1);
+    return value;
+  }
 }

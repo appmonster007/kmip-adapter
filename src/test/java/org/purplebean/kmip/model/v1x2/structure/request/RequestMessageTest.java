@@ -48,7 +48,6 @@ class RequestMessageTest extends AbstractKmipStructureTestSuite<RequestMessage> 
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 

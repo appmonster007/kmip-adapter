@@ -30,7 +30,6 @@ class SimpleRequestMessageXmlTest extends AbstractXmlSerializationTestSuite<Simp
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 
@@ -48,7 +47,6 @@ class SimpleRequestMessageXmlTest extends AbstractXmlSerializationTestSuite<Simp
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
   }
 

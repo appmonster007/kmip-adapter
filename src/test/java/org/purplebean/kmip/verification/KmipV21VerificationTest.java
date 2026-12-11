@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -183,35 +184,15 @@ public class KmipV21VerificationTest {
                 ? RequestMessageStructure.class
                 : ResponseMessageStructure.class;
             KmipDataType deserialized = xmlMapper.readValue(fragment, targetCls);
-            List<? extends Exception> batchErrors = List.of();
+            Map<Integer, String> batchErrors = Map.of();
             if (deserialized instanceof RequestMessageStructure rm) {
               batchErrors = rm.getRequestBatchItemErrors();
             } else if (deserialized instanceof ResponseMessageStructure rm) {
               batchErrors = rm.getResponseBatchItemErrors();
             }
-            for (int j = 0; j < batchErrors.size(); j++) {
-              Exception be = batchErrors.get(j);
-              if (be != null) {
-                System.err.printf("  BATCH-ITEM-ERR %s %s[%d].batch[%d]: %s: %s%n",
-                    path.getFileName(), tag, i, j,
-                    be
-                        .getClass()
-                        .getSimpleName(), be.getMessage());
-                Throwable cur = be;
-                int depth = 0;
-                while (cur != null && depth < 4) {
-                  for (StackTraceElement fr : cur.getStackTrace()) {
-                    if (fr
-                        .getClassName()
-                        .startsWith("org.purplebean")) {
-                      System.err.printf("      at %s%n", fr);
-                      break;
-                    }
-                  }
-                  cur = cur.getCause();
-                  depth++;
-                }
-              }
+            for (Map.Entry<Integer, String> be : batchErrors.entrySet()) {
+              System.err.printf("  BATCH-ITEM-ERR %s %s[%d].batch[%d]: %s%n",
+                  path.getFileName(), tag, i, be.getKey(), be.getValue());
             }
             verifyMessageFragment(fragment, tag, path
                 .getFileName()

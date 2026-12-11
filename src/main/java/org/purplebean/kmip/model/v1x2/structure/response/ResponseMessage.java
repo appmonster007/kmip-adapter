@@ -48,26 +48,26 @@ public class ResponseMessage implements ResponseMessageStructure {
 
   @NonNull
   @Singular
-  private final List<Exception> responseBatchItemErrors;
+  private final Map<Integer, String> responseBatchItemErrors;
 
   @Builder
   private ResponseMessage(
       @NonNull ResponseHeaderStructure responseHeader,
       List<ResponseBatchItemStructure> responseBatchItems,
-      List<Exception> responseBatchItemErrors
+      Map<Integer, String> responseBatchItemErrors
   ) {
     this.responseHeader = responseHeader;
     this.responseBatchItems =
         (responseBatchItems == null) ? Collections.emptyList() : responseBatchItems;
     this.responseBatchItemErrors =
-        (responseBatchItemErrors == null) ? Collections.emptyList() : responseBatchItemErrors;
+        (responseBatchItemErrors == null) ? Collections.emptyMap() : responseBatchItemErrors;
     validate();
   }
 
   /**
    * Returns the {@link ResponseMessage} instance wrapping the given value.
    */
-  public static ResponseMessage of(List<KmipDataType> values, List<Exception> errors) {
+  public static ResponseMessage of(List<KmipDataType> values, Map<Integer, String> errors) {
     var builder = ResponseMessage.builder();
     builder.responseBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -95,9 +95,12 @@ public class ResponseMessage implements ResponseMessageStructure {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
-    if (responseBatchItems.size() != responseBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "responseBatchItems and responseBatchItemErrors must have the same size");
+    for (int batchItemIndex : responseBatchItemErrors.keySet()) {
+      if (batchItemIndex < 0 || batchItemIndex >= responseBatchItems.size()) {
+        throw new IllegalArgumentException(String.format(
+            "responseBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
+            batchItemIndex, responseBatchItems.size()));
+      }
     }
   }
 

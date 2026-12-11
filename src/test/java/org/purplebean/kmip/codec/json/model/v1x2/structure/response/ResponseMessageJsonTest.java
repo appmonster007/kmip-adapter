@@ -45,7 +45,6 @@ class ResponseMessageJsonTest extends AbstractJsonSerializationTestSuite<Respons
             .operation(Operation.of(Operation.Standard.CREATE))
             .resultStatus(ResultStatus.of(ResultStatus.Standard.SUCCESS))
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 
@@ -67,7 +66,6 @@ class ResponseMessageJsonTest extends AbstractJsonSerializationTestSuite<Respons
             .operation(Operation.of(Operation.Standard.GET))
             .resultStatus(ResultStatus.of(ResultStatus.Standard.OPERATION_FAILED))
             .build())
-        .responseBatchItemError(null)
         .build();
   }
 }

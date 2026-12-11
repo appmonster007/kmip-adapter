@@ -2,6 +2,7 @@ package org.purplebean.kmip.codec.ttlv.deserializer.model.core.structure.request
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import org.purplebean.kmip.api.BatchItemAccumulator;
 import org.purplebean.kmip.api.KmipTag;
 import org.purplebean.kmip.api.request.RequestBatchItemStructure;
 import org.purplebean.kmip.api.request.RequestHeaderStructure;
@@ -23,6 +24,9 @@ public class SimpleRequestMessageTtlvDeserializer extends
     super(SimpleRequestMessage.kmipTag, SimpleRequestMessage.encodingType);
   }
 
+  private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
+      SimpleRequestMessageTtlvDeserializer.class.getName() + ".nextBatchItemIndex";
+
   @Override
   protected SimpleRequestMessage.SimpleRequestMessageBuilder createBuilder() {
     return SimpleRequestMessage.builder();
@@ -36,12 +40,14 @@ public class SimpleRequestMessageTtlvDeserializer extends
       case KmipTag.Standard.REQUEST_HEADER ->
           builder.requestHeader(mapper.readValue(p, RequestHeaderStructure.class));
       case KmipTag.Standard.BATCH_ITEM -> {
+        int index = nextChildIndex(mapper, NEXT_BATCH_ITEM_INDEX_ATTR);
         try {
           builder.requestBatchItem(mapper.readValue(p, RequestBatchItemStructure.class));
-          builder.requestBatchItemError(null);
         } catch (Exception e) {
           builder.requestBatchItem(null);
-          builder.requestBatchItemError(e);
+          builder.requestBatchItemError(index, BatchItemAccumulator.describe(e));
+        } finally {
+          mapper.setAttribute(NEXT_BATCH_ITEM_INDEX_ATTR, index + 1);
         }
       }
       default -> throw new IllegalArgumentException("Unsupported tag: " + nodeTag);

@@ -12,6 +12,7 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Set;
+import org.purplebean.kmip.api.BatchItemAccumulator;
 import org.purplebean.kmip.api.KmipDataType;
 import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.api.request.RequestMessageStructure;
@@ -60,14 +61,19 @@ public class Main {
         .protocolVersion(protocolVersion)
         .build();
 
-    // Error list is not serialized/deserialized, so we keep it separate
-    List<Exception> errorList = List.of(new Exception("Error A"), new Exception("Error B"));
+    // Decode errors are not serialized to the wire; they only describe batch items that failed
+    // to decode, and need not have one entry per batch item. BatchItemAccumulator derives each
+    // error's index from append order, so callers never compute it by hand.
+    var items = new BatchItemAccumulator<SimpleRequestBatchItem>()
+        .add(batchItem)
+        .add(new IllegalStateException("Error A"))
+        .add(batchItem);
 
     SimpleRequestMessage requestMessage = SimpleRequestMessage
         .builder()
         .requestHeader(requestHeader)
-        .requestBatchItems(List.of(batchItem, batchItem))
-        .requestBatchItemErrors(errorList)
+        .requestBatchItems(items.items())
+        .requestBatchItemErrors(items.errors())
         .build();
 
     ActivationDate activationDate = ActivationDate

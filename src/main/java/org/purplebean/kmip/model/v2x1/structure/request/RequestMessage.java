@@ -47,26 +47,26 @@ public class RequestMessage implements RequestMessageStructure {
   private final List<RequestBatchItemStructure> requestBatchItems;
   @NonNull
   @Singular
-  private final List<Exception> requestBatchItemErrors;
+  private final Map<Integer, String> requestBatchItemErrors;
 
   @Builder
   private RequestMessage(
       @NonNull RequestHeaderStructure requestHeader,
       List<RequestBatchItemStructure> requestBatchItems,
-      List<Exception> requestBatchItemErrors
+      Map<Integer, String> requestBatchItemErrors
   ) {
     this.requestHeader = requestHeader;
     this.requestBatchItems =
         (requestBatchItems == null) ? Collections.emptyList() : requestBatchItems;
     this.requestBatchItemErrors =
-        (requestBatchItemErrors == null) ? Collections.emptyList() : requestBatchItemErrors;
+        (requestBatchItemErrors == null) ? Collections.emptyMap() : requestBatchItemErrors;
     validate();
   }
 
   /**
    * Returns the {@link RequestMessage} instance wrapping the given value.
    */
-  public static RequestMessage of(List<KmipDataType> values, List<Exception> errors) {
+  public static RequestMessage of(List<KmipDataType> values, Map<Integer, String> errors) {
     var builder = RequestMessage.builder();
     builder.requestBatchItemErrors(errors);
     Map<KmipTag, List<KmipDataType>> map = values
@@ -92,9 +92,12 @@ public class RequestMessage implements RequestMessageStructure {
       throw new IllegalArgumentException(
           String.format("Unsupported object type for %s: %s", KmipContext.getSpec(), getKmipTag()));
     }
-    if (requestBatchItems.size() != requestBatchItemErrors.size()) {
-      throw new IllegalArgumentException(
-          "requestBatchItems and requestBatchItemErrors must have the same size");
+    for (int batchItemIndex : requestBatchItemErrors.keySet()) {
+      if (batchItemIndex < 0 || batchItemIndex >= requestBatchItems.size()) {
+        throw new IllegalArgumentException(String.format(
+            "requestBatchItemErrors contains batchItemIndex %d out of range for %d batch item(s)",
+            batchItemIndex, requestBatchItems.size()));
+      }
     }
   }
 
