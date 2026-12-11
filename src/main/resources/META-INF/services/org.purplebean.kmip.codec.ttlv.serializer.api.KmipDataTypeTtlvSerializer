@@ -559,7 +559,6 @@ org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.link.PublicKeyLin
 org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.link.ReplacedObjectLinkTtlvSerializer
 org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.link.ReplacementObjectLinkTtlvSerializer
 org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.link.WrappingKeyLinkTtlvSerializer
-org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.NameTtlvSerializer
 org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.OtpCredentialTtlvSerializer
 org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.PasswordCredentialTtlvSerializer
 org.purplebean.kmip.codec.ttlv.serializer.model.v3x0.structure.request.payload.CreateCredentialOpRequestPayloadTtlvSerializer

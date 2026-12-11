@@ -572,7 +572,6 @@ org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.link.PublicKeyLi
 org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.link.ReplacedObjectLinkXmlDeserializer
 org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.link.ReplacementObjectLinkXmlDeserializer
 org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.link.WrappingKeyLinkXmlDeserializer
-org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.NameXmlDeserializer
 org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.OtpCredentialXmlDeserializer
 org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.PasswordCredentialXmlDeserializer
 org.purplebean.kmip.codec.xml.deserializer.model.v3x0.structure.request.payload.CreateCredentialOpRequestPayloadXmlDeserializer

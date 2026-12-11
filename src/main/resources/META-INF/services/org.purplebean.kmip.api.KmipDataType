@@ -559,7 +559,6 @@ org.purplebean.kmip.model.v3x0.structure.link.PublicKeyLink
 org.purplebean.kmip.model.v3x0.structure.link.ReplacedObjectLink
 org.purplebean.kmip.model.v3x0.structure.link.ReplacementObjectLink
 org.purplebean.kmip.model.v3x0.structure.link.WrappingKeyLink
-org.purplebean.kmip.model.v3x0.structure.Name
 org.purplebean.kmip.model.v3x0.structure.OtpCredential
 org.purplebean.kmip.model.v3x0.structure.PasswordCredential
 org.purplebean.kmip.model.v3x0.structure.request.payload.CreateCredentialOpRequestPayload
