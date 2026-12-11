@@ -7,6 +7,13 @@ on:
         description: 'Force re-benchmark every subject, ignoring the incremental cache'
         type: boolean
         default: false
+      subjects:
+        description: >-
+          Comma-separated subject names to benchmark explicitly (bypasses the incremental
+          cache/force logic entirely for exactly these). Used to resume a forced full refresh
+          across multiple hour-capped runs without redoing subjects already measured fresh.
+        type: string
+        default: ''
 
 jobs:
   benchmark:
@@ -25,7 +32,11 @@ jobs:
           cache: maven
       - name: Run benchmarks (perf profile)
         run: |
-          if [ "${{ inputs.force }}" = "true" ]; then
+          if [ -n "${{ inputs.subjects }}" ]; then
+            mvn -q -DskipTests verify -P perf \
+              -Dbench.threads="$(nproc)" -Dbench.wi=3 -Dbench.mi=5 -Dbench.wt.ms=10 \
+              -Dbench.mt.ms=2 -Dbench.subject="${{ inputs.subjects }}"
+          elif [ "${{ inputs.force }}" = "true" ]; then
             make perf FORCE=1
           else
             make perf

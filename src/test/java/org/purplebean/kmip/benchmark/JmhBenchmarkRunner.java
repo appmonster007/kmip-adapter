@@ -242,10 +242,15 @@ public final class JmhBenchmarkRunner {
         }
       }
       cache.save(cachePath);
-      BenchmarkCache.saveSharedInfraHash(sharedHashPath, plan.sharedInfraHash());
       System.out.println("Incremental benchmark cache updated after " + subject + ": "
           + cachePath);
     }
+
+    // Only once the whole chosen batch has actually completed: saving this per subject would
+    // mark the shared-infra state "validated" after just one subject, so a run killed partway
+    // through (e.g. a CI job timeout) would make a later incremental run wrongly skip every
+    // other subject, instead of re-flagging them via sharedInfraChanged as intended.
+    BenchmarkCache.saveSharedInfraHash(sharedHashPath, plan.sharedInfraHash());
 
     // On a forced/full run, the ServiceLoader registry is authoritative: prune anything the
     // cache still remembers that no longer exists.
