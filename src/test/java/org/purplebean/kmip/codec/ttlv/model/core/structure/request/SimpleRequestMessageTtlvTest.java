@@ -1,5 +1,7 @@
 package org.purplebean.kmip.codec.ttlv.model.core.structure.request;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.DisplayName;
 import org.purplebean.kmip.model.core.structure.ProtocolVersion;
 import org.purplebean.kmip.model.core.structure.request.SimpleRequestBatchItem;
@@ -54,5 +56,28 @@ class SimpleRequestMessageTtlvTest
   @Override
   public boolean unsupportedSpecShouldFailSerialize() {
     return false; // model supports UnsupportedVersion
+  }
+
+  /**
+   * SimpleRequestMessage's only real job is carrying ProtocolVersion for the #112 peek; its
+   * batch items are internal peek-only scaffolding (see #129) and deliberately decode to empty
+   * over TTLV. The real invariant is "header round-trips, nothing throws."
+   */
+  @Override
+  public void performRoundTrip(SimpleRequestMessage original) {
+    try {
+      var serialized = serialize(original);
+      SimpleRequestMessage restored = deserialize(serialized);
+      assertThat(restored.getRequestHeader().getProtocolVersion())
+          .isEqualTo(original.getRequestHeader().getProtocolVersion());
+      assertThat(restored.getRequestBatchItems()).hasSize(original.getRequestBatchItems().size());
+      restored.getRequestBatchItems().forEach(restoredItem -> {
+        SimpleRequestBatchItem item = (SimpleRequestBatchItem) restoredItem;
+        assertThat(item.getOperation()).isNull();
+        assertThat(item.getRequestPayloadStructure()).isNull();
+      });
+    } catch (Exception e) {
+      throw new AssertionError("Round-trip serialization failed", e);
+    }
   }
 }

@@ -1,5 +1,7 @@
 package org.purplebean.kmip.codec.ttlv.model.core.structure.response;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.DisplayName;
 import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.model.core.enumeration.ResultReason;
@@ -47,5 +49,26 @@ class SimpleResponseBatchItemTtlvTest
             .builder()
             .build())
         .build();
+  }
+
+  /**
+   * SimpleResponseBatchItem is internal peek-only scaffolding (see #112/#129): its TTLV
+   * deserializer deliberately decodes no field, since nothing downstream ever consults a batch
+   * item's own content. This intentionally diverges from the generic equals-based round-trip
+   * contract most types follow; the real invariant for this type is "never throws."
+   */
+  @Override
+  public void performRoundTrip(SimpleResponseBatchItem original) {
+    try {
+      var serialized = serialize(original);
+      SimpleResponseBatchItem restored = deserialize(serialized);
+      assertThat(restored.getOperation()).isNull();
+      assertThat(restored.getResultStatus()).isNull();
+      assertThat(restored.getResultReason()).isNull();
+      assertThat(restored.getResultMessage()).isNull();
+      assertThat(restored.getResponsePayloadStructure()).isNull();
+    } catch (Exception e) {
+      throw new AssertionError("Round-trip serialization failed", e);
+    }
   }
 }
