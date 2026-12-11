@@ -114,15 +114,15 @@ public class AttributeValueTtlvDeserializer extends
         factory = KmipEnumeration.getFromValue(nodeTag);
       } catch (NoSuchElementException e) {
         // Custom/vendor attribute name: no registered KmipTag, so no KmipEnumeration to map a
-        // value to. Fall through to the raw value below; TTLV is binary, so the on-the-wire
-        // 4-byte int is already unambiguous and needs no extra parsing. AttributeValue's
-        // ENUMERATION value is required to be a KmipEnumeration.Value though, so the raw int is
-        // wrapped in an UnknownValue rather than returned directly.
+        // value to. Per the KMIP spec, a custom/vendor attribute's value is not interpreted by
+        // the receiver unless told out-of-band how to, so the raw value is kept as-is below;
+        // TTLV is binary, so the on-the-wire 4-byte int is already unambiguous and needs no
+        // extra parsing.
       }
     }
 
     Integer value = mapper.readValue(p, Integer.class);
-    return factory == null ? KmipEnumeration.UnknownValue.ofValue(value) : factory.apply(value);
+    return factory == null ? value : factory.apply(value);
   }
 
   private List<KmipDataType> readStructureValue(TtlvObject obj, TtlvMapper mapper)

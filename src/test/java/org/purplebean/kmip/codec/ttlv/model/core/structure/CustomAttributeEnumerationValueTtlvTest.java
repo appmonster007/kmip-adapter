@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.purplebean.kmip.api.KmipEnumeration;
 import org.purplebean.kmip.codec.KmipCodecManager;
 import org.purplebean.kmip.codec.ttlv.mapper.TtlvMapper;
 import org.purplebean.kmip.model.core.enumeration.State;
@@ -15,8 +14,9 @@ import org.purplebean.kmip.model.core.type.AttributeValue;
  * TTLV counterpart of the JSON/XML {@code CustomAttributeEnumerationValueJsonTest}/
  * {@code CustomAttributeEnumerationValueXmlTest}: a custom/vendor attribute name doesn't
  * resolve to a registered {@link org.purplebean.kmip.api.KmipTag}, so the {@link State} value
- * nested under it round-trips as a {@link KmipEnumeration.UnknownValue} that still preserves
- * its raw integer value (TTLV is binary, so there's no name-string ambiguity here).
+ * nested under it round-trips as the plain {@link Integer} read directly off the wire (TTLV is
+ * binary, so there's no name-string ambiguity here, and per the KMIP spec the receiver isn't
+ * required to resolve it any further).
  */
 @DisplayName("CustomAttribute with enumeration value and unmapped attribute name (TTLV)")
 class CustomAttributeEnumerationValueTtlvTest {
@@ -33,8 +33,6 @@ class CustomAttributeEnumerationValueTtlvTest {
 
     assertThat(decoded.getAttributeName().getValue()).isEqualTo("x-custom-state");
     assertThat(decoded.getAttributeValue().getValue())
-        .isInstanceOfSatisfying(KmipEnumeration.Value.class,
-            value -> assertThat(value.getValue())
-                .isEqualTo(State.Standard.ACTIVE.getValue()));
+        .isEqualTo(State.Standard.ACTIVE.getValue());
   }
 }

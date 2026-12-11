@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.purplebean.kmip.api.KmipEnumeration;
 import org.purplebean.kmip.codec.KmipCodecManager;
 import org.purplebean.kmip.model.core.enumeration.State;
 import org.purplebean.kmip.model.core.structure.CustomAttribute;
@@ -16,7 +15,9 @@ import org.purplebean.kmip.model.core.type.AttributeValue;
  * {@link org.purplebean.kmip.api.KmipEnumeration} value (e.g. {@link State}). The attribute's
  * own name doesn't resolve to a registered {@link org.purplebean.kmip.api.KmipTag}, but the
  * enumeration value still serializes by its registered name (e.g. {@code "Active"}), not as a
- * number or hex string, and the deserializer must read that back without crashing.
+ * number or hex string, and the deserializer must read that back without crashing. Per the
+ * KMIP spec, the receiver isn't required to interpret a custom attribute's value, so it's read
+ * back as the plain {@link String} name rather than a resolved enum constant.
  */
 @DisplayName("CustomAttribute with enumeration value and unmapped attribute name")
 class CustomAttributeEnumerationValueJsonTest {
@@ -33,8 +34,6 @@ class CustomAttributeEnumerationValueJsonTest {
 
     assertThat(decoded.getAttributeName().getValue()).isEqualTo("x-custom-state");
     assertThat(decoded.getAttributeValue().getValue())
-        .isInstanceOfSatisfying(KmipEnumeration.Value.class,
-            value -> assertThat(value.getDescription())
-                .isEqualTo(State.Standard.ACTIVE.getDescription()));
+        .isEqualTo(State.Standard.ACTIVE.getDescription());
   }
 }

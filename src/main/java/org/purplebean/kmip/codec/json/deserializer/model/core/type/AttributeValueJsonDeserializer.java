@@ -143,29 +143,24 @@ public class AttributeValueJsonDeserializer extends
 
   /**
    * Reads an enumeration value for an attribute whose name has no registered {@link KmipTag},
-   * so there's no {@link KmipEnumeration} to resolve a name against. Per the KMIP JSON/XML
-   * profile, an unmapped/extension enumeration value is written as a hex string (e.g.
-   * {@code "0x80000001"}), not a bare number. But the attribute's name failing to resolve to a
-   * {@link KmipTag} doesn't mean the value itself is unmapped: a known {@link KmipEnumeration}
-   * value nested under a custom/vendor attribute name still serializes by its registered name
-   * (e.g. {@code "Active"}), not as a number. There is no way to recover which enumeration
-   * class that name belongs to without the attribute name, so an {@link
-   * KmipEnumeration.UnknownValue} preserving whichever of the two is known is returned, rather
-   * than throwing. {@link AttributeValue}'s ENUMERATION value is required to be a {@link
-   * KmipEnumeration.Value}, so a raw {@link Integer} or {@link String} cannot be stored directly.
+   * so there's no {@link KmipEnumeration} to resolve a name against. Per the KMIP spec, a
+   * custom/vendor attribute's value is not interpreted by the receiver unless told out-of-band
+   * how to; there's no requirement or mechanism to resolve which enumeration class it belongs
+   * to, so the raw wire value is kept as-is: an unmapped/extension value is written as a hex
+   * string (e.g. {@code "0x80000001"}), read back as the plain {@link Integer}; a known enum's
+   * name (e.g. {@code "Active"}, reached through an attribute name that doesn't resolve to that
+   * enum's class) is read back as the plain {@link String}.
    */
-  private KmipEnumeration.Value<?> readRawEnumerationValue(JsonNode valueNode,
-                                                           DeserializationContext ctxt)
+  private Object readRawEnumerationValue(JsonNode valueNode, DeserializationContext ctxt)
       throws IOException {
     String raw = ctxt.readTreeAsValue(valueNode, String.class);
     if (raw.matches("^0[xX][0-9a-fA-F]+$")) {
-      return KmipEnumeration.UnknownValue.ofValue(
-          Integer.parseUnsignedInt(raw.replaceFirst("^0[xX]", ""), 16));
+      return Integer.parseUnsignedInt(raw.replaceFirst("^0[xX]", ""), 16);
     }
     if (raw.matches("^-?[0-9]+$")) {
-      return KmipEnumeration.UnknownValue.ofValue(Integer.parseInt(raw));
+      return Integer.parseInt(raw);
     }
-    return KmipEnumeration.UnknownValue.ofDescription(raw);
+    return raw;
   }
 
   private List<KmipDataType> readStructureValue(DeserializationContext ctxt, JsonNode valueNode)
