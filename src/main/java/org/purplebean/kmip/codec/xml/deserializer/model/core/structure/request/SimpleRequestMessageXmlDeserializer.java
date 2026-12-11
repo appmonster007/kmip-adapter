@@ -27,11 +27,6 @@ public class SimpleRequestMessageXmlDeserializer extends
   private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
       SimpleRequestMessageXmlDeserializer.class.getName() + ".nextBatchItemIndex";
 
-  private int nextBatchItemIndex(DeserializationContext ctxt) {
-    Integer index = (Integer) ctxt.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
-    return index == null ? 0 : index;
-  }
-
   @Override
   protected SimpleRequestMessage.SimpleRequestMessageBuilder createBuilder() {
     return SimpleRequestMessage.builder();
@@ -48,7 +43,7 @@ public class SimpleRequestMessageXmlDeserializer extends
       case KmipTag.Standard.BATCH_ITEM -> {
         if (p.isExpectedStartArrayToken()) { // TODO: can be removed?
           while (p.nextToken() != com.fasterxml.jackson.core.JsonToken.END_ARRAY) {
-            int index = nextBatchItemIndex(ctxt);
+            int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
             try {
               builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
             } catch (Exception e) {
@@ -59,7 +54,7 @@ public class SimpleRequestMessageXmlDeserializer extends
             }
           }
         } else {
-          int index = nextBatchItemIndex(ctxt);
+          int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
           try {
             builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
           } catch (Exception e) {

@@ -27,11 +27,6 @@ public class ResponseMessageXmlDeserializer extends
   private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
       ResponseMessageXmlDeserializer.class.getName() + ".nextBatchItemIndex";
 
-  private int nextBatchItemIndex(DeserializationContext ctxt) {
-    Integer index = (Integer) ctxt.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
-    return index == null ? 0 : index;
-  }
-
   @Override
   protected ResponseMessage.ResponseMessageBuilder createBuilder() {
     return ResponseMessage.builder();
@@ -47,7 +42,7 @@ public class ResponseMessageXmlDeserializer extends
       case KmipTag.Standard.BATCH_ITEM -> {
         if (p.isExpectedStartArrayToken()) {
           while (p.nextToken() != JsonToken.END_ARRAY) {
-            int index = nextBatchItemIndex(ctxt);
+            int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
             try {
               builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItem.class));
             } catch (Exception e) {
@@ -58,7 +53,7 @@ public class ResponseMessageXmlDeserializer extends
             }
           }
         } else {
-          int index = nextBatchItemIndex(ctxt);
+          int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
           try {
             builder.responseBatchItem(ctxt.readValue(p, ResponseBatchItem.class));
           } catch (Exception e) {

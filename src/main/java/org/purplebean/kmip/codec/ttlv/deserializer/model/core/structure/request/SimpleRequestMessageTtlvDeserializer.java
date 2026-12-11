@@ -27,11 +27,6 @@ public class SimpleRequestMessageTtlvDeserializer extends
   private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
       SimpleRequestMessageTtlvDeserializer.class.getName() + ".nextBatchItemIndex";
 
-  private int nextBatchItemIndex(TtlvMapper mapper) {
-    Integer index = (Integer) mapper.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
-    return index == null ? 0 : index;
-  }
-
   @Override
   protected SimpleRequestMessage.SimpleRequestMessageBuilder createBuilder() {
     return SimpleRequestMessage.builder();
@@ -45,7 +40,7 @@ public class SimpleRequestMessageTtlvDeserializer extends
       case KmipTag.Standard.REQUEST_HEADER ->
           builder.requestHeader(mapper.readValue(p, RequestHeaderStructure.class));
       case KmipTag.Standard.BATCH_ITEM -> {
-        int index = nextBatchItemIndex(mapper);
+        int index = nextChildIndex(mapper, NEXT_BATCH_ITEM_INDEX_ATTR);
         try {
           builder.requestBatchItem(mapper.readValue(p, RequestBatchItemStructure.class));
         } catch (Exception e) {

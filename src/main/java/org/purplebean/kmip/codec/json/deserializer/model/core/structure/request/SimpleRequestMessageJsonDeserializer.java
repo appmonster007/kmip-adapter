@@ -27,11 +27,6 @@ public class SimpleRequestMessageJsonDeserializer extends
   private static final String NEXT_BATCH_ITEM_INDEX_ATTR =
       SimpleRequestMessageJsonDeserializer.class.getName() + ".nextBatchItemIndex";
 
-  private int nextBatchItemIndex(DeserializationContext ctxt) {
-    Integer index = (Integer) ctxt.getAttribute(NEXT_BATCH_ITEM_INDEX_ATTR);
-    return index == null ? 0 : index;
-  }
-
   @Override
   protected SimpleRequestMessage.SimpleRequestMessageBuilder createBuilder() {
     return SimpleRequestMessage.builder();
@@ -50,7 +45,7 @@ public class SimpleRequestMessageJsonDeserializer extends
           while (p.nextToken()
               != com.fasterxml.jackson.core.JsonToken.END_ARRAY) { // KMIP JSON profile encodes
             // multiple batch items as a JSON array
-            int index = nextBatchItemIndex(ctxt);
+            int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
             try {
               builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
             } catch (Exception e) {
@@ -61,7 +56,7 @@ public class SimpleRequestMessageJsonDeserializer extends
             }
           }
         } else {
-          int index = nextBatchItemIndex(ctxt);
+          int index = nextChildIndex(ctxt, NEXT_BATCH_ITEM_INDEX_ATTR);
           try {
             builder.requestBatchItem(ctxt.readValue(p, RequestBatchItemStructure.class));
           } catch (Exception e) {
