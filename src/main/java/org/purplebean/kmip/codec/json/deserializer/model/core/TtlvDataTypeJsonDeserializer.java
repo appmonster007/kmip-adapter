@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Stack;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.purplebean.kmip.api.EncodingType;
@@ -25,13 +24,18 @@ import org.purplebean.kmip.model.core.TtlvDataType;
 
 /**
  * JSON deserializer for {@link TtlvDataType}.
+ *
+ * <p>{@link TtlvDataType} is recursive (a STRUCTURE value contains nested {@link TtlvDataType}
+ * instances), so this class fully overrides {@link #deserialize(JsonParser,
+ * DeserializationContext)} instead of using the {@code getTag}/{@code getType}/{@code
+ * setValue}/{@code build} template hooks: each recursive call needs its own tag/encoding-type/
+ * value local state, which plain Java recursion already provides for free on a per-call stack
+ * frame. (An earlier version kept that state in instance fields, which is unsafe: deserializers
+ * are registered once and shared across all callers of the cached mapper, so concurrent
+ * decodes on different threads corrupted each other's state.)
  */
 public class TtlvDataTypeJsonDeserializer
     extends AbstractKmipDataTypeJsonDeserializer<TtlvDataType, TtlvDataType.TtlvDataTypeBuilder> {
-
-  private final Stack<KmipTag.Value> kmipTagStack = new Stack<>();
-  private final Stack<EncodingType> encodingTypeStack = new Stack<>();
-  private final Stack<Object> valueStack = new Stack<>();
 
   /**
    * Constructs a new {@link TtlvDataTypeJsonDeserializer}.
@@ -46,66 +50,45 @@ public class TtlvDataTypeJsonDeserializer
   }
 
   @Override
-  protected void setValue(TtlvDataType.TtlvDataTypeBuilder builder, String tag, String type,
-                          JsonParser p, DeserializationContext ctxt) throws IOException {
-    JsonNode node = p
-        .getCodec()
-        .readTree(p);
-
-    EncodingType encodingType = encodingTypeStack.peek();
-    switch (encodingType) {
-      case INTEGER -> valueStack.push(ctxt.readTreeAsValue(node, Integer.class));
-      case LONG_INTEGER -> valueStack.push(ctxt.readTreeAsValue(node, Long.class));
-      case BIG_INTEGER -> valueStack.push(ctxt.readTreeAsValue(node, BigInteger.class));
-      case BOOLEAN -> valueStack.push(ctxt.readTreeAsValue(node, Boolean.class));
-      case TEXT_STRING -> valueStack.push(ctxt.readTreeAsValue(node, String.class));
-      case BYTE_STRING -> valueStack.push(ctxt.readTreeAsValue(node, ByteBuffer.class));
-      case DATE_TIME -> valueStack.push(ctxt.readTreeAsValue(node, OffsetDateTime.class));
-      case INTERVAL -> valueStack.push(ctxt.readTreeAsValue(node, Integer.class));
-      case ENUMERATION -> {
-        KmipTag.Value nodeTag = KmipTag.fromName(tag);
-        var factory = KmipEnumeration.getFromName(nodeTag);
-        String value = ctxt.readTreeAsValue(node, String.class);
-        if (factory == null) {
-          throw new IllegalArgumentException(
-              String.format("Invalid value [%s] for enumeration tag %s", value,
-                  nodeTag.getDescription()));
-        }
-        valueStack.push(factory.apply(value));
-      }
-      case STRUCTURE -> {
-        if (valueStack.peek() instanceof List<?>) {
-          List<KmipDataType> valueList = (List<KmipDataType>) valueStack.peek();
-
-          if (!node.has("tag")) {
-            return;
-          }
-          if (!node.has("type")) {
-            return;
-          }
-          valueList.add(ctxt.readTreeAsValue(node, TtlvDataType.class));
-        }
-      }
-      default -> throw new IllegalArgumentException("Unsupported encoding type: " + encodingType);
+  public TtlvDataType deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+    JsonNode node = ctxt.readTree(p);
+    if (node == null) {
+      ctxt.reportInputMismatch(handledType(), "JSON node cannot be null");
+      return null;
     }
-  }
 
-  @Override
-  protected TtlvDataType build(TtlvDataType.TtlvDataTypeBuilder builder) {
-    KmipTag.Value nodeTag = kmipTagStack.pop();
-    EncodingType encodingType = encodingTypeStack.pop();
-    Object value = valueStack.pop();
+    TtlvDataType.TtlvDataTypeBuilder builder = createBuilder();
+
+    KmipTag.Value nodeTag = readTag(node, ctxt, builder);
+    if (nodeTag == null) {
+      return null;
+    }
+
+    EncodingType encodingType = readEncodingType(node, ctxt, builder);
+    if (encodingType == null) {
+      return null;
+    }
+
+    JsonNode valueNode = node.get("value");
+    if (valueNode == null) {
+      ctxt.reportInputMismatch(handledType(), "Missing 'value' field");
+      return null;
+    }
+
+    Object value = readValue(encodingType, nodeTag, valueNode, ctxt);
     if (encodingType == EncodingType.STRUCTURE && value instanceof List<?> valueList) {
       builder.value(valueList.toArray(KmipDataType[]::new));
     } else {
       builder.value(value);
     }
-    return builder.build();
+
+    TtlvDataType result = builder.build();
+    verifyVersionSupport(result);
+    return result;
   }
 
-  @Override
-  protected String getTag(JsonNode node, DeserializationContext ctxt,
-                          TtlvDataType.TtlvDataTypeBuilder builder) throws IOException {
+  private KmipTag.Value readTag(JsonNode node, DeserializationContext ctxt,
+                                TtlvDataType.TtlvDataTypeBuilder builder) throws IOException {
     JsonNode nameNode = node.get("name");
     JsonNode tagNode = node.get("tag");
 
@@ -114,7 +97,6 @@ public class TtlvDataTypeJsonDeserializer
     if (tagNode != null && tagNode.isTextual()) {
       tag = tagNode.asText();
     }
-
     if (nameNode != null && nameNode.isTextual()) {
       name = nameNode.asText();
     }
@@ -129,13 +111,13 @@ public class TtlvDataTypeJsonDeserializer
     try {
       nodeTag = KmipTag.fromName(tag);
     } catch (NoSuchElementException e) {
-      // Register Tag if unknown
-      if (tag.matches("^[0-9][xX].*")) {
-        tag = tag.replaceFirst("^[0-9][xX]", "");
+      String hexTag = tag;
+      if (hexTag.matches("^[0-9][xX].*")) {
+        hexTag = hexTag.replaceFirst("^[0-9][xX]", "");
       }
       byte[] tagBytes = HexFormat
           .of()
-          .parseHex(tag);
+          .parseHex(hexTag);
       nodeTag = KmipTag.register(
           tagBytes,
           name,
@@ -144,34 +126,81 @@ public class TtlvDataTypeJsonDeserializer
               .collect(Collectors.toSet())
       );
     }
-    kmipTagStack.push(nodeTag);
     builder.kmipTag(nodeTag.inst());
-
-    return tag;
+    return nodeTag;
   }
 
-  @Override
-  protected String getType(JsonNode node, DeserializationContext ctxt,
-                           TtlvDataType.TtlvDataTypeBuilder builder) throws IOException {
+  private EncodingType readEncodingType(JsonNode node, DeserializationContext ctxt,
+                                        TtlvDataType.TtlvDataTypeBuilder builder)
+      throws IOException {
     JsonNode typeNode = node.get("type");
     if (typeNode == null || !typeNode.isTextual()) {
       ctxt.reportInputMismatch(handledType(), "Missing or invalid 'type' field");
       return null;
     }
 
-    String type = typeNode.asText();
     EncodingType encodingType = EncodingType
-        .fromName(type)
+        .fromName(typeNode.asText())
         .orElseThrow(
-            () -> new IllegalArgumentException("Unknown encoding type: " + type)
+            () -> new IllegalArgumentException("Unknown encoding type: " + typeNode.asText())
         );
-
-    encodingTypeStack.push(encodingType);
-    if (encodingType == EncodingType.STRUCTURE) {
-      valueStack.push(new ArrayList<KmipDataType>());
-    }
     builder.encodingType(encodingType);
+    return encodingType;
+  }
 
-    return type;
+  private Object readValue(EncodingType encodingType, KmipTag.Value nodeTag, JsonNode valueNode,
+                           DeserializationContext ctxt) throws IOException {
+    return switch (encodingType) {
+      case INTEGER, INTERVAL -> ctxt.readTreeAsValue(valueNode, Integer.class);
+      case LONG_INTEGER -> ctxt.readTreeAsValue(valueNode, Long.class);
+      case BIG_INTEGER -> ctxt.readTreeAsValue(valueNode, BigInteger.class);
+      case BOOLEAN -> ctxt.readTreeAsValue(valueNode, Boolean.class);
+      case TEXT_STRING -> ctxt.readTreeAsValue(valueNode, String.class);
+      case BYTE_STRING -> ctxt.readTreeAsValue(valueNode, ByteBuffer.class);
+      case DATE_TIME -> ctxt.readTreeAsValue(valueNode, OffsetDateTime.class);
+      case ENUMERATION -> readEnumerationValue(nodeTag, valueNode, ctxt);
+      case STRUCTURE -> readStructureValue(valueNode, ctxt);
+      default -> throw new IllegalArgumentException("Unsupported encoding type: " + encodingType);
+    };
+  }
+
+  private Object readEnumerationValue(KmipTag.Value nodeTag, JsonNode valueNode,
+                                      DeserializationContext ctxt) throws IOException {
+    var factory = KmipEnumeration.getFromName(nodeTag);
+    String value = ctxt.readTreeAsValue(valueNode, String.class);
+    if (factory == null) {
+      throw new IllegalArgumentException(
+          String.format("Invalid value [%s] for enumeration tag %s", value,
+              nodeTag.getDescription()));
+    }
+    return factory.apply(value);
+  }
+
+  private List<KmipDataType> readStructureValue(JsonNode valueNode, DeserializationContext ctxt)
+      throws IOException {
+    List<KmipDataType> valueList = new ArrayList<>();
+    if (!valueNode.isArray()) {
+      return valueList;
+    }
+    for (JsonNode child : valueNode) {
+      if (!child.has("tag") || !child.has("type")) {
+        continue;
+      }
+      valueList.add(ctxt.readTreeAsValue(child, TtlvDataType.class));
+    }
+    return valueList;
+  }
+
+  @Override
+  protected void setValue(TtlvDataType.TtlvDataTypeBuilder builder, String tag, String type,
+                          JsonParser p, DeserializationContext ctxt) {
+    throw new UnsupportedOperationException(
+        "deserialize() is fully overridden; setValue() is unused");
+  }
+
+  @Override
+  protected TtlvDataType build(TtlvDataType.TtlvDataTypeBuilder builder) {
+    throw new UnsupportedOperationException(
+        "deserialize() is fully overridden; build() is unused");
   }
 }
