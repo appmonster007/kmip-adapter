@@ -46,9 +46,9 @@ public class SimpleRequestPayloadTtlvDeserializer extends
   //            getEncodingType().getTypeValue(), SimpleRequestPayload.kmipTag.getDescription(),
   //            obj.getType()));
   //        }
-  //
+  // Intentionally blank.
   //        SimpleRequestPayload simpleRequestPayload = SimpleRequestPayload.builder().build();
-  //
+  // Intentionally blank.
   //        if (!simpleRequestPayload.isSupported()) {
   //            throw new NoSuchElementException();
   //        }

@@ -33,7 +33,6 @@ import org.purplebean.kmip.model.v2x1.type.ServerCorrelationValue;
  * KMIP RequestHeader request structure.
  */
 @Data
-@Builder(toBuilder = true)
 public class RequestHeader implements RequestHeaderStructure {
 
   private static final Set<KmipSpec> supportedVersions =
@@ -62,7 +61,6 @@ public class RequestHeader implements RequestHeaderStructure {
 
   private final AttestationCapableIndicator attestationCapableIndicator;
 
-  @Singular
   private final List<AttestationType> attestationTypes;
 
   private final Authentication authentication;
@@ -76,7 +74,7 @@ public class RequestHeader implements RequestHeaderStructure {
   @NonNull
   private final BatchCount batchCount;
 
-  @Builder
+  @Builder(toBuilder = true)
   private RequestHeader(
       @NonNull ProtocolVersion protocolVersion,
       MaximumResponseSize maximumResponseSize,
@@ -84,7 +82,7 @@ public class RequestHeader implements RequestHeaderStructure {
       ServerCorrelationValue serverCorrelationValue,
       AsynchronousIndicator asynchronousIndicator,
       AttestationCapableIndicator attestationCapableIndicator,
-      List<AttestationType> attestationTypes,
+      @Singular List<AttestationType> attestationTypes,
       Authentication authentication,
       BatchErrorContinuationOption batchErrorContinuationOption,
       BatchOrderOption batchOrderOption,

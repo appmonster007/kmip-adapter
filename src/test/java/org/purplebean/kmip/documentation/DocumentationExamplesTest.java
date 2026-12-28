@@ -3,6 +3,7 @@ package org.purplebean.kmip.documentation;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.HexFormat;
@@ -16,17 +17,25 @@ import org.purplebean.kmip.api.KmipSpec;
 import org.purplebean.kmip.codec.KmipCodecManager;
 import org.purplebean.kmip.model.core.enumeration.ObjectType;
 import org.purplebean.kmip.model.core.enumeration.Operation;
+import org.purplebean.kmip.model.core.enumeration.ResultReason;
+import org.purplebean.kmip.model.core.enumeration.ResultStatus;
 import org.purplebean.kmip.model.core.enumeration.State;
 import org.purplebean.kmip.model.core.structure.Attribute;
 import org.purplebean.kmip.model.core.structure.ProtocolVersion;
 import org.purplebean.kmip.model.core.type.ActivationDate;
 import org.purplebean.kmip.model.core.type.AttributeIndex;
 import org.purplebean.kmip.model.core.type.BatchCount;
+import org.purplebean.kmip.model.core.type.TimeStamp;
+import org.purplebean.kmip.model.core.type.UniqueIdentifier;
 import org.purplebean.kmip.model.v2x1.structure.Attributes;
 import org.purplebean.kmip.model.v2x1.structure.request.RequestBatchItem;
 import org.purplebean.kmip.model.v2x1.structure.request.RequestHeader;
 import org.purplebean.kmip.model.v2x1.structure.request.RequestMessage;
 import org.purplebean.kmip.model.v2x1.structure.request.payload.CreateOpRequestPayload;
+import org.purplebean.kmip.model.v2x1.structure.response.ResponseBatchItem;
+import org.purplebean.kmip.model.v2x1.structure.response.ResponseHeader;
+import org.purplebean.kmip.model.v2x1.structure.response.ResponseMessage;
+import org.purplebean.kmip.model.v2x1.structure.response.payload.CreateOpResponsePayload;
 
 /**
  * Executes the code samples shown in {@code README.md} and {@code docs/guides/examples.md}, so the
@@ -162,5 +171,216 @@ class DocumentationExamplesTest {
     byte[] bytes = ttlv.writeValueAsBytes(message);
     assertThat(ttlv.writeValueAsBytes(ttlv.readValue(bytes, RequestMessage.class)))
         .isEqualTo(bytes);
+  }
+
+  @Test
+  public void successMessage() throws JsonProcessingException {
+
+    KmipContext.setSpec(KmipSpec.V2_1);
+
+    var header = ResponseHeader.builder()
+            .protocolVersion(ProtocolVersion.of(2, 1))
+            .timeStamp(TimeStamp.of(OffsetDateTime.parse("2026-12-24T16:14:26Z")))
+            .batchCount(BatchCount.of(1))
+            .build();
+
+    CreateOpResponsePayload payload = CreateOpResponsePayload.builder()
+            .objectType(ObjectType.Standard.SYMMETRIC_KEY.inst())
+            .uniqueIdentifier(UniqueIdentifier.of("key-001"))
+            .build();
+
+    var responseBatchItem = ResponseBatchItem.builder()
+            .operation(Operation.Standard.CREATE.inst())
+            .resultStatus(ResultStatus.Standard.SUCCESS.inst())
+            .responsePayloadStructure(payload)
+            .build();
+
+    var responseMessage = ResponseMessage.builder()
+            .responseHeader(header)
+            .responseBatchItem(responseBatchItem)
+            .build();
+
+    assertThat(responseBatchItem.getOperation())
+            .isEqualTo(Operation.Standard.CREATE.inst());
+    assertThat(responseBatchItem.getResultStatus())
+            .isEqualTo(ResultStatus.Standard.SUCCESS.inst());
+    assertThat(responseBatchItem.getResponsePayload())
+            .isEqualTo(payload);
+
+    var mapper = KmipCodecManager.createJsonMapper();
+    String jsonText = mapper.writerWithDefaultPrettyPrinter()
+            .writeValueAsString(responseMessage);
+
+    String expectedJson =
+            """
+            {
+              "tag" : "ResponseMessage",
+              "type" : "Structure",
+              "value" : [ {
+                "tag" : "ResponseHeader",
+                "type" : "Structure",
+                "value" : [ {
+                  "tag" : "ProtocolVersion",
+                  "type" : "Structure",
+                  "value" : [ {
+                    "tag" : "ProtocolVersionMajor",
+                    "type" : "Integer",
+                    "value" : 2
+                  }, {
+                    "tag" : "ProtocolVersionMinor",
+                    "type" : "Integer",
+                    "value" : 1
+                  } ]
+                }, {
+                  "tag" : "TimeStamp",
+                  "type" : "DateTime",
+                  "value" : "2026-12-24T16:14:26+00:00"
+                }, {
+                  "tag" : "BatchCount",
+                  "type" : "Integer",
+                  "value" : 1
+                } ]
+              }, {
+                "tag" : "BatchItem",
+                "type" : "Structure",
+                "value" : [ {
+                  "tag" : "Operation",
+                  "type" : "Enumeration",
+                  "value" : "Create"
+                }, {
+                  "tag" : "ResultStatus",
+                  "type" : "Enumeration",
+                  "value" : "Success"
+                }, {
+                  "tag" : "ResponsePayload",
+                  "type" : "Structure",
+                  "value" : [ {
+                    "tag" : "ObjectType",
+                    "type" : "Enumeration",
+                    "value" : "SymmetricKey"
+                  }, {
+                    "tag" : "UniqueIdentifier",
+                    "type" : "TextString",
+                    "value" : "key-001"
+                  } ]
+                } ]
+              } ]
+            }
+            """;
+
+    assertThat(mapper.readTree(jsonText)).isEqualTo(mapper.readTree(expectedJson));
+
+    ResponseMessage fromJson = mapper.readValue(jsonText, ResponseMessage.class);
+
+    assertThat(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(fromJson))
+            .isEqualTo(jsonText);
+
+    var returnedItem = fromJson.getResponseBatchItems().getFirst();
+
+    assertThat(returnedItem.getOperation())
+            .isEqualTo(Operation.Standard.CREATE.inst());
+    assertThat(returnedItem.getResultStatus())
+            .isEqualTo(ResultStatus.Standard.SUCCESS.inst());
+    assertThat(returnedItem.getResponsePayload())
+            .isEqualTo(payload);
+  }
+
+  @Test
+  public void failedMessage() throws JsonProcessingException {
+
+    KmipContext.setSpec(KmipSpec.V2_1);
+
+    var header = ResponseHeader.builder()
+            .protocolVersion(ProtocolVersion.of(2, 1))
+            .timeStamp(TimeStamp.of(OffsetDateTime.parse("2026-12-24T16:14:26Z")))
+            .batchCount(BatchCount.of(1))
+            .build();
+
+    var batchItem = ResponseBatchItem.builder()
+            .operation(Operation.Standard.CREATE.inst())
+            .resultStatus(ResultStatus.Standard.OPERATION_FAILED.inst())
+            .resultReason(ResultReason.Standard.OBJECT_ALREADY_EXISTS.inst())
+            .build();
+
+    var responseMessage = ResponseMessage.builder()
+            .responseHeader(header)
+            .responseBatchItem(batchItem)
+            .build();
+
+    assertThat(batchItem.getOperation())
+            .isEqualTo(Operation.Standard.CREATE.inst());
+    assertThat(batchItem.getResultStatus())
+            .isEqualTo(ResultStatus.Standard.OPERATION_FAILED.inst());
+    assertThat(batchItem.getResultReason())
+            .isEqualTo(ResultReason.Standard.OBJECT_ALREADY_EXISTS.inst());
+
+    var mapper = KmipCodecManager.createJsonMapper();
+    String jsonText = mapper.writerWithDefaultPrettyPrinter()
+            .writeValueAsString(responseMessage);
+
+    String expectedJson =
+            """
+            {
+              "tag" : "ResponseMessage",
+              "type" : "Structure",
+              "value" : [ {
+                "tag" : "ResponseHeader",
+                "type" : "Structure",
+                "value" : [ {
+                  "tag" : "ProtocolVersion",
+                  "type" : "Structure",
+                  "value" : [ {
+                    "tag" : "ProtocolVersionMajor",
+                    "type" : "Integer",
+                    "value" : 2
+                  }, {
+                    "tag" : "ProtocolVersionMinor",
+                    "type" : "Integer",
+                    "value" : 1
+                  } ]
+                }, {
+                  "tag" : "TimeStamp",
+                  "type" : "DateTime",
+                  "value" : "2026-12-24T16:14:26+00:00"
+                }, {
+                  "tag" : "BatchCount",
+                  "type" : "Integer",
+                  "value" : 1
+                } ]
+              }, {
+                "tag" : "BatchItem",
+                "type" : "Structure",
+                "value" : [ {
+                  "tag" : "Operation",
+                  "type" : "Enumeration",
+                  "value" : "Create"
+                }, {
+                  "tag" : "ResultStatus",
+                  "type" : "Enumeration",
+                  "value" : "OperationFailed"
+                }, {
+                  "tag" : "ResultReason",
+                  "type" : "Enumeration",
+                  "value" : "ObjectAlreadyExists"
+                } ]
+              } ]
+            }
+            """;
+
+    assertThat(mapper.readTree(jsonText)).isEqualTo(mapper.readTree(expectedJson));
+
+    ResponseMessage fromJson = mapper.readValue(jsonText, ResponseMessage.class);
+
+    assertThat(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(fromJson))
+            .isEqualTo(jsonText);
+
+    var returnedItem = fromJson.getResponseBatchItems().getFirst();
+
+    assertThat(returnedItem.getOperation())
+            .isEqualTo(Operation.Standard.CREATE.inst());
+    assertThat(returnedItem.getResultStatus())
+            .isEqualTo(ResultStatus.Standard.OPERATION_FAILED.inst());
+    assertThat(returnedItem.getResultReason())
+            .isEqualTo(ResultReason.Standard.OBJECT_ALREADY_EXISTS.inst());
   }
 }

@@ -21,7 +21,6 @@ import org.purplebean.kmip.api.KmipTag;
  * KMIP Attributes structure.
  */
 @Data
-@Builder(toBuilder = true)
 public class Attributes implements KmipStructure {
   public static final KmipTag kmipTag = KmipTag.Standard.ATTRIBUTES.inst();
   private static final Set<KmipSpec> supportedVersions =
@@ -37,11 +36,10 @@ public class Attributes implements KmipStructure {
   }
 
   @NonNull
-  @Singular
   private final List<KmipAttribute> attributes;
 
-  @Builder
-  private Attributes(List<KmipAttribute> attributes) {
+  @Builder(toBuilder = true)
+  private Attributes(@Singular List<KmipAttribute> attributes) {
     this.attributes = (attributes == null) ? Collections.emptyList() : attributes;
     validate();
   }

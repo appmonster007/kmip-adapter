@@ -1,9 +1,13 @@
 # Building request and response messages
 
-A KMIP message is `RequestMessage` -> `RequestHeader` + one or more `BatchItem`s -> each carries an
-`Operation` and a `RequestPayload`. The version-specific classes live in
-`model/v1x2/structure/request` and `model/v2x1/structure/request` (KMIP 2.1; 3.0 has its own
-`v3x0` header and batch item). Responses mirror them under `.../response`.
+A KMIP message consists of a header and one or more batch items.
+Request messages use `RequestHeader` and `RequestBatchItem`, while
+responses use `ResponseHeader` and `ResponseBatchItem`.
+
+The version-specific classes live in `model/v1x2/structure` and
+`model/v2x1/structure` (KMIP 2.1); KMIP 3.0 has its own classes under
+`model/v3x0`. Each batch item contains an `Operation` and its
+corresponding payload or result information.
 
 ## Create request (KMIP 2.1)
 
@@ -51,6 +55,64 @@ JSON output (shortened):
 Executed by `DocumentationExamplesTest#createRequestMessageForKmip21`, which also reads the
 message back in all three formats.
 
+## Create response (KMIP 2.1)
+
+A `ResponseMessage` contains a `ResponseHeader` and one or more
+`ResponseBatchItem`s. Each batch item contains an `Operation`, a
+`ResultStatus`, and, depending on the result, a response payload or
+a result reason.
+
+### Successful Create response
+
+```java
+KmipContext.setSpec(KmipSpec.V2_1);
+
+ResponseHeader header = ResponseHeader.builder()
+    .protocolVersion(ProtocolVersion.of(2, 1))
+    .timeStamp(TimeStamp.of(OffsetDateTime.now()))
+    .batchCount(BatchCount.of(1))
+    .build();
+
+CreateOpResponsePayload payload = CreateOpResponsePayload.builder()
+    .objectType(ObjectType.Standard.SYMMETRIC_KEY.inst())
+    .uniqueIdentifier(UniqueIdentifier.of("key-001"))
+    .build();
+
+ResponseBatchItem item = ResponseBatchItem.builder()
+    .operation(Operation.Standard.CREATE.inst())
+    .resultStatus(ResultStatus.Standard.SUCCESS.inst())
+    .responsePayloadStructure(payload)
+    .build();
+
+ResponseMessage response = ResponseMessage.builder()
+    .responseHeader(header)
+    .responseBatchItem(item)
+    .responseBatchItemError(new Exception("placeholder"))
+    .build();
+```
+
+### Failed Create response
+
+A failed operation contains a `ResultStatus` and `ResultReason` instead of a response payload.
+
+```java
+ResponseBatchItem item = ResponseBatchItem.builder()
+    .operation(Operation.Standard.CREATE.inst())
+    .resultStatus(ResultStatus.Standard.OPERATION_FAILED.inst())
+    .resultReason(ResultReason.Standard.OBJECT_ALREADY_EXISTS.inst())
+    .build();
+
+ResponseMessage response = ResponseMessage.builder()
+    .responseHeader(header)
+    .responseBatchItem(item)
+    .responseBatchItemError(new Exception("placeholder"))
+    .build();
+```
+
+Executed by `DocumentationExamplesTest#successMessage` and
+`DocumentationExamplesTest#failedMessage`, which verify JSON
+serialization and deserialization into `ResponseMessage`.
+
 ## Reading messages
 
 Read into the **concrete** class for the negotiated version:
@@ -75,19 +137,10 @@ RequestMessage back = ttlv.readValue(wire, RequestMessage.class);
   come back in whatever order the workers finish — the caller already knows which index a task
   belongs to from where it was dispatched, so it passes that index directly instead of letting
   completion order decide it. Both styles, and any mix, are safe to call concurrently on the same
-  instance. `validate()` still rejects an out-of-range index regardless of how the map was built. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as
-  the batch item list (one placeholder per item) and broke `equals()` because `Exception` compares
+  instance. `validate()` still rejects an out-of-range index regardless of how the map was built. The *previous* design kept a raw `List<Exception>` that had to be exactly as long as the
+  batch item list (one placeholder per item) and broke `equals()` because `Exception` compares
   by identity; that design is gone, as is the `BatchItemDecodeError` record that briefly replaced
   it — a plain `Map<Integer, String>` carries the same information with no extra type to learn.
-- **Do not read through the interface in TTLV.** `ttlv.readValue(bytes, RequestMessageStructure.class)`
-  resolves the header with the generic `SimpleRequestHeaderTtlvDeserializer`, which does not know
-  `BatchCount`, and fails with `No class registered for tag 4325389`. JSON and XML resolve
-  correctly; use the concrete class everywhere.
-- **`Simple*` classes** (`SimpleRequestMessage`, ...) are generic scaffolding registered for
-  `UnknownVersion` only, with a header that carries just a `ProtocolVersion`. Use the versioned
-  classes above for real messages.
-- **Version limits.** `BatchCount` is tagged for 1.2 and 2.1 only (not 3.0); `v3x0` has its own
-  header and batch item.
 
 ## Operation payloads
 

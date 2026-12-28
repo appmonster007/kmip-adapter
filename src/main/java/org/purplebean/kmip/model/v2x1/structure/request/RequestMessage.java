@@ -24,7 +24,6 @@ import org.purplebean.kmip.api.request.RequestMessageStructure;
  * KMIP RequestMessage request structure.
  */
 @Data
-@Builder(toBuilder = true)
 public class RequestMessage implements RequestMessageStructure {
   public static final KmipTag kmipTag = KmipTag.Standard.REQUEST_MESSAGE.inst();
   private static final Set<KmipSpec> supportedVersions =
@@ -43,17 +42,15 @@ public class RequestMessage implements RequestMessageStructure {
   @NonNull
   private final RequestHeaderStructure requestHeader;
   @NonNull
-  @Singular
   private final List<RequestBatchItemStructure> requestBatchItems;
   @NonNull
-  @Singular
   private final Map<Integer, String> requestBatchItemErrors;
 
-  @Builder
+  @Builder(toBuilder = true)
   private RequestMessage(
       @NonNull RequestHeaderStructure requestHeader,
-      List<RequestBatchItemStructure> requestBatchItems,
-      Map<Integer, String> requestBatchItemErrors
+      @Singular List<RequestBatchItemStructure> requestBatchItems,
+      @Singular Map<Integer, String> requestBatchItemErrors
   ) {
     this.requestHeader = requestHeader;
     this.requestBatchItems =

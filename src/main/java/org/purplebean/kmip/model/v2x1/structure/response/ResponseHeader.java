@@ -27,7 +27,6 @@ import org.purplebean.kmip.model.v2x1.type.ServerCorrelationValue;
  * KMIP ResponseHeader response structure.
  */
 @Data
-@Builder(toBuilder = true)
 public class ResponseHeader implements ResponseHeaderStructure {
 
   private static final Set<KmipSpec> supportedVersions =
@@ -53,19 +52,18 @@ public class ResponseHeader implements ResponseHeaderStructure {
 
   private final ServerCorrelationValue serverCorrelationValue;
 
-  @Singular
   private final List<AttestationType> attestationTypes;
 
   @NonNull
   private final BatchCount batchCount;
 
-  @Builder
+  @Builder(toBuilder = true)
   private ResponseHeader(
       @NonNull ProtocolVersion protocolVersion,
       @NonNull TimeStamp timeStamp,
       Nonce nonce,
       ServerCorrelationValue serverCorrelationValue,
-      List<AttestationType> attestationTypes,
+      @Singular List<AttestationType> attestationTypes,
       @NonNull BatchCount batchCount
   ) {
     this.protocolVersion = protocolVersion;
